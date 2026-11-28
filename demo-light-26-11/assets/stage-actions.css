@@ -1,7 +1,6 @@
-/* Brandbook: compact route buttons with separate native detail controls. */
-.ob-stage-choice{position:relative;min-width:0;display:flex;--ct:#52719d}
-.ob-stage-choice[data-stage-action="nozem"]{order:1}.ob-stage-choice[data-stage-action="zem"]{order:2}
-.ob-stage-choice>.ob-door{height:100%;width:100%}.ob-stage-choice .ob-door__go{visibility:hidden;min-height:44px;box-sizing:border-box}
-body .ob-stage-mini{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:44px;width:max-content;max-width:calc(100% - 48px);padding:10px 16px;border:1px solid #52719d;border-radius:12px 12px 0 12px;background:#52719d;color:#fffffb!important;text-decoration:none!important;font:600 14px/1.25 TildaSans,Arial,sans-serif;text-align:center}
+/* Brandbook: compact links live inside the expanded native stage panels. */
+body .ob-stage-mini{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:44px;width:max-content;max-width:100%;padding:10px 16px;border:1px solid #52719d;border-radius:12px 12px 0 12px;background:#fffffb;color:#52719d!important;text-decoration:none!important;font:600 14px/1.25 TildaSans,Arial,sans-serif;text-align:center}
 body .ob-stage-mini:hover{background:#6c98bc;border-color:#6c98bc;color:#fffffb!important}.ob-stage-mini:focus-visible{outline:2px solid #52719d;outline-offset:3px}
-@media(max-width:640px){.ob-stage-choice[data-stage-action="zem"]{order:3}body .ob-stage-mini{left:76px;bottom:14px;transform:none;max-width:calc(100% - 94px);font-size:13px;padding:9px 12px}.ob-stage-choice .ob-door__go{min-height:48px}}
+@media(max-width:640px){body .ob-stage-mini{font-size:14px;padding:10px 14px}}
+
+.ob-panel:not(.is-open) .ob-stage-mini{visibility:hidden}
