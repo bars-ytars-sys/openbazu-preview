@@ -4,3 +4,7 @@ body .ob-stage-mini:hover{background:#6c98bc;border-color:#6c98bc;color:#fffffb!
 @media(max-width:640px){body .ob-stage-mini{font-size:14px;padding:10px 14px}}
 
 .ob-panel:not(.is-open) .ob-stage-mini{visibility:hidden}
+
+/* 28.11: make the expanded panel case action visible. */
+body .ob-stage-mini[href*="cases"]{min-height:52px;padding:14px 22px;border:2px solid #52719d;background:#52719d;color:#fffffb!important;font-size:16px;font-weight:700}
+body .ob-stage-mini[href*="cases"]:hover{background:#6c98bc;border-color:#6c98bc;color:#fffffb!important}
