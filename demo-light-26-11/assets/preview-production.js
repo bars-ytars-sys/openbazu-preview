@@ -9,7 +9,8 @@
   '/blog':'blog.html','/house-design':'house-design.html'
  };
  window.LD_BASE=base.href;
- window.LD_URL=function(path){const u=new URL(path,origin),key=u.pathname.replace(/\/+$/,'')||'/';return routes[key]?new URL(routes[key]+u.search+u.hash,base).href:null};
+ const release=new URL(location.href).searchParams.get('v')||new URL(document.currentScript.src).searchParams.get('v')||'prod-sync-28';
+ window.LD_URL=function(path){const u=new URL(path,origin),key=u.pathname.replace(/\/+$/,'')||'/';if(!routes[key])return null;const target=new URL(routes[key]+u.search+u.hash,base);target.searchParams.set('v',release);return target.href};
  const blocked=[];window.OB_PREVIEW_BLOCKED=blocked;
  function note(kind,url){blocked.push({kind,url:String(url||'')})}
  function toast(){
