@@ -22,6 +22,7 @@ ORIGIN = 'https://xn--80abtjtnmcm9em.xn--p1ai'
 OUT = Path(os.environ.get('QA_OUTPUT', 'qa-results'))
 OUT.mkdir(parents=True, exist_ok=True)
 ROWS, ERRORS = [], []
+LAST_VISIT = 0.0
 SCENARIOS = [
     (1.0, [(1366, 768), (1440, 900), (1920, 1080)]),
     (1.25, [(1093, 614), (1536, 864)]),
@@ -100,9 +101,18 @@ def close_form(browser):
 
 
 def visit(browser, path):
-    browser.get(ORIGIN + path + '?ob_demo_sync=windows-qa-' + str(time.time_ns()))
+    global LAST_VISIT
+    delay = 6 - (time.monotonic() - LAST_VISIT)
+    if delay > 0:
+        time.sleep(delay)
+    LAST_VISIT = time.monotonic()
+    browser.get(ORIGIN + path)
+    body = browser.execute_script('return document.body.innerText')
+    if 'Forbidden' in body and ('456' in body or '403' in body):
+        raise RuntimeError('The server refused this test session; stopping without retries or bypassing the refusal')
     browser.execute_async_script('''const done=arguments[arguments.length-1];
       Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,7000))]).then(()=>done(true));''')
+    time.sleep(1.3)  # Let the site's native page fade finish before visual capture.
 
 
 def screenshot(browser, name):
