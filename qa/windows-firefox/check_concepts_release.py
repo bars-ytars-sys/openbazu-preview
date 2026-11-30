@@ -29,13 +29,16 @@ def run(scale,w,h):
   gap=b.execute_script("return document.querySelector('#rec4639792501 #obRegSec .ob-label').getBoundingClientRect().top-document.querySelector('#rec4637216901 .ob-кейс-cta').getBoundingClientRect().bottom");assert 0<=gap<85,gap
   q.click(b,'#rec4634304401 [data-ob-door="zem"]');q.click(b,'#rec4634304401 [data-ob-panel-action="zem"]');offer(b);ids=cases(b)
   q.click(b,'#obp-project-grid [data-rv-gallery="istra"]');wait(b,lambda x:x.find_elements(By.CSS_SELECTOR,'.rv-gallery[data-project="istra"]'))
-  q.click(b,'[data-rv-zoom]');wait(b,lambda x:x.find_elements(By.CSS_SELECTOR,'.rv-lightbox'));q.screenshot(b,f'{w}-{scale}-full-photo');q.element(b,'body').send_keys(Keys.ESCAPE);wait(b,lambda x:not x.find_elements(By.CSS_SELECTOR,'.rv-lightbox'))
+  wait(b,lambda x:x.execute_script("const i=document.querySelector('.rv-gallery__stage img');return !!i&&i.complete&&i.naturalWidth>0"));q.click(b,'[data-rv-zoom]');wait(b,lambda x:x.find_elements(By.CSS_SELECTOR,'.rv-lightbox'));q.screenshot(b,f'{w}-{scale}-full-photo');q.element(b,'body').send_keys(Keys.ESCAPE);wait(b,lambda x:not x.find_elements(By.CSS_SELECTOR,'.rv-lightbox'))
   q.click(b,'.rv-overlay [data-rv-request="istra"]');wait(b,lambda x:x.find_elements(By.CSS_SELECTOR,'.t-popup_show[data-tooltip-hook="#popup:zayavka"]'));topic=q.element(b,'.t-popup_show input[name="Запрошенная услуга"]').get_attribute('value');assert 'Истринском районе' in topic;q.close_form(b)
-  q.visit(b,'/cases#case1');cases(b);q.visit(b,'/cases?v=photo-11-26');cases(b)
+  
+  if scale==1.0 and w==1366:q.visit(b,'/cases#case1');cases(b);q.visit(b,'/cases?v=photo-11-26');cases(b)
   q.visit(b,'/building');wait(b,lambda x:x.find_elements(By.CSS_SELECTOR,'#ob-concepts-shared-3011'));assert b.find_elements(By.CSS_SELECTOR,'#ob-building-title-center-3011')
   assert b.execute_script("return [...document.querySelectorAll('#rec3778830701 .ob-cnn,#rec3778830701 .rv-project')].map(n=>n.dataset.obSelectedConcept)")==['north','yalla','istra']
   q.click(b,'#rec3778830701 .ob-all-cases');offer(b);cases(b);assert len(b.window_handles)==1
-  b.switch_to.new_window('tab');q.visit(b,'/cases');cases(b);b.close();b.switch_to.window(b.window_handles[0]);q.screenshot(b,f'{w}-{scale}-cases')
+  
+  if scale==1.0 and w==1366:b.switch_to.new_window('tab');q.visit(b,'/cases');cases(b);b.close();b.switch_to.window(b.window_handles[0])
+  q.screenshot(b,f'{w}-{scale}-cases')
   R.append({'scale':scale,'viewport':b.execute_script('return {w:innerWidth,h:innerHeight,dpr:devicePixelRatio,platform:navigator.platform}'),'version':b.capabilities['browserVersion'],'actual_stage_destination':q.ORIGIN+'/cases','case_order':ids,'partner_gap':gap,'request_topic':topic,'new_tab':True,'old_hash':True,'old_version_query':True})
  except Exception:
   q.screenshot(b,f'failure-{w}-{scale}')

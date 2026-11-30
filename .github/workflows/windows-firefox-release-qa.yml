@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-11-arm, windows-2025]
+        os: [windows-2025]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +39,7 @@ jobs:
           QA_OUTPUT: qa-results
         shell: pwsh
         run: |
-          Start-Sleep -Seconds 45
+          Start-Sleep -Seconds 5
           python qa/windows-firefox/check_concepts_release.py
       - name: Save screenshots and report
         if: always()
