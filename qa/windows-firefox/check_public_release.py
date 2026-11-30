@@ -21,7 +21,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 ORIGIN = 'https://xn--80abtjtnmcm9em.xn--p1ai'
 OUT = Path(os.environ.get('QA_OUTPUT', 'qa-results'))
 OUT.mkdir(parents=True, exist_ok=True)
-ROWS, ERRORS = [], []
+ROWS, ERRORS, NORMAL_REFRESHES = [], [], []
 LAST_VISIT = 0.0
 SCENARIOS = [
     (1.0, [(1366, 768), (1440, 900), (1920, 1080)]),
@@ -112,6 +112,13 @@ def visit(browser, path):
     browser.execute_async_script('''const done=arguments[arguments.length-1];
       Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,7000))]).then(()=>done(true));''')
     time.sleep(1.3)  # Let the site's native page fade finish before visual capture.
+    if path == '/building' and not browser.find_elements(By.CSS_SELECTOR, '#ob-building-title-center-3011'):
+        before = browser.execute_script('return {url:location.href,modified:document.lastModified}')
+        screenshot(browser, 'initial-old-response-' + str(len(NORMAL_REFRESHES)))
+        browser.refresh()  # One ordinary browser refresh after publication; no URL or UA substitution.
+        browser.execute_async_script('const done=arguments[arguments.length-1];document.fonts.ready.then(()=>done(true));')
+        time.sleep(1.3)
+        NORMAL_REFRESHES.append({'before':before,'after':browser.execute_script('return {url:location.href,modified:document.lastModified,releasePresent:!!document.getElementById("ob-building-title-center-3011")}')})
 
 
 def screenshot(browser, name):
@@ -130,20 +137,25 @@ def check(browser, scale, width, height):
     label=f'{os.environ.get("WINDOWS_QA_RUNNER")}-{width}-{scale}'
     visit(browser,'/building')
     wait_for(browser,lambda b:b.find_elements(By.CSS_SELECTOR,'#ob-building-title-center-3011'))
-    hero=browser.execute_script(r"""const root=document.querySelector('#rec1989914461'),rect=n=>{const r=n.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}},title=root.querySelector('[data-elem-id="1772575465505000007"]'),copy=root.querySelector('[data-elem-id="1772576967362000008"]'),photo=root.querySelector('[data-elem-id="1780865469656000002"]'),atom=photo.querySelector('.tn-atom'),t=title.querySelector('.tn-atom'),a=copy.querySelector('.tn-atom'),range=document.createRange();range.selectNodeContents(a);const node=[...t.childNodes].find(x=>x.nodeType===3),text=node.textContent.toLowerCase(),bounds=word=>{const r=document.createRange(),i=text.indexOf(word);r.setStart(node,i);r.setEnd(node,i+word.length);return rect(r)};return{root:rect(root),title:rect(title),copy:rect(copy),copyInk:rect(range),photo:rect(photo),titleAlign:getComputedStyle(t).textAlign,copyAlign:getComputedStyle(a).textAlign,image:getComputedStyle(atom).backgroundImage,size:getComputedStyle(atom).backgroundSize,position:getComputedStyle(atom).backgroundPosition,words:['строительство','баз','отдыха'].map(bounds),text:a.textContent,zoom:parseFloat(getComputedStyle(title).zoom)||1,overflow:window.scrollMaxX||0,nativeForms:document.querySelectorAll('form').length};""")
+    hero=browser.execute_script(r"""const root=document.querySelector('#rec1989914461'),rect=n=>{const r=n.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}},title=root.querySelector('[data-elem-id="1772575465505000007"]'),copy=root.querySelector('[data-elem-id="1772576967362000008"]'),photo=root.querySelector('[data-elem-id="1780865469656000002"]'),atom=photo.querySelector('.tn-atom'),t=title.querySelector('.tn-atom'),a=copy.querySelector('.tn-atom'),range=document.createRange();range.selectNodeContents(a);const node=[...t.childNodes].find(x=>x.nodeType===3),text=node.textContent.toLowerCase(),bounds=word=>{const r=document.createRange(),i=text.indexOf(word);r.setStart(node,i);r.setEnd(node,i+word.length);return rect(r)};return{root:rect(root),title:rect(title),copy:rect(copy),copyInk:rect(range),photo:rect(photo),titleAlign:getComputedStyle(t).textAlign,copyAlign:getComputedStyle(a).textAlign,image:getComputedStyle(atom).backgroundImage,size:getComputedStyle(atom).backgroundSize,position:getComputedStyle(atom).backgroundPosition,words:['строительство','баз','отдыха'].map(bounds),text:a.textContent,zoom:parseFloat(getComputedStyle(title).zoom)||1,overflow:window.scrollMaxX||0,nativeForms:document.querySelectorAll('form').length,desktop:matchMedia('(min-width:960px)').matches,wide:matchMedia('(min-width:1440px)').matches};""")
     assert hero['overflow']==0 and hero['nativeForms']==16,hero
     assert normalize(hero['text']).endswith('Работаем с участками любой сложности и подбираем оптимальные решения под ваш бюджет и формат проекта.'),hero
-    assert hero['titleAlign']=='center' and hero['copyAlign']=='center',hero
-    assert abs(hero['title']['x']+hero['title']['width']/2-hero['copy']['x']-hero['copy']['width']/2)<2,hero
     assert hero['copyInk']['bottom']<hero['root']['bottom']+1,hero
-    assert 'stroyka-komanda-2k-flagi.webp' in hero['image'] and hero['size']=='cover' and hero['position']=='42% 55%',hero
-    zoom=hero['zoom'];wide=viewport['width']>=1440
-    assert abs(hero['title']['y']/zoom-(120 if wide else 100))<2,hero
-    expected={'x':700 if wide else 505,'y':65,'width':730 if wide else 451,'height':555 if wide else 472}
-    for key,value in expected.items():assert abs(hero['photo'][key]-value*zoom)<3,(key,hero)
-    if wide:
-        assert abs(hero['words'][0]['y']-hero['words'][1]['y'])<2,hero
-        assert hero['words'][2]['y']>hero['words'][1]['y']+hero['words'][1]['height']/2,hero
+    assert 'stroyka-komanda-2k-flagi.webp' in hero['image'] and hero['size']=='cover',hero
+    if hero['desktop']:
+        assert hero['titleAlign']=='center' and hero['copyAlign']=='center',hero
+        assert abs(hero['title']['x']+hero['title']['width']/2-hero['copy']['x']-hero['copy']['width']/2)<2,hero
+        zoom=hero['zoom'];wide=hero['wide']
+        assert abs(hero['title']['y']/zoom-(120 if wide else 100))<2,hero
+        assert hero['position']=='42% 55%',hero
+        expected={'x':700 if wide else 505,'y':65,'width':730 if wide else 451,'height':555 if wide else 472}
+        for key,value in expected.items():assert abs(hero['photo'][key]-value*zoom)<3,(key,hero)
+        if wide:
+            assert abs(hero['words'][0]['y']-hero['words'][1]['y'])<2,hero
+            assert hero['words'][2]['y']>hero['words'][1]['y']+hero['words'][1]['height']/2,hero
+    else:
+        assert hero['photo']['bottom']<hero['title']['y'],hero
+        assert hero['photo']['right']<=hero['root']['right']+2,hero
     screenshot(browser,label+'-approved-hero')
     navigation=None
     if width==1366 and scale==1:
@@ -185,6 +197,6 @@ if __name__ == '__main__':
     try:
         main()
     finally:
-        report = {'result':'failed' if ERRORS else 'passed','platform':platform.platform(),'runner':os.environ.get('WINDOWS_QA_RUNNER'),'rows':ROWS,'errors':ERRORS,'real_leads_submitted':0,'site_changes':0,'isolated_temporary_profiles':True,'browser_mode':'normal Firefox window','scale_note':'Firefox render scale (layout.css.devPixelsPerPx), not a claim about the user computer display setting.'}
+        report = {'result':'failed' if ERRORS else 'passed','platform':platform.platform(),'runner':os.environ.get('WINDOWS_QA_RUNNER'),'rows':ROWS,'errors':ERRORS,'real_leads_submitted':0,'site_changes':0,'isolated_temporary_profiles':True,'browser_mode':'normal Firefox window','ordinary_browser_refreshes':NORMAL_REFRESHES,'scale_note':'Firefox render scale (layout.css.devPixelsPerPx), not a claim about the user computer display setting.'}
         (OUT / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
         print(json.dumps({'result':report['result'],'groups':len(ROWS),'errors':len(ERRORS)}), flush=True)
