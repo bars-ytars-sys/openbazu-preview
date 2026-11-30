@@ -1,8 +1,8 @@
-name: Windows Firefox construction hero QA
+name: Windows Firefox concepts release QA
 
 on:
   push:
-    branches: [codex/windows-firefox-30-11-2026]
+    branches: [codex/windows-concepts-release-3011]
     paths:
       - .github/workflows/windows-firefox-release-qa.yml
       - qa/windows-firefox/**
@@ -34,12 +34,13 @@ jobs:
         run: python -m pip install --disable-pip-version-check selenium==4.54.0
       - name: Verify the public release in installed Firefox
         env:
+          PYTHONUTF8: "1"
           WINDOWS_QA_RUNNER: ${{ matrix.os }}
           QA_OUTPUT: qa-results
         shell: pwsh
         run: |
           Start-Sleep -Seconds 45
-          python qa/windows-firefox/check_public_release.py
+          python qa/windows-firefox/check_concepts_release.py
       - name: Save screenshots and report
         if: always()
         uses: actions/upload-artifact@v4
