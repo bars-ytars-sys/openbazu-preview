@@ -62,7 +62,6 @@ def make_browser(scale):
     options = Options()
     options.binary_location = firefox_path()
     options.page_load_strategy = 'eager'
-    options.add_argument('-headless')
     options.set_preference('app.update.auto', False)
     options.set_preference('layout.css.devPixelsPerPx', str(scale))
     service = Service(executable_path=service_path(), log_output=str(OUT / f'geckodriver-{scale}.log'))
@@ -186,6 +185,6 @@ if __name__ == '__main__':
     try:
         main()
     finally:
-        report = {'result':'failed' if ERRORS else 'passed','platform':platform.platform(),'runner':os.environ.get('WINDOWS_QA_RUNNER'),'rows':ROWS,'errors':ERRORS,'real_leads_submitted':0,'site_changes':0,'isolated_temporary_profiles':True,'scale_note':'Firefox render scale (layout.css.devPixelsPerPx), not a claim about the user computer display setting.'}
+        report = {'result':'failed' if ERRORS else 'passed','platform':platform.platform(),'runner':os.environ.get('WINDOWS_QA_RUNNER'),'rows':ROWS,'errors':ERRORS,'real_leads_submitted':0,'site_changes':0,'isolated_temporary_profiles':True,'browser_mode':'normal Firefox window','scale_note':'Firefox render scale (layout.css.devPixelsPerPx), not a claim about the user computer display setting.'}
         (OUT / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
         print(json.dumps({'result':report['result'],'groups':len(ROWS),'errors':len(ERRORS)}), flush=True)
