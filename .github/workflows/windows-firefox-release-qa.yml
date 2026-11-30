@@ -1,8 +1,8 @@
-name: Windows Firefox release QA
+name: Windows Firefox construction hero QA
 
 on:
   push:
-    branches: [codex/windows-firefox-29-11-2026]
+    branches: [codex/windows-firefox-30-11-2026]
     paths:
       - .github/workflows/windows-firefox-release-qa.yml
       - qa/windows-firefox/**
