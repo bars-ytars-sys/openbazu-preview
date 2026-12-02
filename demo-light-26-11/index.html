@@ -875,7 +875,7 @@ window.addEventListener('click',e=>{const el=e.target.closest?.('button,a');if(!
  else if(el.hasAttribute('data-rv-zoom')){e.preventDefault();e.stopImmediatePropagation();openZoom()}
  else if(el.hasAttribute('data-rv-close')){e.preventDefault();e.stopImmediatePropagation();close()}
  else if(el.dataset.rvGallery){e.preventDefault();e.stopImmediatePropagation();gallery(el.dataset.rvGallery)}
- else if(el.hasAttribute('data-rv-photo')&&active){e.preventDefault();e.stopImmediatePropagation();const[id,n]=el.dataset.rvPhoto.split(':');if(id===active.id)photo(+n)}
+ else if(el.hasAttribute('data-rv-photo')){const[id,n]=el.dataset.rvPhoto.split(':');if(active&&id===active.id){e.preventDefault();e.stopImmediatePropagation();photo(+n)}else if(['own-br','own-bp'].includes(id)&&el.closest('#obp-own-bases')){e.preventDefault();e.stopImmediatePropagation();gallery(id,+n)}}
  else if(['#case6','#case12'].includes(el.getAttribute('href'))){e.preventDefault();e.stopImmediatePropagation();legacy(el.getAttribute('href'))}
 },true);
 function fromHash(){const h=location.hash;if(/^#gallery-(own-br|own-bp)$/.test(h))gallery(h.slice(9));else if(['#case6','#case12'].includes(h))legacy(h)}
