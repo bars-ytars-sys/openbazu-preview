@@ -367,15 +367,17 @@
     "base": "own-bp",
     "position": 9,
     "alt": "Барский дом: спальня",
-    "image": "assets/own-bp-29-04.webp",
-    "thumb": "assets/own-bp-29-04-thumb.webp",
+    "image": "assets/bp-bedroom-linen-0212.webp",
+    "thumb": "assets/bp-bedroom-linen-0212-thumb.webp",
     "source_url": "https://static.tildacdn.com/tild3632-6164-4361-a163-663238333730/photo_2024-06-27_165.jpeg",
     "source_page": "https://barskie-polya.ru/barski",
     "source_sha256": "eafff3dd5db1e678e5ac2afc49b6a5882f13d1a1e5a7dc102b8885a294908f34",
     "source_dimensions": [
       1280,
       960
-    ]
+    ],
+    "retouch": "По просьбе пользователя разглажено белое постельное бельё; встроенный ImageGen, 02.12.2026",
+    "original_demo_image": "assets/own-bp-29-04.webp"
   },
   {
     "base": "own-bp",
