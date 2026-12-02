@@ -874,6 +874,7 @@ window.addEventListener('click',e=>{const el=e.target.closest?.('button,a');if(!
  if(el.hasAttribute('data-rv-close-zoom')){e.preventDefault();e.stopImmediatePropagation();closeZoom()}
  else if(el.hasAttribute('data-rv-zoom')){e.preventDefault();e.stopImmediatePropagation();openZoom()}
  else if(el.hasAttribute('data-rv-close')){e.preventDefault();e.stopImmediatePropagation();close()}
+ else if(el.matches('.rv-gallery__actions a')&&active&&['own-br','own-bp'].includes(active.id)&&el.getAttribute('href')===active.website){close()}
  else if(el.dataset.rvGallery){e.preventDefault();e.stopImmediatePropagation();gallery(el.dataset.rvGallery)}
  else if(el.hasAttribute('data-rv-photo')){const[id,n]=el.dataset.rvPhoto.split(':');if(active&&id===active.id){e.preventDefault();e.stopImmediatePropagation();photo(+n)}else if(['own-br','own-bp'].includes(id)&&el.closest('#obp-own-bases')){e.preventDefault();e.stopImmediatePropagation();gallery(id,+n)}}
  else if(['#case6','#case12'].includes(el.getAttribute('href'))){e.preventDefault();e.stopImmediatePropagation();legacy(el.getAttribute('href'))}
