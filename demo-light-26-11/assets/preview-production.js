@@ -25,13 +25,17 @@
  XMLHttpRequest.prototype.send=function(){if(this._obPreviewBlocked){note('xhr',this._obPreviewURL);return}return send.apply(this,arguments)};
  navigator.sendBeacon=function(url){note('beacon',url);return false};
  HTMLFormElement.prototype.submit=function(){note('form',this.action);toast()};
- window.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();note('form',e.target.action);toast()},true);
+ window.addEventListener('submit',e=>{if(e.target.matches('[data-ob-demo-form]'))return;e.preventDefault();e.stopImmediatePropagation();note('form',e.target.action);toast()},true);
  window.addEventListener('click',e=>{
+  if(window.OB_DEMO_REQUEST_TRIGGER?.(e))return;
   const submit=e.target.closest?.('form button[type="submit"],form input[type="submit"],form .t-submit');
+  if(submit?.closest('[data-ob-demo-form]'))return;
   if(submit){e.preventDefault();e.stopImmediatePropagation();note('form-click',submit.form?.action);toast();return}
   const a=e.target.closest?.('a[href]');if(!a)return;const href=a.getAttribute('href');
   if(!href||href.startsWith('#')||/^(tel:|mailto:|javascript:)/i.test(href))return;
   let u;try{u=new URL(href,location.href)}catch{return}
   if(u.origin===origin||(u.origin===location.origin&&(routes[u.pathname.replace(/\/+$/,'')||'/']||!u.pathname.startsWith(base.pathname)))){const target=window.LD_URL(u.pathname+u.search+u.hash);if(target)a.href=target}
  },true);
+ const demoStyle=document.createElement('link');demoStyle.rel='stylesheet';demoStyle.href=new URL('assets/request-demos-0212.css',base);document.head.appendChild(demoStyle);
+ const demoScript=document.createElement('script');demoScript.src=new URL('assets/request-demos-0212.js',base);document.head.appendChild(demoScript);
 })();
