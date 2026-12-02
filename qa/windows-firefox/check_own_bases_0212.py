@@ -32,7 +32,7 @@ def run(scale,width,height):
    assert not b.find_elements(By.CSS_SELECTOR,'.rv-overlay')
    contains=b.execute_script('return [...document.querySelector(".t-popup_show form").elements].some(x=>String(x.value||"").includes(arguments[0]))',title);assert contains
    q.screenshot(b,f'{width}-{scale}-{ident}-native-form');q.click(b,'.t-popup_show .t-popup__close-wrapper');q.wait_for(b,lambda x:not x.find_elements(By.CSS_SELECTOR,'.t-popup_show'))
-   q.click(b,f'#obp-own-bases [data-rv-photo="{ident}:1"]');q.wait_for(b,lambda x:q.element(x,'.rv-gallery__counter').text==f'2 / {count}');q.element(b,'body').send_keys(Keys.ESCAPE)
+   q.click(b,f'#obp-own-bases [data-rv-photo="{ident}:1"]');q.wait_for(b,lambda x:''.join(q.element(x,'.rv-gallery__counter').text.split())==f'2/{count}');q.element(b,'body').send_keys(Keys.ESCAPE)
    rows.append({'viewport':width,'scale':scale,'id':ident,'photos':count,'native_form_topic_verified':contains,'hero':hero,'firefox':b.capabilities['browserVersion']})
   assert b.execute_script('return document.documentElement.scrollWidth<=innerWidth+1')
   assert len(b.window_handles)==1
