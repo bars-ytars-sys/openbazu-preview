@@ -1,0 +1,534 @@
+[
+  {
+    "base": "own-br",
+    "position": 0,
+    "alt": "Панорама: зимний вид дома",
+    "image": "assets/br-winter-0212-01.webp",
+    "thumb": "assets/br-winter-0212-01-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tila6432-6433-4730-a137-633633623032/hero-panorama-garlan.webp",
+    "source_page": "https://ecobr.ru/doma/panorama",
+    "source_sha256": "f08c6babe1e1fdd1ba67bb1b8f1de2de19eeae00f884525a0ed62faf78126bc2",
+    "source_dimensions": [
+      1680,
+      830
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 1,
+    "alt": "Барнхаус-4: зимний вид дома",
+    "image": "assets/br-winter-0212-02.webp",
+    "thumb": "assets/br-winter-0212-02-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tila6563-6464-4139-b463-356339333037/house-winter-barn-4-.webp",
+    "source_page": "https://ecobr.ru/doma/barn-4",
+    "source_sha256": "5744d88b6e7e6d2e72b4250b5a02156dd80fdfbddf46485011a47268799af494",
+    "source_dimensions": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 2,
+    "alt": "Барнхаус-4: гостиная",
+    "image": "assets/br-winter-0212-03.webp",
+    "thumb": "assets/br-winter-0212-03-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild6165-6539-4661-a163-363134366236/IMG_5645-HDR.jpg",
+    "source_page": "https://ecobr.ru/doma/barn-4",
+    "source_sha256": "7cf177bca621bf86b55f1c92c68240e98833e3f51ae4bd97468a9bfe1daf759c",
+    "source_dimensions": [
+      1680,
+      1120
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 3,
+    "alt": "Панорама: спальня",
+    "image": "assets/br-winter-0212-04.webp",
+    "thumb": "assets/br-winter-0212-04-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild6566-3864-4134-b338-663765613833/photo_2026-04-01_21-.jpg",
+    "source_page": "https://ecobr.ru/doma/panorama",
+    "source_sha256": "460f35b6cbeca8a6509e41a1375c65777c5b4c8b90f07bb30ec2e7c91d3eb32a",
+    "source_dimensions": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 4,
+    "alt": "Панорама: гостиная с высокими окнами",
+    "image": "assets/br-winter-0212-05.webp",
+    "thumb": "assets/br-winter-0212-05-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3565-6164-4162-b763-396136623062/photo_2026-04-02_18-.webp",
+    "source_page": "https://ecobr.ru/doma/panorama",
+    "source_sha256": "d2b1de909368022bfe86a87d48bf160e8fbdc3c386c0ffb16a113eb5bf243ea2",
+    "source_dimensions": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 5,
+    "alt": "Панорама: обеденная зона",
+    "image": "assets/br-winter-0212-06.webp",
+    "thumb": "assets/br-winter-0212-06-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3039-6163-4461-a433-653635363263/photo_2026-04-02_18-.jpg",
+    "source_page": "https://ecobr.ru/doma/panorama",
+    "source_sha256": "6aa0c87fa20caf2f02fed293bdeca8cf8e586260ad09d1df93f75d1577da8cb9",
+    "source_dimensions": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 6,
+    "alt": "Панорама: кухня",
+    "image": "assets/br-winter-0212-07.webp",
+    "thumb": "assets/br-winter-0212-07-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3363-3631-4132-b738-666137656563/photo_2026-04-02_18-.jpg",
+    "source_page": "https://ecobr.ru/doma/panorama",
+    "source_sha256": "a76a14081e0eeddc2745d057d30700166c81db3c5a663277fa672542600167c2",
+    "source_dimensions": [
+      1086,
+      1447
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 7,
+    "alt": "Панорама: спальня с панорамным окном",
+    "image": "assets/br-winter-0212-08.webp",
+    "thumb": "assets/br-winter-0212-08-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3664-3130-4262-a166-326130636537/photo_2026-04-01_21-.jpg",
+    "source_page": "https://ecobr.ru/doma/panorama",
+    "source_sha256": "7a2e4f1859b359f3966cbfb7da6bc7eccb2ab96d488fcfb34ae6938dbdd165d6",
+    "source_dimensions": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 8,
+    "alt": "Панорама: отдельная спальня",
+    "image": "assets/br-winter-0212-09.webp",
+    "thumb": "assets/br-winter-0212-09-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3631-3130-4332-a332-663462353332/photo_2026-04-01_21-.jpg",
+    "source_page": "https://ecobr.ru/doma/panorama",
+    "source_sha256": "51b12994021a6a9cf6c308a2a4061b402897a76690e8308907192c7f57b5cc11",
+    "source_dimensions": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 9,
+    "alt": "Панорама: ванная комната",
+    "image": "assets/br-winter-0212-10.webp",
+    "thumb": "assets/br-winter-0212-10-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3234-3537-4135-a131-356631343431/photo_2026-04-01_16-.jpg",
+    "source_page": "https://ecobr.ru/doma/panorama",
+    "source_sha256": "89dbb32b51fae8a26431de630da1369e3da9aca14e79daea3c55cd868779e189",
+    "source_dimensions": [
+      960,
+      1280
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 10,
+    "alt": "Панорама: душевая",
+    "image": "assets/br-winter-0212-11.webp",
+    "thumb": "assets/br-winter-0212-11-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3034-3761-4162-b033-633561386635/photo_2026-04-01_16-.jpg",
+    "source_page": "https://ecobr.ru/doma/panorama",
+    "source_sha256": "fecc575d4d80f924de50cfeac9560f540b8767a4461a16d08f764be13c548990",
+    "source_dimensions": [
+      960,
+      1280
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 11,
+    "alt": "Барнхаус-4: кухня и обеденная зона",
+    "image": "assets/br-winter-0212-12.webp",
+    "thumb": "assets/br-winter-0212-12-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3230-6434-4434-a538-333732353461/IMG_6818_1.png",
+    "source_page": "https://ecobr.ru/doma/barn-4",
+    "source_sha256": "e8640d38179cdf027a41dcbfbe0ce54ee7ccf4ba44f3f38fbc822b09462a1dfe",
+    "source_dimensions": [
+      1200,
+      801
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 12,
+    "alt": "Барнхаус-4: кухня",
+    "image": "assets/br-winter-0212-13.webp",
+    "thumb": "assets/br-winter-0212-13-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3938-3039-4637-b264-336162633637/IMG_6822_1.png",
+    "source_page": "https://ecobr.ru/doma/barn-4",
+    "source_sha256": "7926dbc7b4fc00002731c3b2ec6ce8fa1f068beaa601e6b8ecb7286051b18dc1",
+    "source_dimensions": [
+      1200,
+      801
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 13,
+    "alt": "Барнхаус-4: спальня с окном",
+    "image": "assets/br-winter-0212-14.webp",
+    "thumb": "assets/br-winter-0212-14-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tila6164-3031-4831-b133-623661356139/gallery-barn-4-10-wi.webp",
+    "source_page": "https://ecobr.ru/doma/barn-4",
+    "source_sha256": "3c0da8241e121f55c8e862e36b74530b2f1c0043a3852d2c424979b72790839b",
+    "source_dimensions": [
+      1500,
+      998
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 14,
+    "alt": "Барнхаус-4: отдельная спальня",
+    "image": "assets/br-winter-0212-15.webp",
+    "thumb": "assets/br-winter-0212-15-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3439-3734-4463-b266-303538363433/IMG_6815_1_1.png",
+    "source_page": "https://ecobr.ru/doma/barn-4",
+    "source_sha256": "43cdb5a19fd3075d8f93020b0866f72b46cdd0d7b77f15604b75f52bc4b24935",
+    "source_dimensions": [
+      1200,
+      801
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 15,
+    "alt": "Барнхаус-4: ванная комната",
+    "image": "assets/br-winter-0212-16.webp",
+    "thumb": "assets/br-winter-0212-16-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild6262-3863-4636-a561-343032623330/IMG_6832_1.png",
+    "source_page": "https://ecobr.ru/doma/barn-4",
+    "source_sha256": "548908d0facb70b254e241a1d1780a4fd54392ecf212cd43008c85aa5812e206",
+    "source_dimensions": [
+      1200,
+      800
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 16,
+    "alt": "Барнхаус-4: комната отдыха в бане",
+    "image": "assets/br-winter-0212-17.webp",
+    "thumb": "assets/br-winter-0212-17-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tila3262-6266-4433-b966-376434373130/gallery-barn-4-4-win.webp",
+    "source_page": "https://ecobr.ru/doma/barn-4",
+    "source_sha256": "2135a704081e1b828c0aac137f3f7bf486b7fd47bbfdbe59423293ad0a267ad8",
+    "source_dimensions": [
+      1500,
+      1002
+    ]
+  },
+  {
+    "base": "own-br",
+    "position": 17,
+    "alt": "Барнхаус-4: интерьер бани",
+    "image": "assets/br-winter-0212-18.webp",
+    "thumb": "assets/br-winter-0212-18-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild6363-3766-4731-a162-326436393266/photo_2026-05-25_23-.jpg",
+    "source_page": "https://ecobr.ru/doma/barn-4",
+    "source_sha256": "7e58151de944b661845b6b4db7103f3343cc2b1e56b92be0629452f660b41f39",
+    "source_dimensions": [
+      1537,
+      1023
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 0,
+    "alt": "Барский дом: зимний вид дома",
+    "image": "assets/bp-winter-0212-01.webp",
+    "thumb": "assets/bp-winter-0212-01-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-20261120/barski.webp",
+    "source_page": "https://barskie-polya.ru/barski",
+    "source_sha256": "e8f5ca71611ae02a9d86bcfc02da20705d35ded0e4f71284e8787aed5e29e47e",
+    "source_dimensions": [
+      1200,
+      798
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 1,
+    "alt": "Шале: дом и баня зимой",
+    "image": "assets/bp-winter-0212-02.webp",
+    "thumb": "assets/bp-winter-0212-02-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-20261120/chalet.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "4e562599a730b09f25b6b7c2f56ae4051c3353b50ee7bfced061ee41a963c34a",
+    "source_dimensions": [
+      1200,
+      900
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 2,
+    "alt": "Шале: фасад и терраса зимой",
+    "image": "assets/bp-winter-0212-03.webp",
+    "thumb": "assets/bp-winter-0212-03-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-gallery-20261120/p064.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "6a9ccf512fe9210541e3a98ee75cd75c40add7af337b6ddac15fa124c9d738b9",
+    "source_dimensions": [
+      1280,
+      853
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 3,
+    "alt": "Шале: банный чан зимой",
+    "image": "assets/bp-winter-0212-04.webp",
+    "thumb": "assets/bp-winter-0212-04-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-gallery-20261120/p040.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "633b739352965a8bf8ece2458ca78cfad98cd38ce56eb3afd46b17c96108dc1a",
+    "source_dimensions": [
+      956,
+      1280
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 4,
+    "alt": "Шале: зимняя территория",
+    "image": "assets/bp-winter-0212-05.webp",
+    "thumb": "assets/bp-winter-0212-05-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-gallery-20261120/p061.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "1d8ddecc9efb9cdb7a5181bfb8decf163ec31133666451fa9871a2a9f736c689",
+    "source_dimensions": [
+      1280,
+      853
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 5,
+    "alt": "Барский дом: беседка зимой",
+    "image": "assets/bp-winter-0212-06.webp",
+    "thumb": "assets/bp-winter-0212-06-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-gallery-20261120/p118.webp",
+    "source_page": "https://barskie-polya.ru/barski",
+    "source_sha256": "6624b4f985a2562ec4158bd06ad03ac380b1c1046164103ec460759198c48036",
+    "source_dimensions": [
+      1280,
+      960
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 6,
+    "alt": "Шале: отдельная баня зимой",
+    "image": "assets/bp-winter-0212-07.webp",
+    "thumb": "assets/bp-winter-0212-07-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-gallery-20261120/p062.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "2261297e54bd38dd6b67949ae4442e0de18b6f1810f1f5fc2cc3e723e2ce36cb",
+    "source_dimensions": [
+      1280,
+      852
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 7,
+    "alt": "Барский дом: гостиная и выход на террасу",
+    "image": "assets/own-bp-29-03.webp",
+    "thumb": "assets/own-bp-29-03-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-retouch-20261124/photo-092.webp",
+    "source_page": "https://barskie-polya.ru/barski",
+    "source_sha256": "9cf6bc9ab51c083a72af1170b130520e7aa05b640569dc111e5fe723a5f47532",
+    "source_dimensions": [
+      1280,
+      960
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 8,
+    "alt": "Шале: кухня и гостиная",
+    "image": "assets/own-bp-29-05.webp",
+    "thumb": "assets/own-bp-29-05-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-retouch-20261124/photo-118.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "88ac8a4ce8aafbb0e6f4ec51461a94ecb89b540f90aa8fd777d34f2df0eaaa48",
+    "source_dimensions": [
+      1680,
+      1119
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 9,
+    "alt": "Барский дом: спальня",
+    "image": "assets/own-bp-29-04.webp",
+    "thumb": "assets/own-bp-29-04-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3632-6164-4361-a163-663238333730/photo_2024-06-27_165.jpeg",
+    "source_page": "https://barskie-polya.ru/barski",
+    "source_sha256": "eafff3dd5db1e678e5ac2afc49b6a5882f13d1a1e5a7dc102b8885a294908f34",
+    "source_dimensions": [
+      1280,
+      960
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 10,
+    "alt": "Шале: спальня",
+    "image": "assets/own-bp-29-06.webp",
+    "thumb": "assets/own-bp-29-06-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-retouch-20261124/chalet-bedroom-window-winter.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "514e4e3525b642e6a0a17b83a5bc78932f11e5e8f9f97490c1377767927e8b80",
+    "source_dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 11,
+    "alt": "Шале: ванная комната",
+    "image": "assets/own-bp-29-07.webp",
+    "thumb": "assets/own-bp-29-07-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-retouch-20261124/chalet-shower-window-winter.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "a23d478e27f3ec35d1320f9d048b9fd88e765b26ddc18dd05f7d7d91a849c458",
+    "source_dimensions": [
+      1448,
+      1086
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 12,
+    "alt": "Шале: вход в баню и купель",
+    "image": "assets/bp-winter-0212-13.webp",
+    "thumb": "assets/bp-winter-0212-13-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3732-6466-4466-a231-613633346364/IMG_9552-218.jpg",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "145e9d757e0fd1febfa892c07164d1c920972fbe813327adbb4f4283165b19e2",
+    "source_dimensions": [
+      1680,
+      2520
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 13,
+    "alt": "Шале: парная",
+    "image": "assets/bp-winter-0212-14.webp",
+    "thumb": "assets/bp-winter-0212-14-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3839-6438-4663-b832-623833666230/IMG_9554-219.jpg",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "0a234f9e375af22a93fac5183519b5a997f4290a2d0d7875d39494e191b284f9",
+    "source_dimensions": [
+      1680,
+      2520
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 14,
+    "alt": "Барский дом: кухня и обеденная зона",
+    "image": "assets/bp-winter-0212-15.webp",
+    "thumb": "assets/bp-winter-0212-15-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3939-3566-4634-a462-623434336561/photo_2024-06-27_165.jpeg",
+    "source_page": "https://barskie-polya.ru/barski",
+    "source_sha256": "4c006ef628f7f11a51c6899100ee355caaebd246e99c55d6453596aa67ba03e4",
+    "source_dimensions": [
+      1280,
+      960
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 15,
+    "alt": "Барский дом: отдельная спальня",
+    "image": "assets/bp-winter-0212-16.webp",
+    "thumb": "assets/bp-winter-0212-16-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild6666-6135-4438-a539-303464613837/photo_2024-06-27_165.jpeg",
+    "source_page": "https://barskie-polya.ru/barski",
+    "source_sha256": "aeb9671df6a3f471927e2ba666f240646d23f9959cde6f0c3e8fb371ef79a61d",
+    "source_dimensions": [
+      1280,
+      960
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 16,
+    "alt": "Барский дом: сауна и душевая",
+    "image": "assets/bp-winter-0212-17.webp",
+    "thumb": "assets/bp-winter-0212-17-thumb.webp",
+    "source_url": "https://static.tildacdn.com/tild3764-6630-4563-a663-646330363735/photo_2024-06-27_165.jpeg",
+    "source_page": "https://barskie-polya.ru/barski",
+    "source_sha256": "4a083ec13b47b5328971fa0e3f4478acea96943e3b4466086a5452b85285d55d",
+    "source_dimensions": [
+      1280,
+      960
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 17,
+    "alt": "Шале: зона отдыха зимой",
+    "image": "assets/bp-winter-0212-18.webp",
+    "thumb": "assets/bp-winter-0212-18-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-gallery-20261120/p063.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "0332929db40ac1eda3871f679fe748b6b5db799389eaf775380b6a7a2fcd1d2f",
+    "source_dimensions": [
+      1280,
+      853
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 18,
+    "alt": "Барский дом: костровая зона зимой",
+    "image": "assets/bp-winter-0212-19.webp",
+    "thumb": "assets/bp-winter-0212-19-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-gallery-20261120/p117.webp",
+    "source_page": "https://barskie-polya.ru/barski",
+    "source_sha256": "9536fb905bf50e46c4f54ba8e7f8da1027d9f050dd18e297de1dd721fa30b64b",
+    "source_dimensions": [
+      1280,
+      960
+    ]
+  },
+  {
+    "base": "own-bp",
+    "position": 19,
+    "alt": "Шале: кресло на зимней террасе",
+    "image": "assets/bp-winter-0212-20.webp",
+    "thumb": "assets/bp-winter-0212-20-thumb.webp",
+    "source_url": "https://bars-ytars-sys.github.io/ber-bar-seasonal-engine/demo/assets/bp-winter-house-gallery-20261120/p059.webp",
+    "source_page": "https://barskie-polya.ru/chalet",
+    "source_sha256": "334f0528171e5e2b538a82597fad014898d8f7a0eed6923e87d0e8c1cfffe5f0",
+    "source_dimensions": [
+      1280,
+      853
+    ]
+  }
+]
