@@ -1,0 +1,36 @@
+name: Homepage own bases production Windows QA
+on:
+  push:
+    branches: [codex/windows-main-own-0212]
+    paths:
+      - .github/workflows/windows-main-own-0212.yml
+      - qa/windows-firefox/**
+permissions:
+  contents: read
+jobs:
+  firefox:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/windows-firefox
+      - name: Record actual Windows environment
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path qa-results | Out-Null
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber,OSArchitecture | ConvertTo-Json | Set-Content qa-results/windows.json
+      - name: Install Selenium
+        run: python -m pip install --disable-pip-version-check selenium==4.54.0
+      - name: Check published homepage in installed normal Firefox
+        env:
+          PYTHONUTF8: '1'
+          QA_OUTPUT: qa-results
+        run: python qa/windows-firefox/check_own_bases_0212.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firefox-windows-own-bases
+          path: qa-results
+          retention-days: 7
