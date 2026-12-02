@@ -238,20 +238,6 @@
     ]
   },
   {
-    "base": "own-br",
-    "position": 17,
-    "alt": "Барнхаус-4: интерьер бани",
-    "image": "assets/br-winter-0212-18.webp",
-    "thumb": "assets/br-winter-0212-18-thumb.webp",
-    "source_url": "https://static.tildacdn.com/tild6363-3766-4731-a162-326436393266/photo_2026-05-25_23-.jpg",
-    "source_page": "https://ecobr.ru/doma/barn-4",
-    "source_sha256": "7e58151de944b661845b6b4db7103f3343cc2b1e56b92be0629452f660b41f39",
-    "source_dimensions": [
-      1537,
-      1023
-    ]
-  },
-  {
     "base": "own-bp",
     "position": 0,
     "alt": "Барский дом: зимний вид дома",
