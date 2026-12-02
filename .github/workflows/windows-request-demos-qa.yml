@@ -1,9 +1,10 @@
 name: Homepage own bases production Windows QA
 on:
+  workflow_dispatch:
   push:
     branches: [codex/windows-main-own-0212]
     paths:
-      - .github/workflows/windows-main-own-0212.yml
+      - .github/workflows/windows-request-demos-qa.yml
       - qa/windows-firefox/**
 permissions:
   contents: read
