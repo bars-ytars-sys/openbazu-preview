@@ -37,5 +37,5 @@
   if(u.origin===origin||(u.origin===location.origin&&(routes[u.pathname.replace(/\/+$/,'')||'/']||!u.pathname.startsWith(base.pathname)))){const target=window.LD_URL(u.pathname+u.search+u.hash);if(target)a.href=target}
  },true);
  const demoStyle=document.createElement('link');demoStyle.rel='stylesheet';demoStyle.href=new URL('assets/request-demos-0212.css',base);document.head.appendChild(demoStyle);
- const demoScript=document.createElement('script');demoScript.src=new URL('assets/request-demos-0212.js',base);document.head.appendChild(demoScript);
+ const demoScript=document.createElement('script');demoScript.src=new URL('assets/request-demos-0212.js?v=feedback-0312',base);document.head.appendChild(demoScript);
 })();
