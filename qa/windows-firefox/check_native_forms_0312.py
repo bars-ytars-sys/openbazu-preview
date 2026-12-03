@@ -37,10 +37,12 @@ def run(scale,width,height):
    assert cfg['success']in message
    b.execute_script('t_forms__showSuccessbox(document.querySelector("#form1934397191"))')
    q.wait_for(b,lambda x:any(n.is_displayed()for n in x.find_elements(By.CSS_SELECTOR,f'[data-ob-service-success="{key}"]')))
+   accent=b.execute_script('return getComputedStyle(document.querySelector("#tildaformsuccesspopupbtn-new")).backgroundColor')
+   assert accent==('rgb(150, 31, 37)'if key=='building'else'rgb(82, 113, 157)'),accent
    q.screenshot(b,f'{width}-{scale}-{key}-native-confirmation')
    assert b.execute_script('return window.__qaBlockedSend')==0
    assert len(b.window_handles)==1
-   rows.append({'viewport':width,'scale':scale,'service':key,'nativeValidation':True,'receiverCount':3,'confirmationRenderedLocally':True,'realLeadsSubmitted':0,'firefox':b.capabilities['browserVersion']});print(json.dumps(rows[-1],ensure_ascii=False),flush=True)
+   rows.append({'viewport':width,'scale':scale,'service':key,'nativeValidation':True,'receiverCount':3,'confirmationRenderedLocally':True,'confirmationAccent':accent,'realLeadsSubmitted':0,'firefox':b.capabilities['browserVersion']});print(json.dumps(rows[-1],ensure_ascii=False),flush=True)
  finally:b.quit()
 if __name__=='__main__':
  try:
