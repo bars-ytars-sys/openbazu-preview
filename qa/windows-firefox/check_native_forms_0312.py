@@ -6,7 +6,7 @@ import check_public_release as q
 DEFS=json.loads(Path(__file__).with_name('service-configs.json').read_text(encoding='utf-8'));BEFORE=json.loads(Path(__file__).with_name('dedicated-before.json').read_text(encoding='utf-8'));rows=[];errors=[]
 CASES={'engineering':['#popup:engineering','#popup:engineering-full'],'building':['#popup:building'],'websites':['#popup:site','#popup:direct','#popup:direct-site']}
 def visible_click(b,selector):
- target=next(n for n in b.find_elements(By.CSS_SELECTOR,selector)if n.is_displayed());b.execute_script('arguments[0].scrollIntoView({block:"center",behavior:"instant"})',target)
+ target=next(n for n in b.find_elements(By.CSS_SELECTOR,selector)if b.execute_script('const r=arguments[0].getBoundingClientRect();return r.width>0&&r.height>0',n));b.execute_script('arguments[0].scrollIntoView({block:"center",behavior:"instant"})',target);q.wait_for(b,lambda _:target.is_displayed(),15)
  def click(_):
   try:target.click();return True
   except q.ElementClickInterceptedException:return False
