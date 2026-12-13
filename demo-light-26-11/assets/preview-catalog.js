@@ -41,16 +41,31 @@
     return result;
   }
   const id = new URL(location.href).searchParams.get('project');
+  // The three featured houses are already on the first catalogue page.
+  // Open the existing Tilda popup without navigating and rebuilding the store.
+  function openProduct(uid) {
+    let tries = 0;
+    function openWhenReady() {
+      if (document.querySelector('.t-popup_show') || ++tries > 50) return;
+      const title = document.querySelector('.js-store-grid-cont .js-product[data-product-uid="'+uid+'"] .js-store-prod-name');
+      if (title && title.getClientRects().length) title.click();
+      if (!document.querySelector('.t-popup_show')) setTimeout(openWhenReady, 550);
+    }
+    openWhenReady();
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a.ob-house');
+    if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const uid = new URL(link.href).searchParams.get('project');
+    if (!/^\d+$/.test(uid) || !document.querySelector('.js-store-grid-cont .js-product[data-product-uid="'+uid+'"]')) return;
+    event.preventDefault();
+    openProduct(uid);
+  });
   if (id && /^\d+$/.test(id)) {
     const clean = new URL(location.href);
     clean.searchParams.delete('project');
     history.replaceState(null,'',clean);
-    const observer = new MutationObserver(() => {
-      const card = document.querySelector('.js-store-grid-cont .js-product[data-product-uid="'+id+'"] .js-store-prod-name');
-      if (card) { observer.disconnect(); setTimeout(()=>card.click(),200); }
-    });
-    observer.observe(document.documentElement,{subtree:true, childList:true});
-    setTimeout(()=>observer.disconnect(),15000);
+    document.addEventListener('DOMContentLoaded',()=>openProduct(id),{once:true});
   }
   // Delegate to the page's read-only transport. Leave forms and transactions blocked.
   const fetchPreview = window.fetch;
