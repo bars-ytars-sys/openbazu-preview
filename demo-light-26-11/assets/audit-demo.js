@@ -10,6 +10,28 @@
     window.dispatchEvent(new CustomEvent('ob:preview-goal',{detail}));
   };
   window.obDemoEvents = () => events.slice();
+  const list=document.querySelector('.ob-house-list');
+  if (list) {
+    const cards=[...list.querySelectorAll('.ob-house')];
+    const filters=document.createElement('div');
+    filters.className='ob-bedrooms';
+    filters.setAttribute('role','group');
+    filters.setAttribute('aria-label','Число спален в трёх проектах');
+    const choices=[['','Все три'], ...cards.map(card=>[card.dataset.model,card.querySelector('.ob-cap + span').textContent.split('·').pop().trim()])];
+    for(const [id,title] of choices){
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=title;
+      button.setAttribute('aria-pressed',String(!id));
+      button.onclick=()=>{
+        cards.forEach(card=>card.hidden=!!id && id!==card.dataset.model);
+        for(const el of filters.children)el.setAttribute('aria-pressed',String(el===button));
+        record('ob_filter_'+(id||'all'));
+      };
+      filters.append(button);
+    }
+    list.prepend(filters);
+  }
   const links = {
     'xn----7sbcscidf0aj2b.xn--p1ai':'ob_land',
     'myshtab.pro':'ob_shtab',
@@ -17,9 +39,11 @@
     'apps.apple.com':'ob_mesto_ios',
     'play.google.com':'ob_mesto_android'
   };
-  document.addEventListener('click', e => {
+  window.addEventListener('click', e => {
     const link=e.target.closest('a,button');
+    if (e.target.closest('.ob-compare:not([open]) summary')) record('ob_compare');
     if (!link) return;
+    if (link.matches('.ob-pdf')) record(link.closest('#ob-example') ? 'ob_project_pdf' : 'ob_guide_pdf');
     if (link.closest('#ob-products-1012')) {
       const goal=link.pathname==='/for-owners' ? 'ob_mesto_owner' : links[link.hostname];
       if (goal) record(goal);
@@ -50,10 +74,10 @@
     dialog.querySelector('form').addEventListener('submit',e=>{
       e.preventDefault();
       record('ob_guide_valid','preview');
-      dialog.querySelector('h2').textContent='Запрос на гайд';
-      e.target.innerHTML='<p role="status">Демо пройдено. На этом шаге читатель получит письмо со ссылкой на гайд. Заявка на консультацию не создаётся.</p><button class="ob-send" type="button">Закрыть</button>';
+      dialog.querySelector('h2').textContent='Гайд по выбору участка';
+      e.target.innerHTML='<p role="status">Скачайте список вопросов для осмотра участка. В демо письмо не отправляется.</p><a class="ob-pdf" href="assets/land-checklist.pdf" download="Выбор участка.pdf">Скачать гайд в PDF ↓</a><button class="ob-send" type="button">Закрыть</button>';
       const close=e.target.querySelector('button');
-      close.onclick=()=>dialog.close(); close.focus();
+      close.onclick=()=>dialog.close(); e.target.querySelector('a').focus();
     });
     dialog.showModal();
   }

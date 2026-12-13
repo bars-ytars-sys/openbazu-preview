@@ -45,3 +45,35 @@ body #ob-products-1012 .obp__card{grid-row:span 4;grid-template-rows:subgrid}}
 #form1934397191 .obctx-fields label:has(select[name="Этап проекта"]){display:none}
 @media(min-width:681px){body #ob-products-1012 .obp__button{width:100%}}
 @media(max-width:380px){#ob-guide-demo{padding:24px 18px}#ob-guide-demo h2{font-size:21px}}
+
+.ob-bedrooms{display:flex;flex-wrap:wrap;gap:6px}
+.ob-bedrooms button{cursor:pointer;background:#fffffb;color:#385981;padding:10px 12px;border:1px solid #bdcfe1;border-radius:22px;font:600 16px/1.2 TildaSans,Arial,sans-serif}
+.ob-bedrooms button[aria-pressed=true]{color:white;background:#496a97;border-color:#496a97}
+.ob-house-list .ob-house[hidden]{display:none}
+#ob-example a.ob-pdf,#ob-guide-demo a.ob-pdf{display:block;color:#365b8d!important;text-decoration:underline!important;text-underline-offset:4px;font:600 17px/1.4 TildaSans,Arial,sans-serif;margin:16px 0 4px;max-width:max-content}
+#rec3841712501 .ob-compare{border-radius:18px;border:1px solid #c8d8e6;background:#fffffb;color:#283d50;margin:20px 0;font:400 18px/1.35 TildaSans,Arial,sans-serif;overflow:hidden}
+.ob-compare summary{cursor:pointer;display:flex;justify-content:space-between;color:#446796;padding:16px 22px;font-weight:700;font-size:20px}
+.ob-compare summary::-webkit-details-marker{display:none}
+.ob-compare summary:after{content:'+'}
+.ob-compare[open] summary:after{content:'−'}
+.ob-compare table{width:100%;border-collapse:collapse;table-layout:fixed;font:inherit}
+.ob-compare th,.ob-compare td{text-align:left;padding:13px 22px;vertical-align:top;border-top:1px solid #d5e0ea;overflow-wrap:anywhere}
+.ob-compare th:first-child{width:21%}
+.ob-compare thead,.ob-compare p{background:#edf3f9}
+.ob-compare p{margin:0;padding:16px 22px;font-size:16px}
+@media(max-width:680px){
+.ob-bedrooms{gap:4px}
+.ob-bedrooms button{font-size:14px;padding:10px 7px;flex:auto}
+#rec3841712501 .ob-compare{font-size:15px}
+.ob-compare table,.ob-compare tbody,.ob-compare thead{display:block}
+.ob-compare tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ob-compare th,.ob-compare td{padding:9px 10px}
+.ob-compare th:first-child,.ob-compare td[colspan="2"]{width:auto;grid-column:1/-1}
+.ob-compare tbody th{color:#426693;background:#f4f7fa}
+.ob-compare thead th:first-child{display:none}
+.ob-compare p{font-size:14px;padding:13px 10px}
+}
+
+.ob-bedrooms,.ob-house-list .ob-note{background:#f7f9fa;border-radius:16px}
+.ob-house-list .ob-note{padding:8px 10px;margin:0}
+.ob-compare{scroll-margin:100px}
