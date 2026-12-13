@@ -1,0 +1,47 @@
+/* Scoped to the demo. Keep the existing desktop hero position and mobile flow. */
+#ob-bzw .ob-project-link,#ob-bzw .ob-guide-link{pointer-events:auto!important;display:block;color:#fffffb!important;text-decoration:none!important;cursor:pointer}
+#ob-bzw .ob-guide-link{background:none;border:none;border-top:1px solid #ffffff59;margin:10px 0 -4px;padding:9px 0 4px;box-sizing:border-box;width:100%;text-align:left;font:600 14px/1.3 TildaSans,Arial,sans-serif}
+#ob-bzw .ob-guide-link span{float:right}
+#ob-bzw .ob-guide-link:hover{text-decoration:underline!important;text-underline-offset:3px}
+#ob-bzw :focus-visible{outline:2px solid white;outline-offset:3px}
+#ob-guide-demo{width:min(440px,calc(100vw - 24px));border:0;border-radius:26px;margin:auto;padding:30px;background:#fffffb;color:#313a39;font:17px/1.45 TildaSans,Arial,sans-serif;box-sizing:border-box;max-height:92dvh}
+#ob-guide-demo::backdrop{background:#152538a8}
+#ob-guide-demo h2{color:#52719d;font:700 25px/1.12 EngraversGothic,Arial,sans-serif;text-transform:uppercase;margin:0 26px 14px 0}
+#ob-guide-demo p{margin:0 0 18px}
+#ob-guide-demo button{box-sizing:border-box;cursor:pointer;border:none}
+#ob-guide-demo .ob-close{position:absolute;right:10px;top:10px;width:40px;height:40px;background:#edf2f6;border-radius:50%;font:24px/1 Arial;color:#31547f}
+#ob-guide-demo input[type=email],#form1934397191 .obctx-fields .ob-project-field{display:block;width:100%;border:1px solid #c6d3df;border-radius:12px;padding:10px 12px;color:#313a39;background:#fff;box-sizing:border-box;font:16px/1.4 TildaSans,Arial,sans-serif;margin:4px 0 12px;min-height:44px}
+#form1934397191 .obctx-fields .ob-project-row{grid-column:1/-1;color:#313a39;font:16px/1.4 TildaSans,Arial,sans-serif}
+#ob-guide-demo .ob-accept{display:flex;align-items:flex-start;gap:8px;font-size:14px}
+#ob-guide-demo .ob-accept input{flex:none;width:17px;height:17px;margin:2px 0;accent-color:#52719d}
+#ob-guide-demo .ob-accept a{color:#41628a;text-decoration:underline}
+#ob-guide-demo .ob-send{width:100%;padding:14px;border-radius:14px 14px 0;background:#52719d;color:#fff;font:600 17px/1.3 TildaSans,Arial,sans-serif;margin:20px 0 0}
+#ob-guide-demo small{display:block;margin-top:12px;color:#586774}
+body #ob-products-1012 .obp__card{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:100%;align-items:start}
+body #ob-products-1012 .obp__extra{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+body #ob-products-1012 .obp__extra .obp__guest,body #ob-products-1012 .obp__extra .obp__stores{margin:0;gap:8px}
+body #ob-products-1012 .obp__extra a{font-size:14px}
+body #ob-products-1012 .obp__extra .obp__stores a{padding:5px 8px;min-height:34px}
+@media(min-width:681px){body #ob-products-1012 .obp__grid{grid-template-rows:auto auto auto auto;row-gap:0}
+body #ob-products-1012 .obp__card{grid-row:span 4;grid-template-rows:subgrid}}
+@media(max-width:680px){body #ob-products-1012 .obp__extra{gap:4px 16px}body #ob-products-1012 .obp__extra .obp__stores{flex:1 0 100%}}
+/* All three house prices and sizes remain visible without rotating or hovering. */
+.ob-мм .ob-веер.ob-house-list{height:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;overflow:visible}
+.ob-house-list .ob-house{display:grid;grid-template-columns:32% 1fr;gap:20px;align-items:center;padding:10px 18px 10px 10px;border:1px solid #d5e0e8;background:#fffffb;color:#313a39!important;border-radius:21px;text-decoration:none!important;box-shadow:0 5px 22px #19395708;transition:border-color .2s,box-shadow .2s;min-width:0}
+.ob-house-list .ob-house:hover,.ob-house-list .ob-house:focus-visible{border-color:#52719d;box-shadow:0 5px 22px #19395714}
+.ob-house-list .ob-house img{width:100%;height:100%;min-height:118px;max-height:146px;object-fit:cover;border-radius:13px;display:block}
+.ob-house-list .ob-house strong{color:#313a39;font:700 22px/1.1 EngraversGothic,Arial,sans-serif;text-transform:uppercase}
+.ob-house-list .ob-house .ob-info{display:grid;gap:6px;min-width:0;font:400 16px/1.25 TildaSans,Arial,sans-serif}
+.ob-house-list .ob-cap{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.ob-house-list .ob-cap b{color:#45638b;font:700 20px/1.1 TildaSans,Arial,sans-serif;white-space:nowrap}
+.ob-house-list .ob-kit{color:#52605e;font-size:15px}
+.ob-house-list .ob-open{font-weight:600;color:#416491}
+.ob-house-list .ob-open i{font-style:normal;margin-left:6px}
+.ob-house-list .ob-note{font:400 15px/1.35 TildaSans,Arial,sans-serif;margin:0 4px;color:#566461}
+@media(max-width:1150px){.ob-house-list .ob-house{gap:12px}.ob-house-list .ob-house .ob-info{font-size:15px}.ob-house-list .ob-cap b,.ob-house-list .ob-house strong{font-size:18px}}
+@media(max-width:500px){.ob-house-list .ob-house{padding:8px;grid-template-columns:30% 1fr;gap:10px;border-radius:16px}.ob-house-list .ob-house .ob-info{font-size:14px;gap:5px}.ob-house-list .ob-kit{font-size:14px}.ob-house-list .ob-cap b,.ob-house-list .ob-house strong{font-size:17px}.ob-house-list .ob-house img{min-height:126px}.ob-house-list .ob-note{font-size:14px}}
+
+#form1934397191 .obctx-fields .ob-project-row + .ob-project-row{margin-top:-6px}
+#form1934397191 .obctx-fields label:has(select[name="Этап проекта"]){display:none}
+@media(min-width:681px){body #ob-products-1012 .obp__button{width:100%}}
+@media(max-width:380px){#ob-guide-demo{padding:24px 18px}#ob-guide-demo h2{font-size:21px}}
