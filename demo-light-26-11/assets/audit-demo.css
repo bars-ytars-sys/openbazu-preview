@@ -77,3 +77,14 @@ body #ob-products-1012 .obp__card{grid-row:span 4;grid-template-rows:subgrid}}
 .ob-bedrooms,.ob-house-list .ob-note{background:#f7f9fa;border-radius:16px}
 .ob-house-list .ob-note{padding:8px 10px;margin:0}
 .ob-compare{scroll-margin:100px}
+
+#ob-products-1012 .obp__body .obp__guest{color:#416491!important;text-decoration:underline!important;text-underline-offset:3px}
+#ob-products-1012 .obp__app-label{font:500 15px/1.3 TildaSans,Arial,sans-serif;color:#445876}
+#ob-products-1012 .obp__extra{row-gap:7px}
+@media(min-width:961px){
+html body #allrecords #rec3452320701.obp2611-ready .obp2611__copy{width:37%!important;max-width:528px!important}
+html body #allrecords #rec3452320701.obp2611-ready .obp2611__copy .obp2611__title{font-size:clamp(30px,2.77vw,42px)!important;line-height:1.13!important}
+html body #allrecords #rec3452320701.obp2611-ready .obp2611__copy .obp2611__lead{font-size:clamp(17px,1.44vw,21px)!important;line-height:1.42!important;margin-top:22px!important}
+}
+
+@media(min-width:961px){html body #allrecords #rec3452320701.obp2611-ready .obp2611__copy .obp2611__title span{display:block!important}}

@@ -43,12 +43,12 @@
     const link=e.target.closest('a,button');
     if (e.target.closest('.ob-compare:not([open]) summary')) record('ob_compare');
     if (!link) return;
-    if (link.matches('.ob-pdf')) record(link.closest('#ob-example') ? 'ob_project_pdf' : 'ob_guide_pdf');
+    if (link.matches('.ob-pdf')) record('ob_guide_pdf');
     if (link.closest('#ob-products-1012')) {
       const goal=link.pathname==='/for-owners' ? 'ob_mesto_owner' : links[link.hostname];
       if (goal) record(goal);
     } else if (link.matches('.ob-project-link')) record('ob_project_open');
-    else if (link.matches('.ob-work-example-1012')) record('ob_example');
+    else if (link.matches('.ob-work-example-1012')) record('ob_cases');
     else if (link.matches('.ob-house')) record('ob_house_'+link.dataset.model);
     else if (link.closest('.t778__col[data-product-lid="6822365549215"]') && link.matches('.t778__btn:not(.t778__btn_second)')) record('ob_bundle_cart');
   },true);
@@ -60,12 +60,12 @@
     dialog.setAttribute('aria-labelledby','ob-guide-title');
     dialog.innerHTML=`
       <button type="button" class="ob-close" aria-label="Закрыть">×</button>
-      <h2 id="ob-guide-title">Бесплатный гайд по выбору участка</h2>
+      <h2 id="ob-guide-title">Гайд по выбору участка и прайс</h2>
       <form data-ob-demo-form>
-        <p>Укажите почту для получения гайда. Телефон не нужен.</p>
+        <p>Укажите почту для получения гайда и прайса на услуги. Телефон не нужен.</p>
         <label>Электронная почта<input type="email" placeholder="name@example.ru" autocomplete="email" required maxlength="254"></label>
         <label class="ob-accept"><input type="checkbox" required><span>Соглашаюсь на обработку данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
-        <button class="ob-send" type="submit">Получить гайд</button>
+        <button class="ob-send" type="submit">Получить гайд и прайс</button>
         <small>Демо. Данные не сохраняются, письмо не отправляется.</small>
       </form>`;
     document.body.append(dialog);
@@ -75,7 +75,7 @@
       e.preventDefault();
       record('ob_guide_valid','preview');
       dialog.querySelector('h2').textContent='Гайд по выбору участка';
-      e.target.innerHTML='<p role="status">Скачайте список вопросов для осмотра участка. В демо письмо не отправляется.</p><a class="ob-pdf" href="assets/land-checklist.pdf" download="Выбор участка.pdf">Скачать гайд в PDF ↓</a><button class="ob-send" type="button">Закрыть</button>';
+      e.target.innerHTML='<p role="status">Скачайте список вопросов для осмотра участка. В демо доступен только гайд. Письмо и прайс не отправляются.</p><a class="ob-pdf" href="assets/land-checklist.pdf" download="Выбор участка.pdf">Скачать гайд в PDF ↓</a><button class="ob-send" type="button">Закрыть</button>';
       const close=e.target.querySelector('button');
       close.onclick=()=>dialog.close(); e.target.querySelector('a').focus();
     });
@@ -93,11 +93,11 @@
       link.href='#popup:zayavka';
       link.setAttribute('aria-haspopup','dialog');
       link.dataset.obMaterial='price';
-      link.innerHTML='<span class="ob-bzw__n">Оставить заявку</span><span class="ob-bzw__d">Обсудим вашу задачу. Пришлём гайд и прайс на услуги.</span>';
+      link.innerHTML='<span class="ob-bzw__n">Оставить заявку</span><span class="ob-bzw__d">Обсудим ваш вопрос и подберём подходящую услугу.</span>';
       const guide=document.createElement('button');
       guide.className='ob-guide-link';guide.type='button';
       guide.setAttribute('aria-haspopup','dialog');
-      guide.innerHTML='Получить бесплатный гайд <span aria-hidden="true">↗</span>';
+      guide.innerHTML='Получить бесплатный гайд и прайс на наши услуги <span aria-hidden="true">↗</span>';
       guide.onclick=openGuide;
       panel.append(link,guide);
       panel.addEventListener('click',e=>{if(e.target===panel) link.click()});
