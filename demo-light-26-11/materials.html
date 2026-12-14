@@ -7497,4 +7497,50 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 </div> <script>document.addEventListener('DOMContentLoaded',()=>{
  const cards=document.getElementById('rec2255868451'),products=document.getElementById('rec9000001210'),tasks=document.getElementById('rec3842160401');
  if(cards&&products&&tasks)cards.after(products,tasks);
-});</script></body> </html>
+});</script><style id="ob-desktop-materials-14">
+@media (min-width:960px){
+  #allrecords #rec2255868451 .t778__col .t778__textwrapper .t778__title {
+    position:absolute!important; width:1px!important; height:1px!important;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
+  #allrecords #rec2255868451 .t778__col .t778__price-wrapper {
+    margin-top:calc(12px + var(--price-offset,0px))!important;
+    font-variant-numeric:tabular-nums;
+  }
+  #allrecords #rec2255868451 .t778__col .t778__price-item {vertical-align:baseline}
+}
+</style>
+<script>
+(function(){
+ const desktop=matchMedia('(min-width:960px)');
+ const cards=[...document.querySelectorAll('#rec2255868451 .t778__col')];
+ let frame;
+ function align(){
+   if(!desktop.matches) return;
+   const rows=new Map();
+   for(const card of cards){
+     const price=card.querySelector('.t778__price-wrapper');
+     if(!price||!card.offsetWidth) continue;
+     const top=card.offsetTop;
+     const natural=price.getBoundingClientRect().top-card.getBoundingClientRect().top-parseFloat(price.style.getPropertyValue('--price-offset')||0);
+     if(!rows.has(top))rows.set(top,[]);
+     rows.get(top).push({price,natural});
+   }
+   for(const row of rows.values()){
+     const bottom=Math.max(...row.map(i=>i.natural));
+     for(const {price,natural} of row){
+       const gap=(bottom-natural)+'px';
+       if(price.style.getPropertyValue('--price-offset')!==gap) price.style.setProperty('--price-offset',gap);
+     }
+   }
+ }
+ function update(){cancelAnimationFrame(frame);frame=requestAnimationFrame(align)}
+ if(!window.ResizeObserver){window.addEventListener('load',update);window.addEventListener('resize',update);return}
+ const observer=new ResizeObserver(update);
+ cards.forEach(card=>card.querySelectorAll('.t778__descr,.t778__title,.t778__imgwrapper').forEach(el=>observer.observe(el)));
+ window.addEventListener('resize',update);
+ window.addEventListener('load',update);
+ document.fonts.ready.then(update);
+ update();
+})();
+</script></body> </html>
