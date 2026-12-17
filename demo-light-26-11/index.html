@@ -626,7 +626,7 @@ function t_onFuncLoad(funcName,okFunc,time) {if(typeof window[funcName]==='funct
 
     // Не вмешиваемся в контакт с командой, скачивание материалов, корзину и оплату.
     function leavingLink(a) {
-      if (!a || a.closest('.ob-уход,form,.t-popup,.t-store,.t706,.ob-ст,.ob-след,#ob-products-1012') || a.hasAttribute('download')) return null;
+      if (!a || a.closest('.ob-уход,form,.t-popup,.t-store,.t706,.ob-ст,.ob-след,#ob-products-1012,.obp-own-site,.rv-own-story a[target="_blank"]') || a.hasAttribute('download')) return null;
       var raw = (a.getAttribute('href') || '').trim();
       if (!raw || raw.charAt(0) === '#') return null;
       if (a.getAttribute('target') && !/^_(self|blank)$/i.test(a.target)) return null;
