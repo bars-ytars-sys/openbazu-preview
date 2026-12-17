@@ -1,0 +1,82 @@
+#general-plan {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(150px,13vw,186px);
+  column-gap: clamp(16px,2vw,28px);
+  scroll-margin-top: 94px;
+}
+#general-plan > .ob-сост__п, #general-plan > .ob-сост__к {grid-column:1}
+.gp-preview {
+  grid-area: 1 / 2 / 5;
+  align-self:center;
+  position:relative;
+  margin-bottom:14px;
+  border-radius:18px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #d6e0e9;
+}
+#general-plan button, #gp-player button {
+  cursor:pointer;
+  border:0;
+  padding:0;
+  background:transparent;
+}
+#general-plan .gp-link {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:9px;
+  color:#456593;
+  font:600 16px/1.3 var(--t-text-font,'TildaSans',sans-serif);
+}
+.gp-link:hover {text-decoration:underline;text-underline-offset:3px}
+.gp-link svg {width:15px;height:15px}
+.gp-open, .gp-open video {display:block;width:100%;height:auto;aspect-ratio:9/16}
+.gp-open:focus-visible {outline-offset:-4px}
+#general-plan .gp-toggle, #gp-player button {
+  position:absolute;
+  right:9px;
+  bottom:9px;
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  color:white;
+  border-radius:50%;
+  background:rgba(30,48,66,.85);
+}
+#general-plan .gp-toggle:hover, #gp-player button:hover {background:#52719d}
+.gp-toggle::before {
+  content:"";
+  border:solid transparent;
+  border-width:7px 0 7px 11px;
+  border-left-color:currentColor;
+  margin-left:3px;
+}
+.gp-toggle.is-playing::before {
+  width:5px;
+  height:13px;
+  border:solid currentColor;
+  border-width:0 3px;
+  margin:0;
+}
+#gp-player {
+  position:fixed;
+  inset:0;
+  padding:0;
+  margin:auto;
+  border:0;
+  border-radius:18px;
+  width:min(92vw,50vh,720px);
+  width:min(92vw,50dvh,720px);
+  overflow:hidden;
+  background:white;
+}
+#gp-player::backdrop {background:rgba(17,29,39,.8)}
+#gp-player video {display:block;width:100%;aspect-ratio:9/16}
+#gp-player button {top:12px;right:12px;width:42px;height:42px}
+body:has(#gp-player[open]) {overflow:hidden}
+@media (max-width:620px) {
+  #general-plan {display:block}
+  #general-plan .gp-preview {display:none}
+}
