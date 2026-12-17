@@ -78,7 +78,12 @@ body #ob-products-1012 .obp__card{grid-row:span 4;grid-template-rows:subgrid}}
 .ob-house-list .ob-note{padding:8px 10px;margin:0}
 .ob-compare{scroll-margin:100px}
 
-#ob-products-1012 .obp__body .obp__guest{color:#416491!important;text-decoration:underline!important;text-underline-offset:3px}
+#ob-products-1012 .obp__body .obp__guest{display:inline;margin:0;min-height:0;font:inherit;color:inherit!important;text-decoration:underline solid #98abc5 1px!important;text-underline-offset:3px}
+#ob-products-1012 .obp__body .obp__guest:is(:hover,:focus-visible){color:#416491!important;text-decoration-color:currentColor!important}
+@media(min-width:681px){
+  body #ob-products-1012 .obp__extra{align-self:start;align-items:flex-start;row-gap:2px}
+  body #ob-products-1012 .obp__app-label{display:flex;align-items:center;min-height:34px}
+}
 #ob-products-1012 .obp__app-label{font:500 15px/1.3 TildaSans,Arial,sans-serif;color:#445876}
 #ob-products-1012 .obp__extra{row-gap:7px}
 @media(min-width:961px){
