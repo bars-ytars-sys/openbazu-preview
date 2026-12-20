@@ -2704,19 +2704,15 @@ html body #allrecords #rec3452320701 .obp2611__step-text{display:block!important
 @media(min-width:960px){
  html body #allrecords #rec3452320701.obp2611-ready[data-blue] .obp2611{--ob-group-copy-right:min(470px,calc(34% + 30px))!important}
  html body #allrecords #rec3452320701.obp2611-ready[data-blue] .obp2611__photo img{left:calc(50% + min(235px,calc(17% + 15px)))!important;right:auto!important;transform:translateX(-47%)!important}
- /* Sample only the unoccupied wall and floor at the left of the original portrait.
-    Align the floor with the photo's perspective, including its top trim. */
+ /* Align the level studio floor with the original shot at its feathered edge. */
  html body #allrecords #rec3452320701.obp2611-ready[data-blue] .obp2611__photo{
-   container-type:size;
    background:url("assets/team-second-27-960.webp") right bottom / 370% calc(100% + var(--photo-trim)) no-repeat;
  }
  html body #allrecords #rec3452320701.obp2611-ready[data-blue] .obp2611__photo::before{
-   content:"";position:absolute;left:-12px;bottom:0;pointer-events:none;
-   width:calc((100% + var(--ob-group-copy-right)) / 2 - (100cqh + var(--photo-trim)) * .49 + 12px);
-   height:calc((100% + var(--photo-trim)) * 1.04);
-   transform-origin:right bottom;transform:skewY(-5deg);
-   background:url("assets/team-second-27-960.webp") left bottom / 2000% 100% no-repeat;
-   filter:blur(9px);
+   content:"";position:absolute;left:0;bottom:0;pointer-events:none;
+   width:calc((100% + var(--ob-group-copy-right)) / 2);
+   height:calc((100% + var(--photo-trim)) * 1.073);
+   background:url("assets/team-studio-level.webp") left bottom / 100% 100% no-repeat;
  }
  html body #allrecords #rec3452320701.obp2611-ready[data-blue] .obp2611::before{
    background:linear-gradient(90deg,rgba(42,78,125,.96),rgba(46,83,130,.83) calc(var(--ob-group-copy-right) * .55),rgba(44,78,120,.67) var(--ob-group-copy-right),rgba(48,80,117,.25) calc(var(--ob-group-copy-right) + 6vw),transparent calc(var(--ob-group-copy-right) + 12vw))!important
