@@ -97,7 +97,7 @@
       const guide=document.createElement('button');
       guide.className='ob-guide-link';guide.type='button';
       guide.setAttribute('aria-haspopup','dialog');
-      guide.innerHTML='Получить бесплатный гайд и прайс на наши услуги <span aria-hidden="true">↗</span>';
+      guide.innerHTML='<span class="ob-guide-long">Получить бесплатный гайд и прайс на наши услуги</span><span class="ob-guide-short">Гайд и прайс в подарок</span> <span aria-hidden="true">↗</span>';
       guide.onclick=openGuide;
       panel.append(link,guide);
       panel.addEventListener('click',e=>{if(e.target===panel) link.click()});
