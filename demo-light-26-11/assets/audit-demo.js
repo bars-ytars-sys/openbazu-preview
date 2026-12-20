@@ -93,11 +93,17 @@
       link.href='#popup:zayavka';
       link.setAttribute('aria-haspopup','dialog');
       link.dataset.obMaterial='price';
-      link.innerHTML='<span class="ob-bzw__n">Оставить заявку</span><span class="ob-bzw__d">Обсудим ваш вопрос и подберём подходящую услугу.</span>';
+      link.innerHTML='<span class="ob-bzw__n">Оставить заявку</span><span class="ob-bzw__d"></span>';
+      const desktop=window.matchMedia('(min-width:960px)');
+      const syncLeadText=()=>{link.querySelector('.ob-bzw__d').textContent=desktop.matches
+        ? 'Получи бесплатный гайд и полный прайс на все услуги'
+        : 'Обсудим ваш вопрос и подберём подходящую услугу.'};
+      syncLeadText();
+      desktop.addEventListener('change',syncLeadText);
       const guide=document.createElement('button');
       guide.className='ob-guide-link';guide.type='button';
       guide.setAttribute('aria-haspopup','dialog');
-      guide.innerHTML='<span class="ob-guide-long">Получить бесплатный гайд и прайс на наши услуги</span><span class="ob-guide-short">Гайд и прайс в подарок</span> <span aria-hidden="true">↗</span>';
+      guide.innerHTML='<span class="ob-guide-long">Получить бесплатный гайд и прайс на наши услуги</span><span class="ob-guide-short">Подарок к заявке</span> <span aria-hidden="true">↗</span>';
       guide.onclick=openGuide;
       panel.append(link,guide);
       panel.addEventListener('click',e=>{if(e.target===panel) link.click()});
