@@ -17,21 +17,35 @@
    $('rz-title').textContent=base?'Обсудить загрузку и продажи':'Разобрать мой участок';
    $('rz-detail').textContent=base?'Название или ссылка на базу':detail;
    $('rz-intro').textContent=base?'Оставьте контакты. Уточним, как гости находят вашу базу и где теряются бронирования.':intro;
-   sent=false;requestId='';btn.disabled=false;out.textContent=demo?'Тестовая версия. Данные не отправляются.':'';
+   sent=false;requestId='';btn.disabled=false;out.className='wide';out.textContent=demo?'Тестовая версия. Данные не отправляются.':'';
  }
  document.addEventListener('click',e=>{
    const a=e.target.closest('a[data-rz]');if(!a)return;
    e.preventDefault();e.stopImmediatePropagation();
    const key=a.dataset.rz;
    if(key.endsWith('_hero')){goal('ob_'+key);via=key}
-   if(!pending){
+   if(pending)return;
      mode(key.startsWith('base')?'base':'land');
      place=key; if(!via.startsWith(route))via='';
-   }
-   const hash=a.hash;history.pushState(null,'',hash);
-   const target=$(hash.slice(1));target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+   const hash=a.hash;
+   const dest=new URL(location.href);
+   dest.hash=hash;
+   if(route==='base')dest.searchParams.set('topic','base');
+   else dest.searchParams.delete('topic');
+   history.pushState({rzPlace:place,rzVia:via},'',dest);
+   const target=$(hash.slice(1));if(target.tagName!=='A')target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
  },true);
- if(location.hash==='#deystvuyushchaya-baza')mode('base');
+ function restoreRoute(){
+   if(pending)return;
+   const hash=location.hash;
+   const base=hash==='#deystvuyushchaya-baza'||(hash==='#razbor-uchastka'&&new URL(location.href).searchParams.get('topic')==='base');
+   mode(base?'base':'land');
+   place=history.state?.rzPlace||'inline';
+   via=history.state?.rzVia||'';
+ }
+ restoreRoute();
+ addEventListener('popstate',restoreRoute);
+ addEventListener('hashchange',restoreRoute);
  contact.oninput=()=>contact.setCustomValidity('');
  function fail(msg){pending=false;btn.disabled=false;out.className='wide error';out.textContent=msg}
  f.addEventListener('submit',e=>{
@@ -74,4 +88,4 @@ const rzVisibility=new IntersectionObserver(entries=>{
  for(const entry of entries)entry.target.toggleAttribute('data-rz-visible',entry.isIntersecting);
  document.documentElement.classList.toggle('rz-active',!!document.querySelector('[data-rz-visible]'));
 });
-document.querySelectorAll('.rz,.ob-doors,.rz-extra').forEach(el=>rzVisibility.observe(el));
+document.querySelectorAll('.rz,.ob-doors,.rz-extra,#obp-own-bases').forEach(el=>rzVisibility.observe(el));
