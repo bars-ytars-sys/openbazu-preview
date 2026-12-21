@@ -1,0 +1,134 @@
+/* Портфолио, блок команды и отдельный разбор объекта. */
+#allrecords .gp, #allrecords .gp-overview, .gp-detail{font:400 18px/1.44 TildaSans,Arial,sans-serif;color:#313a39}
+#allrecords .gp *,#allrecords .gp-nav *,#allrecords .gp-overview *,.gp-detail *{box-sizing:border-box}
+#allrecords .gp-portfolio .obc26-head{padding-bottom:0}
+#allrecords .gp-portfolio .obc26-eyebrow{margin-bottom:13px}
+html body #allrecords .gp-portfolio .obc26-intro{max-width:780px!important;font:400 18px/1.42 TildaSans,Arial,sans-serif!important;margin-top:12px!important;color:#313a39!important}
+#allrecords .gp-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+#allrecords .gp-nav a{color:#405f89!important;border:1px solid #b1c2d6;border-radius:13px 13px 0;background:#fffffb;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 19px;font:600 16px/1.16 TildaSans,Arial,sans-serif}
+#allrecords .gp-nav a:hover,#allrecords .gp-nav a:focus-visible{background:#52719d;color:#fff!important}
+#allrecords .gp,#allrecords .gp article,#allrecords #obc26-cases{scroll-margin-top:88px}
+#allrecords .gp-bases,#allrecords .gp-build{margin:44px 0 0}
+#allrecords .gp h2,.gp-detail h2{color:#52719d;font:700 clamp(24px,2.1vw,33px)/1.16 EngraversGothic,Arial,sans-serif;text-transform:uppercase;letter-spacing:.004em;margin:0;text-wrap:balance}
+#allrecords .gp .gp-lead{font:400 18px/1.44 TildaSans,Arial,sans-serif;max-width:820px;margin:12px 0 22px;color:#444f52}
+#allrecords .gp-pair,#allrecords .gp-trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#allrecords .gp-trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+#allrecords .gp-property,#allrecords .gp-film{display:flex;flex-direction:column;background:#fffffb;border:1px solid #d6e0e8;border-radius:22px;overflow:hidden;min-width:0}
+#allrecords .gp-property img,#allrecords .gp-watch img{width:100%;height:auto;object-fit:cover;display:block;aspect-ratio:2.08}
+#allrecords .gp-watch{display:block}
+#allrecords .gp-watch img{aspect-ratio:16/9}
+#allrecords .gp-info{display:flex;flex-direction:column;flex:1;padding:20px 22px 10px}
+#allrecords .gp .gp-place,.gp-detail .gp-place{letter-spacing:.085em;text-transform:uppercase;font:600 13px/1.35 TildaSans,Arial,sans-serif;color:#526e93;margin:0 0 9px}
+#allrecords .gp h3{margin:0;color:#313a39;font:700 clamp(19px,1.52vw,25px)/1.24 EngraversGothic,Arial,sans-serif;text-transform:uppercase}
+#allrecords .gp .gp-info h3+p{font:400 17px/1.4 TildaSans,Arial,sans-serif;color:#435152;margin:9px 0 16px;text-wrap:pretty}
+#allrecords .gp-links{display:flex;justify-content:space-between;align-items:center;gap:0 10px;margin-top:auto;border-top:1px solid #dbe2ea;padding-top:5px;flex-wrap:wrap}
+#allrecords .gp-links a,#allrecords .gp-overview a,#allrecords .gp-case-link,#allrecords .gp-team-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:6px;color:#405f89!important;text-decoration:none;font:600 16px/1.22 TildaSans,Arial,sans-serif}
+#allrecords .gp-links span{font-size:18px}
+#allrecords .gp-links a:hover,#allrecords .gp-overview a:hover,#allrecords .gp-case-link:hover,#allrecords .gp-team-link:hover,.gp-detail a:not(.gp-action):hover{text-decoration:underline;text-underline-offset:4px}
+#allrecords [data-geo-direct]:focus-visible,.gp-detail a:focus-visible{outline:2px solid #52719d;outline-offset:-2px}
+#allrecords .gp-concepts{margin:46px 0 0}
+#allrecords .gp-concepts .gp-lead{margin-bottom:6px}
+#allrecords .gp-portfolio .obp-count{margin:0 0 20px;font-size:16px}
+#allrecords .gp-team{max-width:1160px;margin:0 auto;padding:32px 24px 24px;box-sizing:border-box}
+#allrecords .gp-team .gp-bases{margin-top:0}
+#allrecords .gp-team .gp-property{display:grid;grid-template-columns:32% 1fr;border-radius:17px}
+#allrecords .gp-team .gp-property img{height:100%;aspect-ratio:auto}
+#allrecords .gp-team .gp-lead{max-width:880px}
+#allrecords .gp-team .gp-info{padding:18px 18px 6px}
+#allrecords .gp-overview{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:18px}
+#allrecords .gp-overview p{margin:0}
+#allrecords .gp-team-link{margin-left:18px}
+#allrecords .ob18-episode{display:flex;flex-direction:column}
+#allrecords .ob18-episode>div{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+#allrecords .ob18-episode .ob18-case-request{margin-top:auto}
+#allrecords .gp-case-link{font-size:15px}
+@font-face{font-family:GPDisplay;src:url('EngraversGothic-Bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:GPText;src:url('TildaSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:GPText;src:url('TildaSans-Semibold.woff2') format('woff2');font-weight:600 800;font-display:swap}
+body.gp-detail{max-width:1200px;background:#fffffb;margin:auto;padding:18px 28px 50px;font-family:GPText,Arial,sans-serif}
+.gp-detail a{color:#405f89;text-decoration:none;font-weight:600}
+.gp-detail header,.gp-detail aside{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#edf2f6;border-radius:18px;padding:12px 24px}
+.gp-detail header a{display:inline-flex;align-items:center;min-height:44px}
+.gp-detail .gp-brand{font:700 23px/1 GPDisplay,Arial,sans-serif;color:#313a39}
+.gp-detail .gp-featured,.gp-detail .gp-chapters{display:grid;grid-template-columns:1fr 1.15fr;gap:5%;align-items:center;margin:54px auto}
+.gp-detail .gp-place{font-family:GPText,Arial,sans-serif}
+.gp-detail .gp-picture img{width:100%;height:auto;display:block;border-radius:20px}
+.gp-detail h1,.gp-detail h2{margin:0;color:#52719d;font-family:GPDisplay,Arial,sans-serif;text-transform:uppercase}
+.gp-detail h1{font-size:clamp(34px,3.35vw,46px);line-height:1.04;text-wrap:balance}
+.gp-detail .gp-action{display:inline-flex;align-items:center;justify-content:center;color:#fff;background:#52719d;border-radius:16px 16px 0;min-height:50px;padding:10px 24px;gap:18px;white-space:nowrap}
+.gp-detail .gp-action:hover{background:#38577b}
+.gp-detail .gp-chapters{border-top:1px solid #d6e0e8;padding-top:38px;align-items:start}
+.gp-detail ol{list-style:none;padding:0;margin:0}
+.gp-detail li a{display:flex;gap:18px;align-items:center;min-height:50px;border-bottom:1px solid #d6e0e8;padding:8px 0}
+.gp-detail time{font-variant-numeric:tabular-nums;min-width:48px;color:#566566;font-weight:400}
+.gp-detail li b{margin-left:auto}
+.gp-detail aside{padding:30px}
+.gp-detail aside p{margin:8px 0 0}
+@media(max-width:1100px){
+ #allrecords .gp-trio{gap:12px}
+ #allrecords .gp-links a{font-size:15px}
+ #allrecords .gp-info{padding:16px 16px 6px}
+ #allrecords .gp-team .gp-property{display:flex}
+ #allrecords .gp-team .gp-property img{height:auto;aspect-ratio:2.45}
+}
+@media(max-width:890px){
+ #allrecords .gp-trio{grid-template-columns:1fr}
+ #allrecords .gp-film{display:grid;grid-template-columns:36% 1fr;align-items:center}
+ #allrecords .gp-watch{padding-left:14px}
+ #allrecords .gp-watch img{border-radius:11px}
+ #allrecords .gp-pair{gap:14px}
+ #allrecords .gp h3{font-size:18px}
+ .gp-detail .gp-featured,.gp-detail .gp-chapters{grid-template-columns:1fr;gap:24px;margin:32px 0}
+ .gp-detail aside{display:block}
+ .gp-detail aside p{margin-bottom:18px}
+}
+@media(max-width:680px){
+ #allrecords .gp-portfolio .obc26-head{padding-top:84px}
+ #allrecords .gp-portfolio .obc26-eyebrow{font-size:11px;margin-bottom:9px}
+ html body #allrecords .gp-portfolio .obc26-intro{font-size:16px!important;margin-top:9px!important}
+ #allrecords .gp-pair{grid-template-columns:1fr}
+ #allrecords .gp-nav{margin-top:15px;gap:6px}
+ #allrecords .gp-nav a{font-size:15px;flex:1 0 auto;padding:8px 6px;border-radius:11px 11px 0}
+ #allrecords .gp-bases,#allrecords .gp-build,#allrecords .gp-concepts{margin-top:32px}
+ #allrecords .gp h2{font-size:23px}
+ #allrecords .gp .gp-lead{font-size:16px;margin:10px 0 16px}
+ #allrecords .gp .gp-info h3+p{font-size:16px;margin:7px 0 11px}
+ #allrecords .gp .gp-place{font-size:11.5px}
+ #allrecords .gp-property,#allrecords .gp-film{display:flex;align-items:stretch;border-radius:16px}
+ #allrecords .gp-watch{padding:0}
+ #allrecords .gp-watch img{border-radius:0}
+ #allrecords .gp-info,#allrecords .gp-team .gp-info{padding:15px 15px 6px}
+ #allrecords .gp-links{gap:0 6px;padding-top:2px}
+ #allrecords .gp-team{padding:26px 18px 12px}
+ #allrecords .gp-overview{font-size:16px}
+ #allrecords .gp-team .gp-property img{aspect-ratio:2.08}
+ #allrecords .gp-team-link{margin-left:0;display:flex;justify-content:start;width:max-content}
+ body.gp-detail{font-size:17px;padding:8px 15px 25px}
+ .gp-detail header{padding:4px 12px;font-size:15px;border-radius:12px}
+ .gp-detail .gp-brand{font-size:17px}
+ .gp-detail h1{font-size:30px;line-height:1.08}
+ .gp-detail .gp-action{display:flex;width:100%;padding:12px 8px}
+ .gp-detail h2{font-size:25px}
+ .gp-detail .gp-chapters{padding-top:25px;gap:0}
+ .gp-detail li a{gap:10px;font-size:16px}
+ .gp-detail aside{padding:20px}
+}
+@media(max-width:374px){
+ #allrecords .gp-nav a{font-size:14px;padding:7px 4px}
+ #allrecords .gp-links a{font-size:14px;gap:3px}
+ #allrecords .gp-links span{font-size:15px}
+ #allrecords .gp .gp-info{padding-left:12px;padding-right:12px}
+}
+#allrecords #rz-team .gp-team-link{margin-left:20px}
+@media(max-width:680px){
+ #allrecords #rz-team .gp-team-link{display:inline-flex!important;margin-left:20px;width:auto}
+ #allrecords .gp-portfolio .obc26-head .obc26-shell{padding-top:0}
+}
+@media(max-width:374px){
+ #allrecords #rz-team .gp-team-link{margin-left:12px}
+ #allrecords #rz-team a{font-size:15px}
+}
+#allrecords .gp-examples{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;margin-top:12px}
+#allrecords .gp-examples .gp-case-link{display:inline-flex!important;justify-content:flex-start!important;width:auto!important;margin:0!important;padding:0!important;font-size:clamp(15px,1.3vw,18px)}
+#allrecords .ob18-episode .gp-case-link{margin-top:auto;align-self:flex-start}
+#allrecords .ob18-episode .gp-case-link + .ob18-case-request{margin-top:0}
