@@ -68,18 +68,28 @@ button{flex:none;min-width:44px}button:first-child{flex:none;min-width:70px}butt
 .v3 .rz-copy>svg{height:16svh;margin:4px auto}
 }
 .sample7 .rz-photo figcaption,.sample9 .rz-photo figcaption{top:auto;bottom:10px}
+#allrecords .rz-hero .rz-photo figcaption[hidden]{display:none}
+#allrecords .sample6 .rz-photo{height:auto;aspect-ratio:1.55}
+#allrecords .sample6 .rz-copy{margin-top:57vw}
+#allrecords .sample10 .rz-photo{height:61vw;max-height:270px;border-radius:0}
+#allrecords .sample10 .rz-photo img{object-position:center 20%}
+@media(max-height:650px){
+#allrecords .sample6 .rz-photo{height:49vw;aspect-ratio:auto}
+#allrecords .sample6 .rz-copy{margin-top:40vw}
+#allrecords .sample10 .rz-photo{height:43vw}
+}
 #allrecords .sample8 .rz-photo img{height:56%;object-position:60% 65%}
 .sample8 .rz-photo:after{background:linear-gradient(180deg,transparent 20%,rgba(49,58,57,.22) 29%,#313a39e6 42%,#52719d 55%)}
-.sample10 .rz-photo img{object-position:center 55%}
+.sample10 .rz-photo img{object-position:center 20%}
 </script>
 <script>
 const frame=document.querySelector('iframe'),buttons=[...document.querySelectorAll('button')]
 const photos={
- 6:[4,'br-story-0212-06','Дом с треугольной крышей среди берёз'],
+ 6:[4,'team-second-27-960','Команда Открытьбазу.рф'],
  7:[1,'bp-winter-0212-01','Дом и зона отдыха в заснеженном дворе'],
  8:[2,'br-winter-0212-01','Дом с панорамными окнами и террасой зимой'],
  9:[5,'bp-winter-0212-19','Кресла у костровой чаши на берегу'],
- 10:[4,'br-story-0212-11','Гостиная с видом на террасу']
+ 10:[1,'team-original-27-960','Команда Открытьбазу.рф в студии']
 }
 let selected=/^#([0-9]|10)$/.test(location.hash)?Number(location.hash.slice(1)):6
 function show(i){
@@ -94,6 +104,7 @@ function show(i){
  const src='assets/'+file+(i>5?'.webp':'.jpg')
  if(img.getAttribute('src')!==src)img.src=src
  img.alt=alt
+ label.hidden=file.startsWith('team-')
  label.lastChild.nodeValue=file.startsWith('br-')?'Берёзовая роща':file.startsWith('bp-')?'Барские поля':'Барилоче · Подмосковье'
  h.className='rz rz-hero v'+layout+' sample'+i
  d.querySelector('#theme').textContent=i?document.querySelector('#variants').textContent:''
