@@ -8,12 +8,37 @@
  const qa=demo && new URLSearchParams(location.search).get('qa')==='1';
  const receipts=new Map(), actions=new Map(), keys={land:'',base:''};
  const stats={attempts:0,success:0};
- let scenario,monitor;
+ let scenario,monitor,summary;
+ // Отдельно считаем путь до формы и подтверждение. Каждая вкладка — один тестовый посетитель.
+ const reached=new Set();
+ function drawSummary(){
+   if(!summary)return;
+   for(const topic of ['land','base','all']){
+     const cells=summary.querySelector('[data-topic="'+topic+'"]').cells;
+     const all=topic==='all';
+     cells[1].textContent=Number(all?reached.size>0:reached.has(topic));
+     cells[2].textContent=all?actions.size:Array.from(actions.values()).filter(v=>v===topic).length;
+   }
+ }
  if(qa){
    const panel=document.createElement('aside');
    panel.id='rz-qa';
    panel.innerHTML='<strong>Проверка формы · без CRM</strong><label><select aria-label="Ответ тестовой формы"><option value="ok">Тестовое подтверждение</option><option value="error">Ошибка до приёма</option><option value="lost">Потеря подтверждения</option></select></label><output aria-live="polite">Заявок пока нет</output>';
    $('rz-intro').after(panel);scenario=panel.querySelector('select');monitor=panel.querySelector('output');
+   summary=document.createElement('details');
+   summary.className='ob21-summary';
+   summary.innerHTML=`
+     <summary>Переходы к форме и заявки</summary>
+     <table aria-label="Демонстрация по направлениям">
+       <thead><tr><th scope="col">Тема</th><th scope="col">Перешли</th><th scope="col">Заявки</th></tr></thead>
+       <tbody>
+         <tr data-topic="land"><th scope="row">Разбор участка</th><td></td><td></td></tr>
+         <tr data-topic="base"><th scope="row">Загрузка и продажи</th><td></td><td></td></tr>
+       </tbody>
+       <tfoot><tr data-topic="all"><th scope="row">Итого</th><td></td><td></td></tr></tfoot>
+     </table>
+     <p>Одна вкладка — один тестовый посетитель. Учитываем переходы по кнопкам к форме и подтверждённые заявки. Повторный клик не добавляет посетителя.</p>`;
+   panel.append(summary);drawSummary();
  }
  function showReceipt(row,status){
    if(!monitor)return;
@@ -51,7 +76,7 @@
      out.className='wide rz-info';
      out.textContent='Демо. Проверка пройдена. В CRM ничего не отправлено.';
      if(!actions.has(saved.request_id)){
-       actions.set(saved.request_id,pendingRoute);stats.success++;goal('ob_razbor_success');
+       actions.set(saved.request_id,pendingRoute);stats.success++;drawSummary();goal('ob_razbor_success');
      }
      showReceipt(saved,'Тестовое подтверждение');
    },480);
@@ -104,6 +129,7 @@
      mode(key.startsWith('base')?'base':'land');
      place=key; if(!via.startsWith(route))via='';
    const hash=a.hash;
+   if(qa && hash==='#razbor-uchastka'){reached.add(route);drawSummary()}
    const dest=new URL(location.href);
    dest.hash=hash;
    if(route==='base')dest.searchParams.set('topic','base');
