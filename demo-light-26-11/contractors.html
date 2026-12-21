@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Подрядчики для базы отдыха · Демо</title>
+<link rel="stylesheet" href="assets/razbor.css?v=ob21f"><link rel="stylesheet" href="assets/trades.css?v=ob21p"></head>
+<body class="tr-standalone">
+<header><div class="tr-brand">Открытьбазу.рф</div><span>Базы отдыха　/　Демо</span></header>
+<main id="allrecords"><section class="rz rz-trades" aria-labelledby="trades-title" id="podryadchiki">
+  <div id="rz-catalog">
+    <h1 id="trades-title">Подрядчики для базы отдыха</h1>
+    <div class="tr-content">
+      <p class="tr-intro">Платные объявления вымышленных компаний. Размещение не означает, что площадка рекомендует подрядчика.</p>
+      <div class="tr-sites"><span id="tr-origin">Открытьбазу.рф</span><a id="tr-twin" target="_blank" rel="noopener" href="contractors.html?site=birzha">Открыть демо Биржи земли ↗</a></div>
+      <p class="tr-note" id="tr-environment">Тестовый режим. Данные доступны только в этом браузере.</p>
+      <div class="tr-tabs" role="group" aria-label="Режим просмотра">
+        <button type="button" data-tr-tab="catalog" aria-pressed="true">Найти подрядчика</button>
+        <button type="button" data-tr-tab="offer" aria-pressed="false">Разместить услугу</button>
+        <button type="button" data-tr-tab="stats" aria-pressed="false">Отклики</button>
+      </div>
+      <div data-tr-panel="catalog">
+        <div class="tr-row">
+          <label>Услуга<select id="tr-service"></select></label>
+          <label>Регион<select id="tr-region"></select></label>
+
+        </div>
+        <div class="tr-cards" id="tr-list"></div>
+      </div>
+      <div data-tr-panel="offer" hidden>
+        <div class="tr-pair">
+          <form id="tr-form" data-ob-demo-form autocomplete="off">
+            <h3>Карточка компании</h3>
+            <p class="tr-note">Введите вымышленные данные и почту на example.org. Не указывайте личные контакты.</p>
+            <label>Название<input name="company" required pattern=".*\S.*" maxlength="45" value="Пример мастерской"></label>
+            <div class="tr-row">
+              <label>Услуга<select name="service"></select></label>
+              <label>Регион<select name="region"></select></label>
+            </div>
+            <label>Что вы предлагаете<textarea name="work" rows="2" required maxlength="160">Строим гостевые дома на вашем участке. Готовим смету и график работ.</textarea></label>
+            <label>Почта для связи<input name="mail" type="email" required maxlength="90" value="dom@example.org"></label>
+            <button type="submit" class="tr-primary">Посмотреть карточку</button>
+          </form>
+          <div class="tr-checkout">
+            <h3>Две площадки · 10 000 ₽ в месяц</h3>
+            <p>Одна карточка и один срок для Открытьбазу.рф и Биржи земли. В демо деньги не списываются.</p>
+            <div id="tr-preview"></div>
+            <div class="tr-buttons"></div>
+            <div id="tr-links"></div>
+            <p class="tr-note" role="status" id="tr-message"></p>
+          </div>
+        </div>
+      </div>
+      <div data-tr-panel="stats" hidden>
+        <h3>Переходы и отклики</h3>
+        <p class="tr-note">Считаем открытия контакта и тестовые отклики отдельно по каждой площадке. Один отклик на компанию с каждой площадки.</p>
+        <div class="tr-row"><label>Объявление<select id="tr-report"></select></label>
+        <label>Период<select id="tr-period"><option value="30">За 30 дней</option><option value="7">За 7 дней</option><option value="1">За 24 часа</option><option value="0">За всё время</option></select></label></div>
+        <div id="tr-stats"></div>
+        <button id="tr-reset" type="button" class="tr-reset">Сбросить тестовые данные</button>
+      </div>
+    </div>
+  </div>
+</section></main>
+<script src="assets/contractors-core.js?v=ob21p"></script><script src="assets/contractors-demo.js?v=ob21p"></script>
+</body></html>

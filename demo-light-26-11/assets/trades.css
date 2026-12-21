@@ -1,0 +1,34 @@
+@font-face{font-family:TradeSans;src:url('TildaSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:TradeSans;src:url('TildaSans-Semibold.woff2') format('woff2');font-weight:600 800;font-display:swap}
+.tr-standalone{margin:0;background:#f8fafb;color:#21374e;font:400 18px/1.35 TradeSans,Arial,sans-serif}
+.tr-standalone header,.tr-standalone main{max-width:1230px;margin:auto}
+.tr-standalone header{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(22px,4vw,48px);gap:10px;font-size:15px;color:#516985}
+.tr-brand{font-size:clamp(20px,3vw,26px);font-weight:700;color:#354c6d}
+.tr-standalone.tr-market .tr-brand{color:#145c63}
+.tr-standalone.tr-market #allrecords .rz-trades{background:#e8f4f2}
+.tr-standalone #allrecords .rz-trades{padding:clamp(18px,4vw,48px) clamp(16px,4vw,44px) 2px}
+.tr-standalone #allrecords .rz h1{font-size:clamp(27px,4vw,44px);color:#354c6d;margin:0 0 15px}
+.tr-standalone.tr-market #allrecords .rz h1,.tr-market #rz-catalog .tr-art{color:#165c5a}
+.tr-standalone #allrecords #rz-catalog,.tr-standalone #rz-catalog :is(h3,p,button,label,input,textarea,select){font-family:TradeSans,Arial,sans-serif}
+.tr-market #rz-catalog button:is(.tr-primary,[aria-pressed=true]){background:#15645d;border-color:#15645d}
+#rz-catalog .tr-sites{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;margin:16px 0 9px;border-bottom:1px solid #879db952;padding:0 0 12px;flex-wrap:wrap}
+#rz-catalog .tr-sites span{font-size:21px;font-weight:600;color:#304e76}
+#allrecords #rz-catalog .tr-sites a{font-size:17px;font-weight:600;color:#315d93!important;text-underline-offset:4px;text-decoration:underline;padding:8px 0}
+#rz-catalog .tr-tag{font-size:13px;font-weight:600;line-height:1.26;letter-spacing:.04em;text-transform:uppercase;color:#697c91}
+#rz-catalog .tr-reset{margin-top:24px;font-size:14px;background:transparent}
+#rz-catalog .tr-pay{display:flex;color:#fff!important;padding:12px 18px;align-items:center;background:#405f89;border-radius:12px}
+#rz-catalog :is(button,input,select,a,textarea):focus-visible{outline:2px solid #294667;outline-offset:3px}
+#rz-catalog .tr-row>label{min-width:0}
+#rz-catalog #tr-message{scroll-margin:88px 0}
+@media(min-width:681px){
+ #rz-catalog [data-tr-panel=catalog]>.tr-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rz-catalog #tr-list:has(article:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ #rz-catalog .tr-sites{display:grid;gap:2px}
+ .tr-standalone header{font-size:13px}
+ .tr-standalone header span{text-align:right}
+ #allrecords .rz-extra a[href*="myshtab"]{order:-2}
+ #rz-catalog .tr-buttons{margin-bottom:10px}
+ #rz-catalog button{line-height:1.28}
+}
