@@ -6,8 +6,10 @@ button{color:inherit;background:transparent;flex:1;border:0;border-radius:10px;f
 button:first-child{flex:1.75;font-size:13px}button[aria-pressed=true]{background:#36587f;color:white}
 iframe{width:min(100%,430px);flex:1;min-height:0;border:0;background:#fafafa}
 @media(min-width:650px){body{padding:14px;justify-content:center}nav{border-radius:16px;margin-bottom:10px}iframe{max-height:920px;border-radius:22px;box-shadow:0 12px 50px #23425c25}}
+nav{overflow-x:auto;scrollbar-width:none;flex:none}nav::-webkit-scrollbar{display:none}
+button{flex:none;min-width:44px}button:first-child{flex:none;min-width:70px}button[aria-pressed=true]{background:#52719d}
 </style>
-<nav aria-label="Варианты первого экрана"><button>Сейчас</button><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></nav>
+<nav aria-label="Варианты первого экрана"><button>Сейчас</button><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>10</button></nav>
 <iframe title="Мобильная главная"></iframe>
 <template id="drawing"><svg viewBox="0 0 360 135" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">
 <path opacity=".5" stroke-dasharray="4 4" d="M12 116H350M30 25V130M318 25V130M15 31H348M204 6V129"/>
@@ -65,16 +67,35 @@ iframe{width:min(100%,430px);flex:1;min-height:0;border:0;background:#fafafa}
 .rz-hero .rz-actions{gap:0}
 .v3 .rz-copy>svg{height:16svh;margin:4px auto}
 }
+.sample7 .rz-photo figcaption,.sample9 .rz-photo figcaption{top:auto;bottom:10px}
+#allrecords .sample8 .rz-photo img{height:56%;object-position:60% 65%}
+.sample8 .rz-photo:after{background:linear-gradient(180deg,transparent 20%,rgba(49,58,57,.22) 29%,#313a39e6 42%,#52719d 55%)}
+.sample10 .rz-photo img{object-position:center 55%}
 </script>
 <script>
 const frame=document.querySelector('iframe'),buttons=[...document.querySelectorAll('button')]
-let selected=/^#[0-5]$/.test(location.hash)?Number(location.hash.slice(1)):1
+const photos={
+ 6:[4,'br-story-0212-06','Дом с треугольной крышей среди берёз'],
+ 7:[1,'bp-winter-0212-01','Дом и зона отдыха в заснеженном дворе'],
+ 8:[2,'br-winter-0212-01','Дом с панорамными окнами и террасой зимой'],
+ 9:[5,'bp-winter-0212-19','Кресла у костровой чаши на берегу'],
+ 10:[4,'br-story-0212-11','Гостиная с видом на террасу']
+}
+let selected=/^#([0-9]|10)$/.test(location.hash)?Number(location.hash.slice(1)):6
 function show(i){
  selected=i
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ const btn=buttons[i],nav=btn.parentNode
+ nav.scrollLeft=btn.offsetLeft-nav.offsetLeft+(btn.offsetWidth-nav.clientWidth)/2
  const d=frame.contentDocument,h=d?.querySelector('.rz-hero')
  if(!h)return
- h.className='rz rz-hero v'+i
+ const [layout,file,alt]=photos[i]||[i,'bariloche-09','Дом за соснами в посёлке Барилоче']
+ const img=h.querySelector('img'),label=h.querySelector('figcaption')
+ const src='assets/'+file+(i>5?'.webp':'.jpg')
+ if(img.getAttribute('src')!==src)img.src=src
+ img.alt=alt
+ label.lastChild.nodeValue=file.startsWith('br-')?'Берёзовая роща':file.startsWith('bp-')?'Барские поля':'Барилоче · Подмосковье'
+ h.className='rz rz-hero v'+layout+' sample'+i
  d.querySelector('#theme').textContent=i?document.querySelector('#variants').textContent:''
  d.activeElement?.blur()
  d.documentElement.style.overflowAnchor='none'
