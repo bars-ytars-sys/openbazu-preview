@@ -1,0 +1,104 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Открытьбазу.рф · Сравнение первых экранов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;background:#e6edf2;display:flex;flex-direction:column;align-items:center;font:16px Arial;color:#243955}
+nav{display:flex;width:min(100%,430px);padding:5px;gap:3px;background:white}
+button{color:inherit;background:transparent;flex:1;border:0;border-radius:10px;font:600 16px Arial;min-height:42px;cursor:pointer}
+button:first-child{flex:1.75;font-size:13px}button[aria-pressed=true]{background:#36587f;color:white}
+iframe{width:min(100%,430px);flex:1;min-height:0;border:0;background:#fafafa}
+@media(min-width:650px){body{padding:14px;justify-content:center}nav{border-radius:16px;margin-bottom:10px}iframe{max-height:920px;border-radius:22px;box-shadow:0 12px 50px #23425c25}}
+</style>
+<nav aria-label="Варианты первого экрана"><button>Сейчас</button><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></nav>
+<iframe title="Мобильная главная"></iframe>
+<template id="drawing"><svg viewBox="0 0 360 135" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">
+<path opacity=".5" stroke-dasharray="4 4" d="M12 116H350M30 25V130M318 25V130M15 31H348M204 6V129"/>
+<path d="M24 64L106 15L186 64H175L106 23L35 64ZM106 15H248L332 64H186M40 61V114H175V64M175 114H318V64M32 114H327V119H32ZM51 109V61L106 29L162 61V109ZM51 67H162M77 67V109M105 29V109M134 67V109M188 110V76H221V110ZM237 110V76H257V110ZM276 110V76H305V110ZM10 119H349"/>
+<path opacity=".68" d="M56 96L80 72M61 99L85 75M116 88L132 72M120 91L132 79M189 93L203 79M279 98L295 82M118 16L196 63M134 16L212 63M150 16L228 63M166 16L244 63M182 16L260 63M198 16L276 63M214 16L292 63M230 16L308 63M246 16L324 63"/>
+</svg></template>
+<script type="text/plain" id="variants">
+#allrecords .rz-hero{--pad:clamp(16px,5vw,24px);--shot:clamp(110px,29svh,260px)}
+#allrecords .rz-hero h1{font-size:clamp(22px,7vw,32px);line-height:1.06}
+#allrecords .rz-hero .rz-copy p{font-size:clamp(15px,4vw,18px);margin:14px 0 16px}
+#allrecords .rz-hero .rz-btn{font-size:17px}
+#allrecords .rz-hero .rz-second{font-size:16px}
+.rz-hero .rz-actions small{font-size:clamp(13px,3.55vw,15px)}
+.rz-hero .rz-actions{gap:4px}
+.rz-hero .rz-copy{padding-bottom:8px}
+.rz-hero .rz-photo figcaption{font-size:12px;top:12px}
+#allrecords .rz-hero:is(.v1,.v4,.v5){background:var(--paper,#fff);color:var(--ink,#203656)}
+:is(.v1,.v4,.v5) em{color:var(--accent,#486d99)}
+#allrecords :is(.v1,.v4,.v5) .rz-btn:not(.rz-second){color:#fff!important;background:var(--accent,#486d99)}
+#allrecords :is(.v1,.v4,.v5) .rz-second{color:var(--ink,#203656)!important}
+#allrecords :is(.v1,.v4,.v5) .rz-actions small{color:#485868}
+#allrecords :is(.v1,.v5).rz-hero{display:flex;flex-direction:column;align-items:stretch}
+:is(.v1,.v5) .rz-copy{display:contents}
+#allrecords :is(.v1,.v5) h1{padding:var(--pad)}
+#allrecords :is(.v1,.v5) .rz-photo{position:relative;inset:auto;order:1;height:var(--shot);z-index:0}
+:is(.v1,.v4,.v5) .rz-photo:after{display:none}
+#allrecords :is(.v1,.v5) .rz-copy p{order:2;padding-inline:var(--pad)}
+:is(.v1,.v5) .rz-actions{order:3;padding:0 var(--pad) 8px}
+#allrecords .rz-hero.v1 h1{text-transform:uppercase;font-size:6.25vw;letter-spacing:-.02em}
+#allrecords .rz-hero.v1 .rz-photo{border-radius:0 55px 0 0}
+#allrecords .rz-hero.v2 .rz-photo{height:100%}
+.v2 .rz-photo img{object-position:32% center}
+.v2 .rz-photo:after{background:linear-gradient(180deg,#07171d0d 15%,#07171d9c 36%,#07171dd9 60%,#07171de6)}
+.v2 .rz-copy{padding-top:clamp(140px,34svh,320px)}
+.v2 em{color:white}
+#allrecords .rz-hero.v2 h1{text-shadow:0 2px 10px #0007}
+#allrecords .rz-hero.v2 .rz-btn:not(.rz-second){background:#ffe5ad;color:#2a271e!important;border-radius:40px}
+#allrecords .rz-hero.v3{background:linear-gradient(#a7d3ff14 1px,transparent 1px),linear-gradient(90deg,#a7d3ff14 1px,transparent 1px),#244c80;background-size:24px 24px}
+.v3 .rz-photo{display:none}
+.v3 .rz-copy{padding-top:var(--pad)}
+.v3 .rz-copy>svg{display:block;width:100%;height:clamp(90px,21svh,180px);color:#c1e3ff;margin:8px auto}
+.v3 em{color:#b4dffd}
+#allrecords .rz-hero.v3 .rz-copy p{margin-top:0}
+#allrecords .rz-hero.v4{--ink:#193f39;--accent:#245b4e;--paper:#f5f6ef;display:block}
+#allrecords .rz-hero.v4 .rz-photo{height:calc(var(--shot) + 60px)}
+.v4 .rz-copy{margin-top:var(--shot);background:var(--paper);border-radius:26px 26px 0 0;text-align:center;padding-top:24px}
+#allrecords .rz-hero.v4 .rz-btn:not(.rz-second){border-radius:12px;justify-content:center}
+.v4 .rz-photo figcaption{background:#173932d1}
+.v4 .rz-copy:before{content:"";display:block;width:32px;height:3px;background:#a5bba8;margin:-12px auto 16px;border-radius:10px}
+#allrecords .rz-hero.v5{--ink:#372f2b;--accent:#954324;--paper:#faf5eb}
+#allrecords .rz-hero.v5 h1{display:contents}
+.v5 .part{font:normal 9.2vw/.98 Georgia,serif;letter-spacing:-.05em;padding:var(--pad);text-wrap:balance}
+.v5 em{order:2;padding:14px var(--pad) 0;font:italic 6.55vw/1.03 Georgia,serif;letter-spacing:-.035em;text-wrap:pretty}
+#allrecords .rz-hero.v5 .rz-photo{width:auto;margin:0 var(--pad);border-radius:4px;height:clamp(95px,23svh,210px)}
+#allrecords .rz-hero.v5 .rz-btn:not(.rz-second){border-radius:4px}
+@media(max-height:630px){
+#allrecords .rz-hero{--shot:21svh}
+#allrecords .rz-hero .rz-copy p{margin:10px 0}
+#allrecords .rz-hero .rz-btn{min-height:44px}
+.v2 .rz-copy{padding-top:25svh}
+#allrecords .rz-hero.v5 .rz-photo{height:18svh}
+.v5 .part{font-size:8.2vw;padding-block:12px}
+.v5 em{padding-top:8px}
+.rz-hero .rz-actions small{font-size:12px}
+#allrecords .rz-hero .rz-btn{padding:9px 13px}
+.rz-hero .rz-actions{gap:0}
+.v3 .rz-copy>svg{height:16svh;margin:4px auto}
+}
+</script>
+<script>
+const frame=document.querySelector('iframe'),buttons=[...document.querySelectorAll('button')]
+let selected=/^#[0-5]$/.test(location.hash)?Number(location.hash.slice(1)):1
+function show(i){
+ selected=i
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ const d=frame.contentDocument,h=d?.querySelector('.rz-hero')
+ if(!h)return
+ h.className='rz rz-hero v'+i
+ d.querySelector('#theme').textContent=i?document.querySelector('#variants').textContent:''
+ frame.contentWindow.scrollTo(0,0)
+}
+frame.onload=()=>{
+ const d=frame.contentDocument,h=d?.querySelector('.rz-hero h1')
+ if(!h||d.querySelector('#theme'))return
+ const style=d.createElement('style');style.id='theme';d.body.append(style)
+ const part=d.createElement('span');part.className='part';part.append(h.firstChild);h.prepend(part)
+ const svg=document.querySelector('#drawing').content.firstElementChild.cloneNode(true)
+ h.after(svg)
+ style.insertAdjacentHTML('beforebegin','<style>.rz-hero:not(.v3) .rz-copy>svg{display:none}</style>')
+ show(selected)
+}
+buttons.forEach((b,i)=>b.onclick=()=>{history.replaceState(null,'','#'+i);show(i)})
+show(selected);frame.src='./?v=8f891bc'
+</script></html>
