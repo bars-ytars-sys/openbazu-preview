@@ -4,6 +4,74 @@
  const demo=f.hasAttribute('data-ob-demo-form'), drafts={land:'',base:''};
  const intro=$('rz-intro').textContent, detail=$('rz-detail').textContent;
  let route='land',place='inline',via='',pending=false,sent=false,requestId='';
+ // Режим приёмки живёт только в демо. В квитанциях нет имени, контакта или текста полей.
+ const qa=demo && new URLSearchParams(location.search).get('qa')==='1';
+ const receipts=new Map(), actions=new Map(), keys={land:'',base:''};
+ const stats={attempts:0,success:0};
+ let scenario,monitor;
+ if(qa){
+   const panel=document.createElement('aside');
+   panel.id='rz-qa';
+   panel.innerHTML='<strong>Проверка формы · без CRM</strong><label><select aria-label="Ответ тестовой формы"><option value="ok">Тестовое подтверждение</option><option value="error">Ошибка до приёма</option><option value="lost">Потеря подтверждения</option></select></label><output aria-live="polite">Заявок пока нет</output>';
+   $('rz-intro').after(panel);scenario=panel.querySelector('select');monitor=panel.querySelector('output');
+ }
+ function showReceipt(row,status){
+   if(!monitor)return;
+   monitor.textContent=[status,row.topic,'Путь — '+[...new Set([row.first_button,row.button_place].filter(Boolean))].join(' → '),
+    ...Object.entries(row.utm).map(([k,v])=>k+' = '+v),
+    'ID — '+row.request_id,'Попыток — '+stats.attempts,'Тестовых записей — '+receipts.size,'Целей успеха — '+stats.success].join('\n');
+ }
+ function preview(data){
+   const record={topic:data.topic,button_place:data.button_place,first_button:data.first_button,request_id:data.request_id,
+     fields:Object.keys(data),utm:Object.fromEntries(Object.entries(data).filter(([k])=>/^utm_/i.test(k)))};
+   const state=scenario?.value||'preview';
+   window.dispatchEvent(new CustomEvent('ob:preview-lead',{detail:record}));
+   stats.attempts++;
+   const pendingRoute=route;
+   setTimeout(()=>{
+     if(!qa){
+       fail('Демо. Поля проверены, заявка не отправлена в CRM.');
+       out.className='wide rz-info';
+       return;
+     }
+     if(state==='error'&&!receipts.has(record.request_id)){
+       fail('Тестовая ошибка. Данные сохранены. Выберите подтверждение и повторите.');
+       showReceipt(record,'Ошибка до приёма');
+       return;
+     }
+     const first=!receipts.has(record.request_id);
+     if(first) receipts.set(record.request_id,record);
+     const saved=receipts.get(record.request_id);
+     if(state==='lost'&&first){
+       fail('Нет подтверждения. Повторите проверку, чтобы получить ответ по тому же номеру.');
+       showReceipt(saved,'Ответ прерван');
+       return;
+     }
+     pending=false;sent=true;btn.disabled=true;
+     out.className='wide rz-info';
+     out.textContent='Демо. Проверка пройдена. В CRM ничего не отправлено.';
+     if(!actions.has(saved.request_id)){
+       actions.set(saved.request_id,pendingRoute);stats.success++;goal('ob_razbor_success');
+     }
+     showReceipt(saved,'Тестовое подтверждение');
+   },480);
+ }
+ // Ошибка видна рядом с полем и остаётся, пока посетитель его не исправит.
+ for(const field of f.querySelectorAll('[required]')){
+   const note=document.createElement('span');
+   note.className='rz-error';note.id='rz-error-'+field.name;note.setAttribute('role','alert');
+   if(field.type==='checkbox') field.nextElementSibling.append(note);
+   else field.after(note);
+   field.setAttribute('aria-describedby',note.id);
+   field.addEventListener('invalid',()=>{
+     field.setAttribute('aria-invalid','true');
+     note.textContent=field===contact?'Укажите телефон с кодом или электронную почту.':field.type==='checkbox'?'Подтвердите согласие на обработку данных.':'Укажите имя.';
+   });
+   field.addEventListener('input',()=>{
+     field.removeAttribute('aria-invalid');note.textContent='';field.setCustomValidity('');
+   });
+ }
+
  function goal(name){
    if(demo)window.dispatchEvent(new CustomEvent('ob:preview-goal',{detail:{goal:name,demo:true}}));
    else if(typeof window.ym==='function')window.ym(window.mainMetrikaId||108184957,'reachGoal',name);
@@ -17,8 +85,16 @@
    $('rz-title').textContent=base?'Обсудить загрузку и продажи':'Разобрать мой участок';
    $('rz-detail').textContent=base?'Название или ссылка на базу':detail;
    $('rz-intro').textContent=base?'Оставьте контакты. Уточним, как гости находят вашу базу и где теряются бронирования.':intro;
-   sent=false;requestId='';btn.disabled=false;out.className='wide';out.textContent=demo?'Тестовая версия. Данные не отправляются.':'';
+   requestId=keys[next];sent=actions.has(requestId);btn.disabled=sent;
+   out.className='wide';
+   out.textContent=sent?'Демо. Эта проверка уже пройдена.':demo?'Демо. Контакты никуда не отправляются.':'';
+   if(monitor)monitor.textContent=sent?'Тестовое подтверждение уже получено':'Ожидаем проверку';
  }
+ f.addEventListener('input',()=>{
+   if(!pending){
+     requestId=keys[route]='';sent=false;btn.disabled=false;out.className='wide';out.textContent=demo?'Демо. Контакты никуда не отправляются.':'';
+   }
+ });
  document.addEventListener('click',e=>{
    const a=e.target.closest('a[data-rz]');if(!a)return;
    e.preventDefault();e.stopImmediatePropagation();
@@ -33,7 +109,9 @@
    if(route==='base')dest.searchParams.set('topic','base');
    else dest.searchParams.delete('topic');
    history.pushState({rzPlace:place,rzVia:via},'',dest);
-   const target=$(hash.slice(1));if(target.tagName!=='A')target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+   const target=$(hash.slice(1));if(target.tagName!=='A')target.tabIndex=-1;target.focus({preventScroll:true});const position=()=>target.scrollIntoView({block:'start',behavior:'instant'});
+   position();
+   requestAnimationFrame(()=>{if(location.hash===hash && document.activeElement===target && Math.abs(target.getBoundingClientRect().top-85)>12)position()});
  },true);
  function restoreRoute(){
    if(pending)return;
@@ -55,16 +133,13 @@
      contact.setCustomValidity('Укажите телефон с кодом или адрес электронной почты.');contact.reportValidity();return;
    }
    pending=true;btn.disabled=true;out.className='wide';out.textContent='Проверяем данные…';
-   requestId ||= crypto.randomUUID();
+   requestId ||= crypto.randomUUID();keys[route]=requestId;
    const data=Object.fromEntries(new FormData(f));delete data.contact;
    data[email?'Email':'PHONE']=value;
    data.topic=$('rz-title').textContent;data.button_place=place;data.first_button=via;
    data.request_id=requestId;
    for(const [key,val] of new URLSearchParams(location.search))if(/^utm_[a-z0-9_]+$/i.test(key))data[key]=val.slice(0,500);
-   if(demo){
-     window.dispatchEvent(new CustomEvent('ob:preview-lead',{detail:{fields:Object.keys(data),topic:data.topic,button_place:place,first_button:via,request_id:requestId}}));
-     setTimeout(()=>fail('Демо. Поля проверены, заявка не отправлена в CRM.'),650);return;
-   }
+   if(demo){preview(data);return}
    const source=$('form1934397191'),services=source?.querySelectorAll('input[name="formservices[]"]');
    if(!services?.length||!window.t_forms__onClick){fail('Не удалось подключить форму. Попробуйте позже.');return}
    const bridge=source.cloneNode(false);bridge.id='form'+f.closest('.t-rec').id.replace('rec','');
@@ -78,7 +153,7 @@
    bridge.addEventListener('submit',e=>e.preventDefault());
    bridge.addEventListener('tildaform:aftererror',()=>{bridge.remove();fail('Не удалось отправить. Проверьте контакт и попробуйте ещё раз.')},{once:true});
    bridge.addEventListener('tildaform:aftersuccess',()=>{
-     if(sent)return;sent=true;pending=false;out.textContent='Заявка отправлена. Мы свяжемся с вами.';goal('ob_razbor_success');bridge.remove();
+     if(sent)return;sent=true;actions.set(requestId,route);pending=false;out.textContent='Заявка отправлена. Мы свяжемся с вами.';goal('ob_razbor_success');bridge.remove();
    },{once:true});
    const trigger=bridge.querySelector('button');window.t_forms__onClick(trigger);trigger.click();
    setTimeout(()=>{if(bridge.isConnected&&pending)out.textContent='Ждём подтверждения отправки. Повторно отправлять не нужно.'},12000);

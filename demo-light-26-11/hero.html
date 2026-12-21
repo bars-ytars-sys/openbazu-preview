@@ -97,7 +97,12 @@ function show(i){
  const reset=()=>{d.scrollingElement.scrollTop=0;frame.contentWindow.scrollTo({top:0,behavior:'instant'})}
  reset()
  requestAnimationFrame(reset)
- if(d.location.hash){frame.contentWindow.history.replaceState(null,'',d.location.pathname+d.location.search);setTimeout(reset,100)}
+ if(d.location.hash||d.location.search.includes('topic=')){
+   const u=new URL(d.location.href);u.hash='';u.searchParams.delete('topic')
+   frame.contentWindow.history.replaceState(null,'',u)
+   frame.contentWindow.dispatchEvent(new Event('popstate'))
+   setTimeout(reset,100)
+ }
 }
 frame.onload=()=>{
  const d=frame.contentDocument,h=d?.querySelector('.rz-hero h1')
@@ -113,5 +118,5 @@ buttons.forEach(b=>b.onclick=()=>{
  show(i)
 })
 window.addEventListener('hashchange',()=>show(fromURL()))
-show(selected);frame.src='./?v=8f891bc'
+show(selected);frame.src='./?v=ob21f'
 </script></html>
