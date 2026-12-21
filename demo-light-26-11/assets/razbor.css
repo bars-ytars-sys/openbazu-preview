@@ -120,3 +120,12 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 .rz-hero .rz-actions>div{gap:6px}
 #allrecords .rz-hero .rz-btn{min-height:44px;font-size:16px}
 }
+#allrecords .rz summary{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;color:#395b83;font:600 clamp(18px,1.42vw,25px)/1.2 TildaSans,Arial,sans-serif;padding:16px 0;border-top:1px solid #becddc}
+.rz summary::-webkit-details-marker{display:none}
+.rz summary:after{content:'+';font:normal 26px/1 Arial}
+.rz details[open] summary:after{content:'−'}
+.rz details article{padding:0;border:0}
+#allrecords .rz-about{grid-template-columns:1fr 1fr}
+#allrecords [data-rz-door]{min-height:0;height:auto}
+@media(max-width:780px){#allrecords .rz-about{grid-template-columns:1fr}}
+@media(max-width:680px) and (min-height:730px){#allrecords .rz-hero .rz-photo{height:51vw}.rz-hero .rz-actions{gap:10px;padding-bottom:22px}}
