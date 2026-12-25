@@ -30,13 +30,6 @@ iframe{width:min(100%,430px);flex:1;min-height:0;border:0;background:#fafafa}
 .title-first .rz-actions{order:3;padding:0 var(--pad) 8px}
 #allrecords .rz-hero.title-first .rz-photo{border-radius:0 26px 0 0}
 #allrecords .rz-hero .ob21-help{order:4;flex:none}
-#allrecords .rz-hero.panorama{display:block;background:var(--blue);color:var(--paper)}
-#allrecords .rz-hero.panorama .rz-btn:not(.rz-second){background:var(--paper);color:var(--blue)!important}
-#allrecords .rz-hero.panorama :is(.rz-second,em,small){color:var(--paper)!important}
-#allrecords .rz-hero.panorama .rz-photo{height:100%}
-.panorama .rz-photo img{object-position:32% center}
-.panorama .rz-photo:after{background:linear-gradient(180deg,transparent 11%,#313a39bd 35%,#313a39c9 52%,#52719df5 87%,#52719d)}
-.panorama .rz-copy{padding-top:clamp(140px,34svh,320px)}
 #allrecords .rz-hero.card{display:block;background:#e5edf3}
 #allrecords .rz-hero.card .rz-photo{height:calc(var(--shot) + 60px)}
 .card .rz-copy{margin-top:var(--shot);background:#e5edf3;border-radius:26px 26px 0 0;text-align:center;padding-top:22px}
@@ -44,11 +37,11 @@ iframe{width:min(100%,430px);flex:1;min-height:0;border:0;background:#fafafa}
 #allrecords .rz-hero{--shot:19svh}
 #allrecords .rz-hero .rz-copy p{margin:10px 0}
 #allrecords .rz-hero .rz-btn{min-height:44px;padding:9px 13px}
-.panorama .rz-copy{padding-top:22svh}
 .rz-hero .rz-actions small{font-size:12px}
 .rz-hero .rz-actions{gap:0}
 }
-#allrecords .rz-hero .rz-photo figcaption[hidden]{display:none}
+
+#allrecords .rz-hero .gp-team-link[hidden]{display:none!important}
 #allrecords .sample3 .rz-photo{height:auto;aspect-ratio:1.55}
 #allrecords .sample3 .rz-copy{margin-top:57vw}
 #allrecords .sample4 .rz-photo{height:61vw;max-height:270px;border-radius:0}
@@ -63,7 +56,7 @@ iframe{width:min(100%,430px);flex:1;min-height:0;border:0;background:#fafafa}
 const frame=document.querySelector('iframe'),buttons=[...document.querySelectorAll('button')]
 const house=['bariloche-09.jpg','Дом за соснами в посёлке Барилоче']
 const variants={
- 1:['panorama', ...house],
+ 1:['rz-default','team-second-27-960.webp','Команда Открытьбазу.рф'],
  2:['card', ...house],
  3:['card','team-second-27-960.webp','Команда Открытьбазу.рф'],
  4:['title-first','team-original-27-960.webp','Команда Открытьбазу.рф в студии']
@@ -86,11 +79,15 @@ function show(i){
  const d=frame.contentDocument,h=d?.querySelector('.rz-hero')
  if(!h||!d.querySelector('#theme'))return
  const [layout,file,alt]=variants[i]
- const img=h.querySelector('img'),label=h.querySelector('figcaption')
+ const img=h.querySelector('img')
  const src='assets/'+file
+ if(!img.dataset.team)img.dataset.team=img.srcset
+ if(i===1)img.srcset=img.dataset.team
+ else img.removeAttribute("srcset")
  if(img.getAttribute('src')!==src)img.src=src
  img.alt=alt
- label.hidden=file.startsWith('team-')
+ d.querySelector('#theme').disabled=i===1
+ h.querySelector('.gp-team-link').hidden=i===2||i===4
  h.className='rz rz-hero '+layout+' sample'+i
  d.activeElement?.blur()
  d.documentElement.style.overflowAnchor='none'
@@ -109,7 +106,6 @@ frame.onload=()=>{
  const d=frame.contentDocument,h=d?.querySelector('.rz-hero h1')
  if(!h||d.querySelector('#theme'))return
  const style=d.createElement('style');style.id='theme';d.body.append(style)
- const part=d.createElement('span');part.className='part';part.append(h.firstChild);h.prepend(part)
  style.textContent=document.querySelector('#variants').textContent
  show(selected)
 }
@@ -119,5 +115,5 @@ buttons.forEach(b=>b.onclick=()=>{
  show(i)
 })
 window.addEventListener('hashchange',()=>show(fromURL()))
-show(selected);frame.src='./?v=ob21g'
+show(selected);frame.src='./?v=team25'
 </script></html>
