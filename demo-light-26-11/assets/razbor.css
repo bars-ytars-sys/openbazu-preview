@@ -408,8 +408,8 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
  #allrecords .rz-light .rz-steps a::before{content:"";display:block;width:100%;aspect-ratio:1.75;background:linear-gradient(135deg,#10263b0d,#10263b30),var(--step-img) center var(--step-y,50%)/cover no-repeat;filter:saturate(.76)}
  #allrecords .rz-light .rz-steps a:first-child{--step-img:url('../../assets/club-etapy.webp')}
  #allrecords .rz-light .rz-steps a:nth-child(2){--step-img:url('../../assets/club3-plan.webp')}
- #allrecords .rz-light .rz-steps a:nth-child(3){--step-img:url('../../assets/house-gallery-haus-20261005.webp');--step-y:24%}
- #allrecords .rz-light .rz-steps a:nth-child(4){--step-img:url('../../assets/club2-sosny.webp')}
+ #allrecords .rz-light .rz-steps a:nth-child(3){--step-img:url('step-panorama-800.webp');--step-y:27%}
+ #allrecords .rz-light .rz-steps a:nth-child(4){--step-img:url('step-guests-800.webp');--step-y:56%}
  #allrecords .rz-light .rz-steps h2{padding:13px 6px;font-size:clamp(14px,4.35vw,22px);text-align:center}
  #allrecords .rz-light .rz-steps p,#allrecords .rz-light .rz-steps h2 span{display:none}
  #allrecords .rz-light .rz-steps a:after{content:"→";position:absolute;right:8px;top:8px;border-radius:50%;background:#263f61;color:white;font:18px/27px TildaSans,Arial;width:27px;text-align:center}
