@@ -306,17 +306,24 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
  #allrecords .rz-hero.rz-default .rz-copy>p{
    font:400 17px/1.4 TildaSans,Arial,sans-serif;max-width:none;margin:16px 0 20px;text-wrap:wrap
  }
- #allrecords .rz-hero.rz-default .rz-actions{gap:4px}
- #allrecords .rz-hero.rz-default .rz-actions>div{gap:8px}
+ #allrecords .rz-hero.rz-default .rz-actions,
+ #allrecords .rz-hero.rz-default .rz-actions>div{gap:10px}
  #allrecords .rz-hero.rz-default .rz-actions small{
-   font:400 15px/1.25 TildaSans,Arial,sans-serif;color:var(--hero-white);max-width:100%;margin:0;text-wrap:pretty
+   font:400 15px/1.25 TildaSans,Arial,sans-serif;color:var(--hero-white);max-width:100%;margin:0;
+   text-align:center;text-wrap:balance
  }
  #allrecords .rz-hero.rz-default .rz-btn{
-   min-height:50px;padding:12px 19px;font-size:18px;color:#405f89!important;background:var(--hero-white)
+   width:100%;min-height:50px;justify-content:space-between;gap:12px;padding:12px 18px;
+   border:1px solid transparent;font-size:18px;text-decoration:none;
+   color:#405f89!important;background:var(--hero-white)
  }
+ #allrecords .rz-hero.rz-default .rz-btn>span{line-height:1;transform:translateY(-.08em)}
  #allrecords .rz-hero.rz-default .rz-btn:hover{background:#e5edf5}
  #allrecords .rz-hero.rz-default .rz-second{
-   padding:6px 0;min-height:44px;background:transparent;color:var(--hero-white)!important;font-size:17px
+   background:transparent;border-color:#ffffffa8;color:var(--hero-white)!important
+ }
+ #allrecords .rz-hero.rz-default .rz-second:is(:hover,:focus-visible,:active){
+   background:#203e6180;border-color:var(--hero-white);text-decoration:none
  }
  #allrecords .rz-hero.rz-default .gp-team-link:not([hidden]){
    inset:14px 14px auto auto;gap:10px;padding:9px 16px;
