@@ -1,6 +1,6 @@
 #allrecords .rz{font:400 18px/1.44 TildaSans,Arial,sans-serif;color:#313a39;margin:10px;border-radius:26px;padding:clamp(28px,4vw,82px);box-sizing:border-box}
 #allrecords .rz *{box-sizing:border-box}
-#allrecords .rz-hero{margin-top:70px;display:grid;grid-template-columns:58% 42%;align-items:center;background:#506f99;color:white;overflow:hidden}
+#allrecords .rz-hero{display:grid;grid-template-columns:58% 42%;align-items:center;background:#506f99;color:white;overflow:hidden}
 .rz-map{width:100%;margin-left:5%}
 .rz h1,.rz h2,.rz h3{margin:0;font:700 clamp(32px,3.55vw,72px)/1.07 TildaSans,Arial,sans-serif;letter-spacing:-.025em;text-wrap:balance}
 .rz h2{font-size:clamp(28px,2.7vw,50px);color:#52719d}
@@ -12,7 +12,6 @@
 #allrecords .rz-second{background:transparent;color:white!important}
 #allrecords .rz-btn:hover{background:#e4ecf5;color:#26476f!important}
 .rz-actions small{display:block;margin-top:11px;font-size:15px;line-height:1.28}
-#allrecords .rz-results{background:#f0f3f5}
 #allrecords .rz ol,.rz article>div{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;padding:0;margin:26px 0 34px;list-style:none}
 .rz li{counter-increment:point}
 .rz li:before{content:"0" counter(point) " /";color:#52719d;display:block;font-weight:600;margin-bottom:8px}
@@ -34,14 +33,11 @@
 #rz-lead output.error{color:#92272b}
 #allrecords .rz-extra{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 26px;margin-top:18px;font:400 17px/1.4 TildaSans,Arial}
 .rz-extra a{padding:10px 0}
-#allrecords .ob-doors .ob-door__go{font:600 18px/1.25 TildaSans,Arial;letter-spacing:0;text-transform:none;margin-top:auto}
-#razbor-uchastka,#deystvuyushchaya-baza{scroll-margin-top:85px}
 #ob-products-1012 .obp__card{padding:20px}
 @media(max-width:1120px){#allrecords .rz-hero{grid-template-columns:65% 35%}.rz-actions{grid-template-columns:1fr;max-width:420px}.rz-map{margin:0}}
 @media(max-width:860px){.rz-map{display:none}#allrecords .rz-hero,#allrecords .rz-form{display:block}.rz-form form{margin-top:20px}.rz-actions{max-width:none;grid-template-columns:1fr 1fr}}
 @media(max-width:680px){
 #allrecords .rz{padding:26px 18px;margin:8px 10px;border-radius:20px;font-size:17px}
-#allrecords .rz-hero{margin-top:66px}
 .rz h1{font-size:clamp(27px,7.45vw,38px);line-height:1.08;overflow-wrap:break-word}
 #allrecords .rz-copy p{margin:16px 0 19px;font-size:16px;line-height:1.4}
 .rz-actions,#allrecords .rz ol,.rz article>div,#rz-lead{grid-template-columns:1fr;gap:16px}
@@ -51,7 +47,6 @@
 #allrecords .rz ol{margin:20px 0 24px}
 #allrecords .rz-extra{flex-direction:column;text-align:center}
 }
-#allrecords .ob-doors .ob-door__go{display:block;text-wrap:balance}
 #allrecords .rz-extra{justify-content:space-between}
 #allrecords .ob-рез__сетка{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:680px){#allrecords .ob-рез__сетка{grid-template-columns:1fr}#allrecords .rz-extra a:last-child{order:-1}}
@@ -80,9 +75,6 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 .rz-photo{grid-area:1/2/4/3;position:relative;align-self:stretch;margin:0;overflow:hidden}
 .rz-photo img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:44% 50%;inset:0}
 .rz-photo figcaption{position:absolute;inset:auto 0 0;padding:52px 26px 22px;color:white;font-size:16px;background:linear-gradient(transparent,rgba(13,27,30,.6))}
-#allrecords .rz-results{background:#fffffb}
-.rz-results li{border-top:1px solid #becddc;padding-top:16px}
-.rz-results li:before{font-size:22px}
 @media(max-width:1220px){.rz-hero .rz-actions>div{grid-template-columns:1fr;gap:9px}.rz-hero .rz-actions{gap:7px}.rz-hero .rz-actions small{max-width:44ch}}
 @media(max-width:960px){
 #allrecords .rz-hero{grid-template-columns:1fr;--pad:clamp(18px,4.7vw,34px);background:#e5edf3}
@@ -95,7 +87,6 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 #allrecords .rz-hero .rz-btn{min-height:51px;padding:12px 16px}
 #allrecords .rz-hero .rz-second{padding:5px 0;min-height:44px}
 .rz-hero .rz-actions small{max-width:none}
-.rz-results li:before{font-size:17px}
 }
 @media(max-width:365px){.rz-hero h1{font-size:24px}.rz-photo{aspect-ratio:2.3}#allrecords .rz-copy p{font-size:15px;margin:12px 0}.rz-hero .rz-actions small{font-size:13px}}
 .rz-hero h1{text-wrap:balance}
@@ -114,7 +105,7 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 .rz-hero .rz-actions{padding-bottom:8px}
 }
 @media(max-width:365px) and (max-height:600px){
-#allrecords .rz-hero{margin-top:51px;--pad:14px}
+#allrecords .rz-hero{--pad:14px}
 #allrecords .rz-hero .rz-photo{height:94px}
 #allrecords .rz-copy p{line-height:1.28;margin:10px 0}
 .rz-hero .rz-actions>div{gap:6px}
@@ -126,7 +117,6 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 .rz details[open] summary:after{content:'−'}
 .rz details article{padding:0;border:0}
 #allrecords .rz-about{grid-template-columns:1fr 1fr}
-#allrecords [data-rz-door]{min-height:0;height:auto}
 @media(max-width:780px){#allrecords .rz-about{grid-template-columns:1fr}}
 @media(max-width:680px) and (min-height:730px){#allrecords .rz-hero .rz-photo{height:51vw}.rz-hero .rz-actions{gap:10px;padding-bottom:22px}}
 #allrecords .rz-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(530px,46vw,840px);background:#10263b;color:white;--pad:clamp(36px,4.6vw,88px)}
@@ -170,18 +160,11 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 .rz-hero em{margin-top:3px}
 }
 
-/* Сохраняем размеры шапки Tilda и отступ от знака меню при автоподгонке. */
-@media(max-width:959px){
- #rec1855532261 [data-elem-id="1769795571592"] .tn-atom{translate:-16px 0}
-}
 #allrecords .rz-about h2{margin-bottom:12px}
 #allrecords .rz-about p{font-size:clamp(16px,1.25vw,21px);line-height:1.4;margin:0 0 10px}
 #allrecords .rz-about details summary{border:0;padding-top:0}
 #allrecords .rz-about details p{margin-block:8px}
 #allrecords .rz-about a{min-height:44px}
-#allrecords .rz-results article p{padding:0}
-#allrecords .rz-results article>div{margin:10px 0}
-#allrecords .rz-results li{line-height:1.35}
 #allrecords .rz a:focus-visible,#allrecords .rz :is(summary,button,input,textarea,select):focus-visible{outline:3px solid #497297;outline-offset:3px}
 #allrecords .rz-hero :is(a,button):focus-visible{outline-color:#99bfe8}
 #allrecords #rz-lead button:disabled{cursor:default;opacity:.72}
@@ -359,11 +342,13 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 #rz-catalog #tr-message:empty{margin:0}
 #rz-catalog #tr-preview:empty{margin:0}
 #rz-catalog [data-tr-panel=stats] select{max-width:480px}
-@media(min-width:640px) and (max-width:959px){
- #allrecords .rz-hero{margin-top:max(68px,calc(8.55vw + 10px))}
- #rec1855532261 [data-elem-id="1769795571592"] .tn-atom{translate:-18px -3px}
- #rec1855532261 [data-elem-id="1769795874967"] .tn-atom{translate:-20px 0}
-}
+/* Зазор под закреплённой шапкой с учётом масштаба каждой сетки Tilda. */
+#allrecords .rz-hero{margin-top:max(70px,calc(3.82vw + 10px))}
+@media(min-width:1200px) and (max-width:1439px){#allrecords .rz-hero{margin-top:max(70px,calc(4.59vw + 10px))}}
+@media(min-width:960px) and (max-width:1199px){#allrecords .rz-hero{margin-top:max(70px,calc(5.73vw + 10px))}}
+@media(min-width:640px) and (max-width:959px){#allrecords .rz-hero{margin-top:max(68px,calc(8.6vw + 10px))}}
+@media(min-width:480px) and (max-width:639px){#allrecords .rz-hero{margin-top:max(66px,calc(9.38vw + 10px))}}
+@media(max-width:479px){#allrecords .rz-hero{margin-top:max(54px,calc(14.07vw + 10px))}}
 @media(max-width:680px){
  #rz-catalog .tr-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
  #rz-catalog .tr-tabs button{font-size:14px;padding-inline:5px;line-height:1.13}
@@ -420,43 +405,16 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 @media(max-width:600px){
  #allrecords .rz-light .rz-steps{padding:0;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));background:transparent}
  #allrecords .rz-light .rz-steps a{padding:0;position:relative;background:#edf1f5;border:0;border-radius:16px;overflow:hidden}
- #allrecords .rz-light .rz-steps a::before{content:"";display:block;width:100%;aspect-ratio:1.75;background:linear-gradient(135deg,#10263b0d,#10263b30),var(--step-img) center/cover no-repeat;filter:saturate(.76)}
+ #allrecords .rz-light .rz-steps a::before{content:"";display:block;width:100%;aspect-ratio:1.75;background:linear-gradient(135deg,#10263b0d,#10263b30),var(--step-img) center var(--step-y,50%)/cover no-repeat;filter:saturate(.76)}
  #allrecords .rz-light .rz-steps a:first-child{--step-img:url('../../assets/club-etapy.webp')}
  #allrecords .rz-light .rz-steps a:nth-child(2){--step-img:url('../../assets/club3-plan.webp')}
- #allrecords .rz-light .rz-steps a:nth-child(3){--step-img:url('case-06-26.webp')}
+ #allrecords .rz-light .rz-steps a:nth-child(3){--step-img:url('../../assets/house-gallery-haus-20261005.webp');--step-y:24%}
  #allrecords .rz-light .rz-steps a:nth-child(4){--step-img:url('../../assets/club2-sosny.webp')}
  #allrecords .rz-light .rz-steps h2{padding:13px 6px;font-size:clamp(14px,4.35vw,22px);text-align:center}
  #allrecords .rz-light .rz-steps p,#allrecords .rz-light .rz-steps h2 span{display:none}
  #allrecords .rz-light .rz-steps a:after{content:"→";position:absolute;right:8px;top:8px;border-radius:50%;background:#263f61;color:white;font:18px/27px TildaSans,Arial;width:27px;text-align:center}
 }
 
-/* Разбор участка. Фотография с действующей страницы консультаций. */
-#allrecords .rz-results{
- display:grid;grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);align-items:center;
- gap:0 clamp(26px,4.2vw,80px);padding:clamp(22px,3vw,48px) clamp(22px,4vw,82px)
-}
-#allrecords .rz-results .rz-review-head{
- position:relative;display:flex;align-items:flex-end;isolation:isolate;border-radius:20px;
- overflow:hidden;grid-row:1/4;align-self:stretch;min-height:320px
-}
-.rz-review-head img,.rz-review-head:after{position:absolute;inset:0;object-fit:cover;height:100%;width:100%;z-index:-1}
-.rz-review-head:after{content:"";background:linear-gradient(180deg,#0d253400 13%,#0d2534bf 93%)}
-#allrecords .rz-results .rz-review-head h2{
- font:700 clamp(26px,2.7vw,50px)/1.08 EngraversGothic,TildaSans,Arial,sans-serif;
- text-transform:uppercase;max-width:21ch;color:#fff;letter-spacing:0;padding:clamp(22px,2.8vw,48px);text-wrap:balance;margin:0
-}
-#allrecords .rz-results ol{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 16px;gap:0}
-#allrecords .rz-results li{display:flex;gap:18px;border:0;padding:14px 0;font-size:clamp(17px,1.3vw,21px)}
-#allrecords .rz-results li+li{border-top:1px solid #d5dfe6}
-#allrecords .rz-results li:before{font-size:1.04em;white-space:nowrap;line-height:1.28}
-#allrecords .rz-results li b{font-size:1.13em;line-height:1.18;color:#313a39;display:block;margin-bottom:4px}
-#allrecords .rz-results article>div{grid-template-columns:minmax(0,1fr);gap:10px}
-#allrecords .rz-results .gp-examples{margin:8px 0 0;gap:0 16px}
-#allrecords .rz-results .gp-examples .gp-case-link{font-size:16px!important}
-@media(max-width:900px){
- #allrecords .rz-results{display:block;padding:0 18px 14px;overflow:hidden}
- #allrecords .rz-results .rz-review-head{margin:0 -18px 5px;border-radius:0;min-height:clamp(140px,40vw,260px)}
- #allrecords .rz-results .rz-review-head h2{font-size:clamp(23px,6.45vw,40px);padding:20px 18px;max-width:23ch;text-wrap:pretty}
- #allrecords .rz-results li{font-size:16px;gap:12px;padding:13px 0;line-height:1.26}
- #allrecords .rz-results ol{margin:0}
-}
+#rz-stages .ob-panel[hidden]{display:none}
+#rz-stages .ob-panel.is-open{max-height:none}
+#rz-stages .ob-door,#razbor-uchastka,#rz-stages{scroll-margin-top:max(85px,calc(3.82vw + 10px))}

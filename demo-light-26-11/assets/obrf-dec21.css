@@ -59,8 +59,17 @@ body:has(.ob21-dialog[open]){overflow:hidden}
  #ob21-projects h3{font-size:22px}
  #ob21-projects .ob21-base p{font-size:16px}
 }
-/* Retain the same Tilda mobile header geometry on the three preview pages. */
-@media(max-width:959px){#rec1855532261 [data-elem-id="1769795571592"] .tn-atom{translate:-18px 0}}
+/* Сохраняем координаты Zero Block. Вложенная группа уже масштабирует шрифт. */
+#rec1855532261 [data-elem-id="1769795571592"] .tn-atom{font-size:20px!important}
+@media(max-width:639px){
+ #rec1855532261 [data-elem-id="1769795571592"] .tn-atom{font-size:15px!important}
+}
+#rec1855532261 [data-elem-id="1777313117478000001"] .tn-atom,
+#rec1855532261 [data-elem-id="1777313117478000001"] .tn-atom *{font-size:12px!important}
+#rec1855532261 [data-elem-id="1777313207550000002"] .tn-atom{font-size:18px!important}
+@media(max-width:1199.98px){
+ #rec1855532261 #ob-max .ob-max__t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 @media(min-width:901px){
   #allrecords .rz-hero.rz-default .rz-photo:after{background:linear-gradient(90deg,#10263b 0%,#10263b 18%,#10263be8 32%,#10263b94 50%,transparent 73%),linear-gradient(transparent 65%,#07172380)}
 }

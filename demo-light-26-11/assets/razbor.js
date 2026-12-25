@@ -120,6 +120,21 @@
      requestId=keys[route]='';sent=false;btn.disabled=false;out.className='wide';out.textContent=demo?'Предпросмотр. Заявка не будет отправлена.':'';
    }
  });
+ const stages=$('rz-stages');
+ const doors=stages.querySelectorAll('[data-ob-door]');
+ function openStage(key){
+   for(const door of doors){
+     const active=door.dataset.obDoor===key;
+     const panel=$(door.getAttribute('aria-controls'));
+     door.setAttribute('aria-expanded',String(active));
+     panel.hidden=!active;
+     panel.classList.toggle('is-open',active);
+   }
+ }
+ for(const door of doors)door.addEventListener('click',()=>{
+   openStage(door.getAttribute('aria-expanded')==='true'?null:door.dataset.obDoor);
+   if(door.getBoundingClientRect().top<75)door.scrollIntoView({block:'start',behavior:'instant'});
+ });
  document.addEventListener('click',e=>{
    const a=e.target.closest('a[data-rz]');if(!a)return;
    e.preventDefault();e.stopImmediatePropagation();
@@ -129,19 +144,21 @@
      mode(key.startsWith('base')?'base':'land');
      place=key; if(!via.startsWith(route))via='';
    const hash=a.hash;
+   if(hash==='#deystvuyushchaya-baza')openStage('work');
    if(qa && hash==='#razbor-uchastka'){reached.add(route);drawSummary()}
    const dest=new URL(location.href);
    dest.hash=hash;
    if(route==='base')dest.searchParams.set('topic','base');
    else dest.searchParams.delete('topic');
    history.pushState({rzPlace:place,rzVia:via},'',dest);
-   const target=$(hash.slice(1));if(target.tagName!=='A')target.tabIndex=-1;target.focus({preventScroll:true});const position=()=>target.scrollIntoView({block:'start',behavior:'instant'});
+   const target=$(hash.slice(1));if(!target.matches('a,button'))target.tabIndex=-1;target.focus({preventScroll:true});const position=()=>target.scrollIntoView({block:'start',behavior:'instant'});
    position();
    requestAnimationFrame(()=>{if(location.hash===hash && document.activeElement===target && Math.abs(target.getBoundingClientRect().top-85)>12)position()});
  },true);
  function restoreRoute(){
    if(pending)return;
    const hash=location.hash;
+   if(hash==='#deystvuyushchaya-baza')openStage('work');
    const base=hash==='#deystvuyushchaya-baza'||(hash==='#razbor-uchastka'&&new URL(location.href).searchParams.get('topic')==='base');
    mode(base?'base':'land');
    place=history.state?.rzPlace||'inline';
