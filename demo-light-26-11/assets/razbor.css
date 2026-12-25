@@ -420,12 +420,43 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 @media(max-width:600px){
  #allrecords .rz-light .rz-steps{padding:0;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));background:transparent}
  #allrecords .rz-light .rz-steps a{padding:0;position:relative;background:#edf1f5;border:0;border-radius:16px;overflow:hidden}
- #allrecords .rz-light .rz-steps a::before{content:"";display:block;width:100%;aspect-ratio:1.75;background:center/cover no-repeat var(--step-img)}
- #allrecords .rz-light .rz-steps a:first-child{--step-img:url('../../assets/brics.webp')}
+ #allrecords .rz-light .rz-steps a::before{content:"";display:block;width:100%;aspect-ratio:1.75;background:linear-gradient(135deg,#10263b0d,#10263b30),var(--step-img) center/cover no-repeat;filter:saturate(.76)}
+ #allrecords .rz-light .rz-steps a:first-child{--step-img:url('../../assets/club-etapy.webp')}
  #allrecords .rz-light .rz-steps a:nth-child(2){--step-img:url('../../assets/club3-plan.webp')}
  #allrecords .rz-light .rz-steps a:nth-child(3){--step-img:url('case-06-26.webp')}
- #allrecords .rz-light .rz-steps a:nth-child(4){--step-img:url('bp-winter-0212-03.webp')}
+ #allrecords .rz-light .rz-steps a:nth-child(4){--step-img:url('../../assets/club2-sosny.webp')}
  #allrecords .rz-light .rz-steps h2{padding:13px 6px;font-size:clamp(14px,4.35vw,22px);text-align:center}
  #allrecords .rz-light .rz-steps p,#allrecords .rz-light .rz-steps h2 span{display:none}
- #allrecords .rz-light .rz-steps a:after{content:"→";position:absolute;right:8px;top:8px;border-radius:50%;background:#10263ba6;color:white;font:18px/27px TildaSans,Arial;width:27px;text-align:center}
+ #allrecords .rz-light .rz-steps a:after{content:"→";position:absolute;right:8px;top:8px;border-radius:50%;background:#263f61;color:white;font:18px/27px TildaSans,Arial;width:27px;text-align:center}
+}
+
+/* Разбор участка. Фотография с действующей страницы консультаций. */
+#allrecords .rz-results{
+ display:grid;grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);align-items:center;
+ gap:0 clamp(26px,4.2vw,80px);padding:clamp(22px,3vw,48px) clamp(22px,4vw,82px)
+}
+#allrecords .rz-results .rz-review-head{
+ position:relative;display:flex;align-items:flex-end;isolation:isolate;border-radius:20px;
+ overflow:hidden;grid-row:1/4;align-self:stretch;min-height:320px
+}
+.rz-review-head img,.rz-review-head:after{position:absolute;inset:0;object-fit:cover;height:100%;width:100%;z-index:-1}
+.rz-review-head:after{content:"";background:linear-gradient(180deg,#0d253400 13%,#0d2534bf 93%)}
+#allrecords .rz-results .rz-review-head h2{
+ font:700 clamp(26px,2.7vw,50px)/1.08 EngraversGothic,TildaSans,Arial,sans-serif;
+ text-transform:uppercase;max-width:21ch;color:#fff;letter-spacing:0;padding:clamp(22px,2.8vw,48px);text-wrap:balance;margin:0
+}
+#allrecords .rz-results ol{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 16px;gap:0}
+#allrecords .rz-results li{display:flex;gap:18px;border:0;padding:14px 0;font-size:clamp(17px,1.3vw,21px)}
+#allrecords .rz-results li+li{border-top:1px solid #d5dfe6}
+#allrecords .rz-results li:before{font-size:1.04em;white-space:nowrap;line-height:1.28}
+#allrecords .rz-results li b{font-size:1.13em;line-height:1.18;color:#313a39;display:block;margin-bottom:4px}
+#allrecords .rz-results article>div{grid-template-columns:minmax(0,1fr);gap:10px}
+#allrecords .rz-results .gp-examples{margin:8px 0 0;gap:0 16px}
+#allrecords .rz-results .gp-examples .gp-case-link{font-size:16px!important}
+@media(max-width:900px){
+ #allrecords .rz-results{display:block;padding:0 18px 14px;overflow:hidden}
+ #allrecords .rz-results .rz-review-head{margin:0 -18px 5px;border-radius:0;min-height:clamp(140px,40vw,260px)}
+ #allrecords .rz-results .rz-review-head h2{font-size:clamp(23px,6.45vw,40px);padding:20px 18px;max-width:23ch;text-wrap:pretty}
+ #allrecords .rz-results li{font-size:16px;gap:12px;padding:13px 0;line-height:1.26}
+ #allrecords .rz-results ol{margin:0}
 }

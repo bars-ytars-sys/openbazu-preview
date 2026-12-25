@@ -22,15 +22,15 @@
   const server=page && document.body.dataset.lab==='local' && location.hostname==='127.0.0.1';
   const params=new URLSearchParams(location.search);
   const side=page&&params.get('site')==='birzha'?1:0;
-  const uri=i=>(!i&&!server?'./?v=ob21p#podryadchiki':'contractors.html?site='+(i?'birzha':'obrf')+'&v=ob21p');
+  const uri=i=>(!i&&!server?'./?v=trade25#podryadchiki':'contractors.html?site='+(i?'birzha':'obrf')+'&v=trade25');
   if(page){
     document.body.classList.toggle('tr-market',!!side);
     document.querySelector('.tr-brand').textContent=sites[side];
-    document.title=sites[side]+' · Подрядчики для базы отдыха · Демо';
+    document.title=sites[side]+' · Подрядчики для базы отдыха';
   }
   get('origin').textContent=sites[side];
   get('twin').href=uri(1-side);
-  get('twin').textContent='Открыть демо '+(side?'Открытьбазу.рф':'Биржи земли')+' ↗';
+  get('twin').textContent='Подрядчики на '+(side?'Открытьбазу.рф':'Бирже земли')+' ↗';
   const target=get('environment');
   const uid=()=>crypto.randomUUID();
   let editedVersion=null;
@@ -75,11 +75,10 @@
   let stamp='',timer;
   const form=get('form'), filters=[get('service'),get('region')];
   const actions=root.querySelector('.tr-buttons'),report=get('report');
-  const examples=[
-    ['Мастерская домов','Проект и сборка каркасных домиков. Утепление для круглогодичного проживания.','dom'],
-    ['Инженерное бюро','Подбор очистных сооружений и разводка воды от скважины до гостевых домов.','seti'],
-    ['Ландшафтная студия','Планировка дорожек, освещение мест отдыха и озеленение территории.','park']
-  ].map(([company,work,mail],i)=>({id:i,company,work,mail:mail+'@example.org',service:types[i],region:areas[i]}));
+  const place=get('place');
+  const offer=root.querySelector('[data-tr-tab="offer"]');
+  const metrics=root.querySelector('[data-tr-tab="stats"]');
+  place.addEventListener('click',()=>{offer.click();root.scrollIntoView({block:'start'});form.elements.company.focus({preventScroll:true})});
   [types,areas].forEach((list,i)=>{
     filters[i].add(new Option(i?'Все регионы':'Все услуги',''));
     for(const s of list){
@@ -95,11 +94,13 @@
       if(value&&!dirty)for(const key of ['company','work','mail','region','service'])form.elements[key].value=value[key];
       if(previous?.listing&&!value){form.reset();dirty=false}
       if(!previous?.listing&&state.listing)report.value='';
+      if(!previous?.listing&&state.listing)filters.forEach(e=>e.selectedIndex=0);
       payment();
       catalog();
+      if(mode==='stats'&&!state.listing)tab('catalog');
     }else if(previous?.events.length!==state.events.length&&mode==='catalog'){
       for(const row of get('list').querySelectorAll('[data-reply]')){
-        if(replied(+row.dataset.reply)){row.disabled=true;row.textContent='Отклик учтён в демо'}
+        if(replied(+row.dataset.reply)){row.disabled=true;row.textContent='Отклик сохранён'}
       }
     }
     if(mode==='stats')stats();
@@ -135,21 +136,17 @@
   function record(id,kind){return run({type:'signal',id,kind,source:side,uid:uid()})}
   function card(row,interactive){
     const a=el('article');
-    const num=types.indexOf(row.service);
-    const line=el('div',null,'tr-art');
-    const icons=['M2 19L16 7L30 19M6 17V29H26V17M13 29V21H19V29','M9 5V20H27M4 5H14M4 9H14M27 15V25M23 15V25M16 12A5 5 0 1 1 26 12','M4 23L11 5L18 23ZM11 23V29M17 16L22 4L29 21H20M22 21V29M3 29H30'];
-    line.innerHTML='<svg aria-hidden="true" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+icons[num]+'"/></svg>';
-    line.append(el('span',row.service));
-    a.append(el('small',row.id===3?'Платное размещение · демо':'Пример объявления','tr-tag'),line,el('h3',row.company),el('span',row.region,'tr-note'),el('p',row.work));
+    a.className='tr-company';
+    a.append(el('small','Реклама · '+row.region,'tr-tag'),el('h3',row.company),el('b',row.service),el('p',row.work));
     if(!interactive)return a;
     const info=el('div',null,'tr-contact');info.hidden=true;
     const done=replied(row.id);
-    const reply=button(done?'Отклик учтён в демо':'Оставить тестовый отклик',async()=>{
+    const reply=button(done?'Отклик сохранён':'Оставить тестовый отклик',async()=>{
       if(reply.disabled)return;
-      if(!await record(row.id,'reply'))return;reply.disabled=true;reply.textContent='Отклик учтён в демо';
+      if(!await record(row.id,'reply'))return;reply.disabled=true;reply.textContent='Отклик сохранён';
     },true);
-    reply.disabled=done;
-    info.append(el('strong',row.mail),el('small','Пример контакта. Письмо не отправляется.'),reply);
+    reply.dataset.reply=String(row.id);reply.disabled=done;
+    info.append(el('strong',row.mail),el('small','Проверка отклика без отправки письма.'),reply);
     const open=button('Показать контакт',()=>{
       info.hidden=!info.hidden;
       open.setAttribute('aria-expanded',String(!info.hidden));
@@ -161,14 +158,29 @@
   }
   function catalog(){
     const list=get('list'), [service,region]=filters.map(e=>e.value);
-    const rows=(core.visible(state)?[state.listing,...examples]:examples).filter(c=>(!service||c.service===service)&&(!region||c.region===region));
-    list.replaceChildren(...rows.map(r=>card(r,true)));
-    if(!rows.length)list.append(el('p','По этим условиям подрядчиков нет.'),button('Сбросить фильтры',()=>{filters.forEach(e=>e.selectedIndex=0);catalog()}));
+    const active=core.visible(state), ad=state.listing;
+    metrics.hidden=!ad;
+    offer.textContent=ad?'Моё объявление':'Разместить объявление';
+    place.firstChild.textContent=ad?'Моё объявление ':'Разместить объявление ';
+    get('filters').hidden=!active&&!service&&!region;
+    list.replaceChildren();
+    if(!active){
+      if(service||region)list.append(el('p','В выбранной категории пока нет объявлений.'),button('К видам работ',()=>{filters.forEach(e=>e.selectedIndex=0);catalog();root.scrollIntoView()}));
+      return;
+    }
+    if((!service||ad.service===service)&&(!region||ad.region===region)){
+      list.append(card(ad,true));
+    }else{
+      list.append(el('p','В выбранном регионе пока нет объявлений по этой услуге.'),button('Показать все объявления',()=>{filters.forEach(e=>e.selectedIndex=0);catalog()}));
+    }
   }
   function stats(){
-    const id=report.value||String(state.listing?.id??0);
-    report.replaceChildren(...(state.listing?[state.listing,...examples]:examples).map(r=>new Option(r.company,String(r.id))));
-    report.value=id;
+    if(!state.listing){
+      report.replaceChildren();get('stats').replaceChildren(el('p','Статистика появится после размещения объявления.'));
+      return;
+    }
+    const id=state.listing.id;
+    report.replaceChildren(new Option(state.listing.company,String(id)));
     const days=Number(get('period').value);
     const results=get('stats'), items=state.events.filter(r=>r.id===Number(id)&&(!days||r.time>=Date.now()-days*86400000));
     results.replaceChildren();
@@ -181,6 +193,7 @@
     }
   }
   function tab(name){
+    if(name==='stats'&&!state.listing)name='offer';
     mode=name;
     for(const b of root.querySelectorAll('[data-tr-tab]'))b.setAttribute('aria-pressed',String(name===b.dataset.trTab));
     for(const p of root.querySelectorAll('[data-tr-panel]'))p.hidden=p.dataset.trPanel!==name;
@@ -215,14 +228,14 @@
     }
     if(!current)return;
     const valid=state.until>Date.now();
-    const status=!valid?'Срок истёк':(state.visible?'Размещено':'Снято')+' на двух витринах до '+date(state.until);
+    const status=!valid?'Срок истёк':state.visible?'На обеих площадках до '+date(state.until):'Публикация приостановлена';
     view.append(el('strong',status),card(current,false));
     if(valid){
-      actions.append(button(state.visible?'Снять с обеих площадок':'Вернуть на обе площадки',()=>run({type:'visibility',show:!state.visible},'Статус изменён на обеих витринах.')));
+      actions.append(button(state.visible?'Снять с обеих площадок':'Вернуть на обе площадки',()=>run({type:'visibility',show:!state.visible},'Статус изменён на обеих площадоках.')));
       if(!bank)actions.append(button('Проверить окончание срока',()=>run({type:'expire'},'В демо срок закончился. Карточка скрыта.')));
     }
     actions.append(button('Продлить на месяц',()=>run({type:'begin',id:uid(),renew:true},'Подтвердите продление ещё на месяц.')));
-    if(core.visible(state))actions.append(button('Посмотреть на витрине',()=>{filters.forEach(e=>e.selectedIndex=0);tab('catalog');root.scrollIntoView()}));
+    if(core.visible(state))actions.append(button('К объявлению',()=>{filters.forEach(e=>e.selectedIndex=0);tab('catalog');root.scrollIntoView()}));
   }
   form.addEventListener('input',()=>{
     if(!dirty)editedVersion=state.version;dirty=true;notify('Проверьте данные перед сохранением.');
@@ -234,7 +247,7 @@
     if(dirty&&editedVersion!==state.version){notify('В другом окне карточку изменили. Обновите страницу перед новой правкой.');get('message').scrollIntoView({block:'center'});return}
     const row=Object.fromEntries(new FormData(form));
     const edit=!!state.listing;
-    const saved=await run(edit?{type:'edit',row}:{type:'begin',row,id:uid()},edit?'Данные обеих витрин обновлены.':bank?'Оплатите в тестовой форме банка, затем проверьте статус.':'Тестовый заказ. Банковские данные не нужны.');
+    const saved=await run(edit?{type:'edit',row}:{type:'begin',row,id:uid()},edit?'Данные обеих площадок обновлены.':bank?'Оплатите в тестовой форме банка, затем проверьте статус.':'Тестовый заказ. Банковские данные не нужны.');
     const panel=saved?get('preview'):get('message');
     panel.tabIndex=-1;
     panel.focus({preventScroll:true});
@@ -244,7 +257,7 @@
   const hashTab=()=>/^#podryadchiki(?:-(catalog|offer|stats))?$/.exec(location.hash);
   const linked=()=>{
     if(page||!hashTab())return;
-    root.open=true;
+    if(root.tagName==='DETAILS')root.open=true;
     if(ready)tab(hashTab()[1]||'catalog');
     root.scrollIntoView();
   };
@@ -260,16 +273,22 @@
     target.textContent='Нет доступа к хранилищу демо. Проверьте, разрешены ли данные сайта, и перезагрузите страницу.';
     root.querySelectorAll('button').forEach(b=>b.disabled=true);return;
   }
-  target.textContent=server?(bank?'Тестовый терминал Т-Банка. Используйте только тестовые данные банка.':'Локальный сервер · тестовые заказы без списаний. Обе витрины читают одну базу.'):'Обе витрины синхронизируются в одном браузере. Тестовые данные сохраняются после перезагрузки.';
+  target.textContent=bank?'Используйте только тестовые данные банка.':'';
   get('reset').hidden=server;
   get('reset').onclick=async()=>{
-    if(!confirm('Сбросить объявление, тестовые заказы и отклики на обеих витринах в этом браузере?'))return;
+    if(!confirm('Сбросить объявление, тестовые заказы и отклики на обеих площадоках в этом браузере?'))return;
     if(await run({type:'reset'},'Демо сброшено.')){form.reset();render(null);tab('catalog')}
   };
   for(const node of filters)node.onchange=catalog;
+  root.querySelectorAll('.tr-find').forEach((item,i)=>item.onclick=()=>{
+    filters[0].value=types[i];
+    catalog();
+    get('filters').focus({preventScroll:true});
+    get('filters').scrollIntoView({block:'start'});
+  });
   report.onchange=get('period').onchange=stats;
   for(const b of root.querySelectorAll('[data-tr-tab]'))b.onclick=()=>{
-    if(!page&&hashTab())history.replaceState(history.state,'','#podryadchiki-'+b.dataset.trTab);
+    if(!page)history.replaceState(history.state,'','#podryadchiki-'+b.dataset.trTab);
     tab(b.dataset.trTab);
   };
   addEventListener('focus',sync);addEventListener('pageshow',sync);
@@ -279,4 +298,5 @@
   ready=true;
   const entry=(!page&&hashTab()?.[1])||params.get('tab');
   if(['stats','offer'].includes(entry))tab(entry);
+  if(!page&&hashTab())requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 })();

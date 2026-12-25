@@ -2,47 +2,64 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<title>Подрядчики для базы отдыха · Демо</title>
-<link rel="stylesheet" href="assets/razbor.css?v=ob21f"><link rel="stylesheet" href="assets/trades.css?v=ob21p"></head>
+<title>Подрядчики для базы отдыха — Открытьбазу.рф</title>
+<link rel="stylesheet" href="assets/razbor.css?v=team25c"><link rel="stylesheet" href="assets/trades.css?v=trade25"></head>
 <body class="tr-standalone">
-<header><div class="tr-brand">Открытьбазу.рф</div><span>Базы отдыха　/　Демо</span></header>
+<header><div class="tr-brand">Открытьбазу.рф</div><span>Каталог услуг</span></header>
 <main id="allrecords"><section class="rz rz-trades" aria-labelledby="trades-title" id="podryadchiki">
   <div id="rz-catalog">
     <h1 id="trades-title">Подрядчики для базы отдыха</h1>
+    <p class="tr-intro">Найдите подрядчика в вашем регионе и уточните, что входит в стоимость работ.</p>
     <div class="tr-content">
-      <p class="tr-intro">Платные объявления вымышленных компаний. Размещение не означает, что площадка рекомендует подрядчика.</p>
-      <div class="tr-sites"><span id="tr-origin">Открытьбазу.рф</span><a id="tr-twin" target="_blank" rel="noopener" href="contractors.html?site=birzha">Открыть демо Биржи земли ↗</a></div>
-      <p class="tr-note" id="tr-environment">Тестовый режим. Данные доступны только в этом браузере.</p>
-      <div class="tr-tabs" role="group" aria-label="Режим просмотра">
+      <div class="tr-tabs" role="group" aria-label="Разделы каталога">
         <button type="button" data-tr-tab="catalog" aria-pressed="true">Найти подрядчика</button>
-        <button type="button" data-tr-tab="offer" aria-pressed="false">Разместить услугу</button>
-        <button type="button" data-tr-tab="stats" aria-pressed="false">Отклики</button>
+        <button type="button" data-tr-tab="offer" aria-pressed="false">Разместить объявление</button>
+        <button type="button" data-tr-tab="stats" aria-pressed="false" hidden>Отклики</button>
       </div>
       <div data-tr-panel="catalog">
-        <div class="tr-row">
+        <div id="tr-filters" hidden class="tr-row" tabindex="-1">
           <label>Услуга<select id="tr-service"></select></label>
           <label>Регион<select id="tr-region"></select></label>
+        </div>
+        <div class="tr-cards" id="tr-list" aria-live="polite"></div>
+        <div class="tr-directions">
+          <details class="tr-work">
+            <summary><img src="assets/case-10-26.webp" loading="lazy" decoding="async" alt=""><span class="tr-caption"><strong>Гостевые дома</strong><span>Фундамент, сборка дома, утепление и отделка.</span><span class="tr-toggle">Что спросить у подрядчика</span></span></summary>
+            <ul><li>Какие материалы и работы входят в стоимость дома?</li><li>Кто подведёт коммуникации и подключит сантехнику?</li><li>Когда можно будет принять первых гостей?</li></ul><button class="tr-find" type="button">Смотреть объявления <span aria-hidden="true">→</span></button>
+          </details>
+          <details class="tr-work">
+            <summary><img src="assets/br-winter-0212-10.webp" loading="lazy" decoding="async" alt=""><span class="tr-caption"><strong>Инженерные сети</strong><span>Вода, канализация, отопление и электроснабжение базы отдыха.</span><span class="tr-toggle">Что спросить у подрядчика</span></span></summary>
+            <ul><li>Хватит ли мощности для всех домов, бани и кухни?</li><li>Как учтут расход воды при полной загрузке базы?</li><li>Можно ли подключить новые дома без остановки работы базы?</li></ul><button class="tr-find" type="button">Смотреть объявления <span aria-hidden="true">→</span></button>
+          </details>
+          <details class="tr-work">
+            <summary><img src="assets/bariloche-09.jpg" loading="lazy" decoding="async" alt=""><span class="tr-caption"><strong>Благоустройство</strong><span>Парковка, дорожки к домам, освещение и зоны отдыха.</span><span class="tr-toggle">Что спросить у подрядчика</span></span></summary>
+            <ul><li>Как разделить проезд машин и маршруты гостей?</li><li>Куда будет уходить вода после дождя?</li><li>Что сделать к открытию, а что оставить на следующий сезон?</li></ul><button class="tr-find" type="button">Смотреть объявления <span aria-hidden="true">→</span></button>
+          </details>
 
         </div>
-        <div class="tr-cards" id="tr-list"></div>
+        <aside class="tr-invite">
+          <div><h3>Работаете с базами отдыха?</h3>
+          <p>Расскажите о своих услугах владельцам участков и действующих баз. Одно объявление появится на Открытьбазу.рф и на Бирже земли.</p></div>
+          <button type="button" id="tr-place">Разместить объявление <span aria-hidden="true">→</span></button>
+        </aside>
       </div>
       <div data-tr-panel="offer" hidden>
         <div class="tr-pair">
           <form id="tr-form" data-ob-demo-form autocomplete="off">
-            <h3>Карточка компании</h3>
-            <p class="tr-note">Введите вымышленные данные и почту на example.org. Не указывайте личные контакты.</p>
-            <label>Название<input name="company" required pattern=".*\S.*" maxlength="45" value="Пример мастерской"></label>
+            <h3>Объявление об услугах</h3>
+            <p class="tr-note">Для проверки оставьте адрес на example.org. Личные данные не нужны.</p>
+            <label>Название компании<input name="company" required pattern=".*\S.*" maxlength="45" placeholder="Как представить вашу компанию"></label>
             <div class="tr-row">
               <label>Услуга<select name="service"></select></label>
               <label>Регион<select name="region"></select></label>
             </div>
-            <label>Что вы предлагаете<textarea name="work" rows="2" required maxlength="160">Строим гостевые дома на вашем участке. Готовим смету и график работ.</textarea></label>
+            <label>Какие работы вы выполняете<textarea name="work" rows="2" required maxlength="160" placeholder="Укажите состав работ, сроки и условия выезда на объект."></textarea></label>
             <label>Почта для связи<input name="mail" type="email" required maxlength="90" value="dom@example.org"></label>
             <button type="submit" class="tr-primary">Посмотреть карточку</button>
           </form>
           <div class="tr-checkout">
-            <h3>Две площадки · 10 000 ₽ в месяц</h3>
-            <p>Одна карточка и один срок для Открытьбазу.рф и Биржи земли. В демо деньги не списываются.</p>
+            <h3>Месяц размещения на двух площадках</h3>
+            <p>Владельцы участков и баз отдыха смогут связаться с вами напрямую. В разделе «Отклики» вы увидите, с какой площадки пришёл каждый запрос.</p><p class="tr-note">Тестовый расчёт — 10 000 ₽. Деньги не списываются, объявление видно только в этом браузере.</p>
             <div id="tr-preview"></div>
             <div class="tr-buttons"></div>
             <div id="tr-links"></div>
@@ -51,15 +68,17 @@
         </div>
       </div>
       <div data-tr-panel="stats" hidden>
-        <h3>Переходы и отклики</h3>
-        <p class="tr-note">Считаем открытия контакта и тестовые отклики отдельно по каждой площадке. Один отклик на компанию с каждой площадки.</p>
+        <h3>Отклики на объявление</h3>
+        <p class="tr-note">Сколько раз открыли контакты и сколько откликов оставили на каждой площадке.</p>
         <div class="tr-row"><label>Объявление<select id="tr-report"></select></label>
         <label>Период<select id="tr-period"><option value="30">За 30 дней</option><option value="7">За 7 дней</option><option value="1">За 24 часа</option><option value="0">За всё время</option></select></label></div>
         <div id="tr-stats"></div>
-        <button id="tr-reset" type="button" class="tr-reset">Сбросить тестовые данные</button>
+        <button id="tr-reset" type="button" class="tr-reset">Очистить историю проверки</button>
       </div>
+      <div class="tr-sites"><span id="tr-origin" hidden></span><a id="tr-twin" target="_blank" rel="noopener" href="contractors.html?site=birzha">Подрядчики на Бирже земли ↗</a></div>
+      <p class="tr-note" role="status" id="tr-environment"></p>
     </div>
   </div>
 </section></main>
-<script src="assets/contractors-core.js?v=ob21p"></script><script src="assets/contractors-demo.js?v=ob21p"></script>
+<script src="assets/contractors-core.js?v=ob21p"></script><script src="assets/contractors-demo.js?v=trade25"></script>
 </body></html>

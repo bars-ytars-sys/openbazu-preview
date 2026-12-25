@@ -112,12 +112,12 @@
    $('rz-intro').textContent=base?'Оставьте контакты. Уточним, как гости находят вашу базу и где теряются бронирования.':intro;
    requestId=keys[next];sent=actions.has(requestId);btn.disabled=sent;
    out.className='wide';
-   out.textContent=sent?'Демо. Эта проверка уже пройдена.':demo?'Демо. Контакты никуда не отправляются.':'';
+   out.textContent=sent?'Демо. Эта проверка уже пройдена.':demo?'Предпросмотр. Заявка не будет отправлена.':'';
    if(monitor)monitor.textContent=sent?'Тестовое подтверждение уже получено':'Ожидаем проверку';
  }
  f.addEventListener('input',()=>{
    if(!pending){
-     requestId=keys[route]='';sent=false;btn.disabled=false;out.className='wide';out.textContent=demo?'Демо. Контакты никуда не отправляются.':'';
+     requestId=keys[route]='';sent=false;btn.disabled=false;out.className='wide';out.textContent=demo?'Предпросмотр. Заявка не будет отправлена.':'';
    }
  });
  document.addEventListener('click',e=>{
