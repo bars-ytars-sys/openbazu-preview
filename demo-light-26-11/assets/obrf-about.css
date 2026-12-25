@@ -1,0 +1,55 @@
+#about,#rec1761793341{scroll-margin-top:clamp(78px,6.6vw,104px)}
+#allrecords #about{
+ --ink:#313a39;--blue:#52719d;
+ display:grid;max-width:1436px;margin:0 auto;box-sizing:border-box;
+ grid-template-columns:1.04fr 1fr;grid-template-rows:auto auto;
+ grid-template-areas:"photo title" "photo story";
+ gap:20px clamp(36px,4vw,70px);padding:clamp(44px,5vw,84px) clamp(24px,3vw,46px);
+ color:var(--ink);font:400 clamp(18px,1.34vw,21px)/1.39 TildaSans,Arial,sans-serif;
+}
+#about>*{min-width:0}
+#about .team25-heading{grid-area:title;align-self:end}
+#about p,#about h2,#about figure{padding:0;margin:0}
+#about .team25-label{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.1;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:20px}
+#about .team25-label::before{content:"";width:10px;height:15px;background:var(--blue);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+#about #team25-title{font:700 clamp(27px,2.38vw,38px)/1.17 EngraversGothic,TildaSans,Arial,sans-serif;letter-spacing:.005em;color:var(--blue);text-transform:uppercase;text-wrap:balance}
+#about #team25-title span{display:block;color:#2e716f}
+#about .team25-scene{grid-area:photo;position:relative;align-self:stretch;border-radius:24px;overflow:hidden;background:#e4ebf1;min-height:320px}
+#about .team25-scene img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:50% 42%}
+#about a{display:flex;align-items:center;justify-content:space-between;font:600 17px/1.18 TildaSans,Arial,sans-serif;text-decoration:none;box-sizing:border-box;min-height:46px}
+#about a:focus-visible{outline:3px solid #3777bc;outline-offset:3px}
+#about a.team25-play{position:absolute;bottom:20px;left:22px;border-radius:30px;gap:7px;padding:10px 19px 10px 14px;color:#fff!important;background:#132d48da;backdrop-filter:blur(8px)}
+#about .team25-play:hover{background:#193953}
+#about .team25-story{grid-area:story;align-self:start}
+#about .team25-story p{text-wrap:pretty}
+#about .team25-story p+p{margin-top:12px}
+#about .team25-founder{margin-top:23px;padding-top:20px;border-top:1px solid #cfdae3;display:flex;align-items:center;gap:15px}
+#about .team25-founder img{display:block;border-radius:50%;object-fit:cover;object-position:71% 28%;flex:none}
+#about .team25-founder strong{font-size:1.06em;font-weight:600;line-height:1.17}
+#about .team25-founder span{display:block;margin-top:3px;font-size:.88em;color:#54677a}
+#about .team25-links{display:flex;gap:12px;margin:24px 0 0}
+#about .team25-links a{flex:1;gap:5px;border:1px solid var(--blue);padding:13px 15px;border-radius:14px 14px 0;color:#44638e!important}
+#about .team25-links a:first-child{color:white!important;background:var(--blue)}
+#about .team25-links span{font:400 1.35em/1 Arial}
+#about .team25-links a:hover{color:white!important;background:#37567f}
+@media(min-width:761px) and (max-width:1100px){
+ #allrecords #about{grid-template-columns:1.04fr 1fr;grid-template-areas:"title title" "photo story";font-size:17px;gap:22px}
+ #about #team25-title span{display:inline}
+ #about .team25-links a{padding:10px;font-size:15px}
+ #about .team25-links{gap:8px;margin-top:16px}
+ #about .team25-founder{padding-top:12px;margin-top:16px}
+}
+@media(max-width:760px){
+ #allrecords #about{display:flex;flex-direction:column;gap:18px;padding:32px clamp(16px,5vw,32px);max-width:610px;font-size:17px}
+ #about #team25-title{font-size:clamp(22px,6vw,30px);line-height:1.2}
+ #about .team25-label{font-size:13px;margin-bottom:12px}
+ #about .team25-heading{align-self:stretch}
+ #about .team25-scene{min-height:0;aspect-ratio:1.54;border-radius:18px}
+ #about .team25-scene img{object-position:center 42%}
+ #about a.team25-play{inset:auto auto 12px 12px;font-size:15px;min-height:42px}
+ #about .team25-founder{padding-top:15px;margin-top:17px;gap:12px}
+ #about .team25-founder img{width:56px;height:56px}
+ #about .team25-links{gap:8px;margin-top:17px}
+ #about .team25-links a{padding:11px 10px;min-height:48px;font-size:clamp(14px,3.8vw,16px)}
+}
+@media(max-width:370px){#about .team25-links{flex-direction:column}}
