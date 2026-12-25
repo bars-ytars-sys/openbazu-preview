@@ -274,7 +274,7 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
  #allrecords .rz-hero.rz-default{--pad:clamp(28px,3.8vw,82px);min-height:clamp(440px,43vw,850px)}
  #allrecords .rz-hero.rz-default .rz-copy{width:46%;padding-right:0}
  #allrecords .rz-hero.rz-default h1{font-size:clamp(39px,4.35vw,94px);line-height:1.04}
- #allrecords .rz-hero.rz-default .rz-copy p{max-width:min(34ch,38vw);text-wrap:pretty}
+ #allrecords .rz-hero.rz-default .rz-copy p{max-width:min(43ch,38vw);text-wrap:pretty}
  #allrecords .rz-hero.rz-default .rz-photo img{left:auto;right:0;width:63%;object-position:38% 32%}
  #allrecords .rz-hero.rz-default .rz-photo:after{
   background:linear-gradient(90deg,#10263b 37%,#10263bec 39%,#10263bb0 43%,#10263b33 47%,transparent 51%),
@@ -282,6 +282,13 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
  }
  #allrecords .rz-hero.rz-default .ob21-help{width:clamp(276px,23vw,370px);padding:14px 18px;right:18px;bottom:18px}
  #allrecords .rz-hero.rz-default .ob21-help button{padding-top:8px;margin-top:8px;font-size:16px}
+}
+@media(min-width:901px) and (max-width:1280px){
+ #allrecords .rz-hero.rz-default .rz-copy{padding-block:3vw}
+ #allrecords .rz-hero.rz-default .rz-copy p{font-size:clamp(16px,1.56vw,20px);margin-block:18px 22px}
+ #allrecords .rz-hero.rz-default .rz-photo img{
+  max-height:47vw;mask-image:linear-gradient(black 74%,transparent)
+ }
 }
 @media(max-width:900px){
  #allrecords .rz-hero.rz-default{
@@ -335,10 +342,11 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
  #allrecords .rz-steps h2{font-size:clamp(17px,2.5vw,21px)}
 }
 @media(max-width:600px){
- #allrecords .rz-steps{padding:20px 16px;column-gap:12px;row-gap:20px}
- #allrecords .rz-steps h2{font-size:clamp(14px,4.35vw,19px)}
- #allrecords .rz-steps h2 span{display:block;margin-bottom:6px;font-size:14px}
- #allrecords .rz-steps p{margin-top:7px;font-size:clamp(15px,3.9vw,17px)}
+ #allrecords .rz-steps{padding:6px clamp(16px,5vw,26px);grid-template-columns:1fr;gap:0}
+ #allrecords .rz-steps a{padding:18px 0}
+ #allrecords .rz-steps a+a{border-top:1px solid #ccd7e2}
+ #allrecords .rz-steps h2{font-size:clamp(18px,5vw,21px)}
+ #allrecords .rz-steps p{margin-top:7px;font-size:16px;line-height:1.32}
 }
 #razbor-uchastka[tabindex="-1"]:focus{outline:none}
 #rz-catalog select,#rz-qa select{appearance:none;-webkit-appearance:none;min-height:44px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='9'%3E%3Cpath d='M1 1L7.5 7L14 1' fill='none' stroke='%2352719D' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:35px}
