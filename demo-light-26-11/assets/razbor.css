@@ -253,25 +253,112 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
 }
 #allrecords .rz-hero .gp-team-link:hover{background:#10263b}
 #allrecords .rz-hero .gp-team-link span{font-size:20px}
+/* Первый экран на ПК. Сетка, шрифты и слои фона основной страницы.
+   На коротких экранах секция растёт вместе с новыми кнопками. */
 @media(min-width:901px){
- #allrecords .rz-hero.rz-default{--pad:clamp(28px,3.8vw,82px);min-height:clamp(440px,43vw,850px)}
- #allrecords .rz-hero.rz-default .rz-copy{width:46%;padding-right:0}
- #allrecords .rz-hero.rz-default h1{font-size:clamp(39px,4.35vw,94px);line-height:1.04}
- #allrecords .rz-hero.rz-default .rz-copy p{max-width:min(43ch,38vw);text-wrap:pretty}
- #allrecords .rz-hero.rz-default .rz-photo img{left:auto;right:0;width:63%;object-position:38% 32%}
- #allrecords .rz-hero.rz-default .rz-photo:after{
-  background:linear-gradient(90deg,#10263b 37%,#10263bec 39%,#10263bb0 43%,#10263b33 47%,transparent 51%),
-             linear-gradient(transparent 65%,#10263b47)
+ #allrecords #rec3452320701{
+   --hero-blue:#52719d;--hero-white:#fffffb;
+   display:flex;flex-direction:column;box-sizing:border-box;min-height:min(100svh,calc(60vw + 80px))
  }
- #allrecords .rz-hero.rz-default .ob21-help{width:clamp(276px,23vw,370px);padding:14px 18px;right:18px;bottom:18px}
- #allrecords .rz-hero.rz-default .ob21-help button{padding-top:8px;margin-top:8px;font-size:16px}
-}
-@media(min-width:901px) and (max-width:1280px){
- #allrecords .rz-hero.rz-default .rz-copy{padding-block:3vw}
- #allrecords .rz-hero.rz-default .rz-copy p{font-size:clamp(16px,1.56vw,20px);margin-block:18px 22px}
+ #allrecords .rz-hero.rz-default{
+   --pad:30px;--copy-edge:min(470px,calc(34% + 30px));
+   --photo-trim:clamp(48px,8svh,80px);
+   flex:1 0 auto;min-height:0;margin-bottom:0;border-radius:26px;
+   background:var(--hero-blue);color:var(--hero-white)
+ }
+ #allrecords .rz-hero.rz-default .rz-photo{
+   background:url(team-second-27-960.webp) right bottom / 370% calc(100% + var(--photo-trim)) no-repeat;
+   aspect-ratio:auto;height:100%;--photo-anchor:calc((100% + var(--copy-edge)) / 2)
+ }
+ /* Не оставляем шов справа в широких окнах. Справа от центра — 53% ширины фото 3:2. */
+ @supports (height:1cqh){
+   #allrecords .rz-hero.rz-default .rz-photo{container-type:size}
+   #allrecords .rz-hero.rz-default .rz-photo::before,
+   #allrecords .rz-hero.rz-default .rz-photo img{
+     --photo-anchor:max(calc((100% + var(--copy-edge)) / 2),calc(100% - (100cqh + var(--photo-trim)) * .794))
+   }
+ }
+ /* Линия пола продолжает наклон на оригинальной фотографии. */
+ #allrecords .rz-hero.rz-default .rz-photo::before{
+   content:"";position:absolute;left:0;bottom:0;pointer-events:none;
+   width:var(--photo-anchor);
+   height:calc((100% + var(--photo-trim)) * 1.95);
+   transform-origin:right bottom;transform:translateY(10.42%) skewY(-6.62deg);
+   background:var(--hero-blue) url(team-studio-continuation.webp) left bottom / 100% 100% no-repeat
+ }
  #allrecords .rz-hero.rz-default .rz-photo img{
-  max-height:47vw;mask-image:linear-gradient(black 74%,transparent)
+   position:absolute;inset:auto auto 0 var(--photo-anchor);
+   display:block;width:auto;height:calc(100% + var(--photo-trim));max-width:none;max-height:none;
+   transform:translateX(-47%);object-fit:contain;object-position:right bottom;
+   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)
  }
+ #allrecords .rz-hero.rz-default .rz-photo::after{
+   background:linear-gradient(90deg,rgba(42,78,125,.96),rgba(46,83,130,.83) calc(var(--copy-edge) * .55),rgba(44,78,120,.67) var(--copy-edge),rgba(48,80,117,.25) calc(var(--copy-edge) + 6vw),transparent calc(var(--copy-edge) + 12vw))
+ }
+ #allrecords .rz-hero.rz-default .rz-copy{
+   width:calc(var(--copy-edge) - var(--pad));margin-left:var(--pad);padding:24px 0
+ }
+ #allrecords .rz-hero.rz-default h1{
+   font:700 clamp(30px,2.5vw,40px)/1.09 EngraversGothic,Arial,sans-serif;
+   text-transform:uppercase;letter-spacing:.005em;color:var(--hero-white);text-wrap:wrap;max-width:14em
+ }
+ #allrecords .rz-hero.rz-default h1 em{color:inherit}
+ #allrecords .rz-hero.rz-default .rz-copy>p{
+   font:400 17px/1.4 TildaSans,Arial,sans-serif;max-width:none;margin:16px 0 20px;text-wrap:wrap
+ }
+ #allrecords .rz-hero.rz-default .rz-actions{gap:4px}
+ #allrecords .rz-hero.rz-default .rz-actions>div{gap:8px}
+ #allrecords .rz-hero.rz-default .rz-actions small{
+   font:400 15px/1.25 TildaSans,Arial,sans-serif;color:var(--hero-white);max-width:100%;margin:0;text-wrap:pretty
+ }
+ #allrecords .rz-hero.rz-default .rz-btn{
+   min-height:50px;padding:12px 19px;font-size:18px;color:#405f89!important;background:var(--hero-white)
+ }
+ #allrecords .rz-hero.rz-default .rz-btn:hover{background:#e5edf5}
+ #allrecords .rz-hero.rz-default .rz-second{
+   padding:6px 0;min-height:44px;background:transparent;color:var(--hero-white)!important;font-size:17px
+ }
+ #allrecords .rz-hero.rz-default .gp-team-link:not([hidden]){
+   inset:14px 14px auto auto;gap:10px;padding:9px 16px;
+   color:var(--hero-white)!important;background:var(--hero-blue);min-height:42px
+ }
+ #allrecords .rz-hero.rz-default .gp-team-link:hover{background:#41628e}
+ #allrecords .rz-hero.rz-default .ob21-help{
+   position:absolute;inset:auto 14px 12px auto;width:246px;max-width:none;
+   padding:12px 16px;border-radius:15px;box-shadow:none;background:var(--hero-blue)
+ }
+ #allrecords .rz-hero.rz-default .ob21-help p{font:400 14px/1.28 TildaSans,Arial,sans-serif}
+ #allrecords .rz-hero.rz-default .ob21-help button{font-size:15px;text-wrap:balance;line-height:1.2;padding-top:7px;margin-top:7px;gap:8px}
+ #allrecords .rz-hero.rz-default a:focus-visible,#allrecords .rz-hero.rz-default button:focus-visible{outline:2px solid white;outline-offset:3px}
+ #allrecords #rec3452320701 .rz-steps{
+   flex:0 0 auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:24px;
+   margin:8px 10px 0;border-radius:22px;background:#f0f2f4
+ }
+ #allrecords #rec3452320701 .rz-steps h2{font-size:20px;line-height:1.2;text-wrap:wrap;white-space:normal}
+ #allrecords #rec3452320701 .rz-steps p{color:var(--hero-blue);font:400 15px/1.4 TildaSans,Arial,sans-serif;text-wrap:wrap}
+}
+@media(min-width:901px) and (max-width:1399px){
+ #allrecords .rz-hero.rz-default .ob21-help{right:12px;width:232px;padding:11px 14px}
+ #allrecords .rz-hero.rz-default .ob21-help p{font-size:13px}
+ #allrecords .rz-hero.rz-default .ob21-help button{font-size:14px;gap:6px}
+ #allrecords .rz-hero.rz-default .rz-actions small{font-size:14px}
+}
+@media(min-width:901px) and (max-width:1100px){
+ #allrecords .rz-hero.rz-default{--pad:24px;--copy-edge:calc(36% + 24px)}
+ #allrecords .rz-hero.rz-default h1{font-size:28px}
+ #allrecords .rz-hero.rz-default .rz-copy{padding-block:18px}
+ #allrecords .rz-hero.rz-default .rz-copy>p{font-size:14px;margin:13px 0 16px}
+ #allrecords #rec3452320701 .rz-steps{gap:20px;padding:20px}
+ #allrecords #rec3452320701 .rz-steps h2{font-size:18px}
+ #allrecords #rec3452320701 .rz-steps p{font-size:14px}
+}
+@media(min-width:901px) and (max-height:600px){
+ #allrecords .rz-hero.rz-default h1{font-size:26px}
+ #allrecords .rz-hero.rz-default .rz-copy{padding-block:16px}
+ #allrecords .rz-hero.rz-default .rz-copy>p{font-size:13.5px;line-height:1.35;margin:12px 0}
+ #allrecords #rec3452320701 .rz-steps{padding:16px 20px;gap:20px}
+ #allrecords #rec3452320701 .rz-steps h2{font-size:17px}
+ #allrecords #rec3452320701 .rz-steps p{font-size:13px;line-height:1.35;margin-top:8px}
 }
 @media(max-width:900px){
  #allrecords .rz-hero.rz-default{

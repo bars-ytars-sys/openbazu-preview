@@ -38,4 +38,13 @@
  },true);
  const demoStyle=document.createElement('link');demoStyle.rel='stylesheet';demoStyle.href=new URL('assets/request-demos-0212.css',base);document.head.appendChild(demoStyle);
  const demoScript=document.createElement('script');demoScript.src=new URL('assets/request-demos-0212.js?v=feedback-0312',base);document.head.appendChild(demoScript);
+ // Тот же пересчёт Zero Block, что и на главной демо.
+ function initHeader(){
+   if(!document.getElementById('rec1855532261') || document.querySelector('script[src*="preview-header.js"]'))return;
+   const script=document.createElement('script');
+   script.src=new URL('assets/preview-header.js?v=pc25',base);
+   document.head.appendChild(script);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeader,{once:true});
+ else initHeader();
 })();
