@@ -374,3 +374,58 @@ html.rz-active #rec1992766661,html.rz-active .t975{display:none!important}
  #rz-catalog .tr-tabs{grid-template-columns:1fr 1fr}
  #rz-catalog .tr-tabs button:last-child{grid-column:1/-1}
 }
+
+/* Облегчённый вариант первого экрана. */
+@media(max-width:900px){
+ #allrecords .rz-light .rz-hero.rz-default{
+  --pad:clamp(16px,5vw,36px);--shot:min(62vw,460px);display:block;
+  color:#fffffb;background:#52719d
+ }
+ #allrecords .rz-light .rz-hero.rz-default .rz-photo{height:min(75vw,560px)}
+ #allrecords .rz-light .rz-hero.rz-default .rz-photo img{object-position:center 36%}
+ #allrecords .rz-light .rz-hero.rz-default .rz-photo:after{
+  background:linear-gradient(transparent 51%,#192e453b 64%,#263f61ef 83%,#52719d 100%)
+ }
+ #allrecords .rz-light .rz-hero .gp-team-link:not([hidden]){
+  inset:10px auto auto var(--pad);font-size:14px;padding:6px 12px;min-height:35px;gap:7px
+ }
+ #allrecords .rz-light .rz-hero.rz-default .rz-copy{padding:var(--shot) var(--pad) var(--pad);text-align:left}
+ #allrecords .rz-light .rz-hero.rz-default h1{
+  font:700 clamp(23px,7vw,46px)/1.05 EngraversGothic,TildaSans,Arial,sans-serif;
+  letter-spacing:0;text-transform:uppercase;text-wrap:balance
+ }
+ .rz-light .rz-hero.rz-default em{display:block;color:inherit}
+ #allrecords .rz-light .rz-hero.rz-default .rz-copy>p,
+ #allrecords .rz-light .rz-hero.rz-default .rz-actions small{display:none}
+ #allrecords .rz-light .rz-hero.rz-default .rz-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:clamp(18px,5.7vw,30px)}
+ #allrecords .rz-light .rz-hero.rz-default .rz-btn{
+  display:flex;align-items:center;justify-content:space-between;font-size:clamp(16px,4.5vw,20px);
+  min-height:52px;padding:12px 17px;border-radius:16px 16px 0 16px;gap:4px
+ }
+ #allrecords .rz-light .rz-hero.rz-default .rz-btn:not(.rz-second){color:#405f89!important;background:#fffffb}
+ #allrecords .rz-light .rz-hero.rz-default .rz-second{color:#fffffb!important;background:transparent;border:1px solid #ffffff96}
+ #allrecords #rec3452320701 .rz-steps+.ob21-help{margin:8px 10px 0;box-shadow:none;padding:18px 20px}
+ #allrecords #rec3452320701 .rz-steps+.ob21-help button{font-size:17px}
+}
+@media(max-height:700px) and (max-width:600px){
+ #allrecords .rz-light .rz-hero.rz-default{--shot:52vw}
+ #allrecords .rz-light .rz-hero .gp-team-link:not([hidden]){inset:8px 12px auto auto}
+ #allrecords .rz-light .rz-hero.rz-default .rz-photo{height:65vw}
+ #allrecords .rz-light .rz-hero.rz-default .rz-btn{min-height:44px;padding-block:10px}
+ #allrecords .rz-light .rz-hero.rz-default .rz-copy p{margin-block:10px;font-size:15px}
+ #allrecords .rz-light .rz-hero.rz-default .rz-actions{gap:8px;margin-top:16px}
+ .rz-light .rz-hero.rz-default .rz-actions>div{gap:6px}
+}
+
+@media(max-width:600px){
+ #allrecords .rz-light .rz-steps{padding:0;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));background:transparent}
+ #allrecords .rz-light .rz-steps a{padding:0;position:relative;background:#edf1f5;border:0;border-radius:16px;overflow:hidden}
+ #allrecords .rz-light .rz-steps a::before{content:"";display:block;width:100%;aspect-ratio:1.75;background:center/cover no-repeat var(--step-img)}
+ #allrecords .rz-light .rz-steps a:first-child{--step-img:url('../../assets/brics.webp')}
+ #allrecords .rz-light .rz-steps a:nth-child(2){--step-img:url('../../assets/club3-plan.webp')}
+ #allrecords .rz-light .rz-steps a:nth-child(3){--step-img:url('case-06-26.webp')}
+ #allrecords .rz-light .rz-steps a:nth-child(4){--step-img:url('bp-winter-0212-03.webp')}
+ #allrecords .rz-light .rz-steps h2{padding:13px 6px;font-size:clamp(14px,4.35vw,22px);text-align:center}
+ #allrecords .rz-light .rz-steps p,#allrecords .rz-light .rz-steps h2 span{display:none}
+ #allrecords .rz-light .rz-steps a:after{content:"→";position:absolute;right:8px;top:8px;border-radius:50%;background:#10263ba6;color:white;font:18px/27px TildaSans,Arial;width:27px;text-align:center}
+}

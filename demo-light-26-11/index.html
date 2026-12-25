@@ -2618,7 +2618,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       }
     }
   ]
-}</script> <!-- nominify end --> </div> </div> </div> </div> <link rel="stylesheet" href="assets/razbor.css?v=team25b"><div id="rec3452320701" class="r t-rec">
+}</script> <!-- nominify end --> </div> </div> </div> </div> <link rel="stylesheet" href="assets/razbor.css?v=team25c"><div id="rec3452320701" class="r t-rec">
 <section class="rz rz-hero rz-default">
 <div class="rz-copy">
 <h1>Консультации и&nbsp;проектирование <em>баз отдыха</em></h1>
@@ -2650,6 +2650,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <a data-geo-direct href="building.html"><h2><span>03 /</span> строим</h2><p>Выполняем полный цикл строительства: от проектной документации до сдачи готовой базы</p></a>
 <a data-geo-direct href="websites.html"><h2><span>04 /</span> запускаем</h2><p>Помогаем выйти на рынок: передаём авторские регламенты управления, настраиваем продвижение и сопровождаем до стабильной загрузки базы</p></a>
 </nav>
+<script>
+(() => {
+  const box = document.getElementById('rec3452320701');
+  const hero = box.querySelector('.rz-hero');
+  const guide = box.querySelector('.ob21-help');
+  const stages = box.querySelector('.rz-steps');
+  const mobile = matchMedia('(max-width:900px)');
+  function placeGuide(){
+    if (mobile.matches && box.classList.contains('rz-light')) stages.after(guide);
+    else hero.append(guide);
+  }
+  function choose(n){
+    box.classList.toggle('rz-light', n!==1);
+    placeGuide();
+  }
+  choose(Number(new URLSearchParams(location.search).get('hero')));
+  mobile.addEventListener('change',placeGuide);
+  box.addEventListener('ob:hero',e=>choose(e.detail));
+})();
+</script>
 <section class="rz rz-results"><h2>Что вы поймёте после разбора</h2>
 <ol><li>Какие ограничения и коммуникации проверить до вложений</li><li>Какой формат выбрать и что построить первым в 2027 году</li><li>Что учесть в смете и с чего начать</li></ol>
 <details><summary>Как сократили смету базы на месте лагеря</summary>

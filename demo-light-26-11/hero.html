@@ -2,118 +2,38 @@
 <style>
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;background:#e6edf2;display:flex;flex-direction:column;align-items:center;font:16px Arial;color:#243955}
 nav{display:flex;width:min(100%,430px);padding:5px;gap:3px;background:white}
-button{color:inherit;background:transparent;flex:1;border:0;border-radius:10px;font:600 16px Arial;min-height:42px;cursor:pointer}
+button{color:inherit;background:transparent;flex:1;border:0;border-radius:10px;font:600 14px Arial;min-height:42px;cursor:pointer}
 button[aria-pressed=true]{background:#52719d;color:white}
 iframe{width:min(100%,430px);flex:1;min-height:0;border:0;background:#fafafa}
 @media(min-width:650px){body{padding:14px;justify-content:center}nav{border-radius:16px;margin-bottom:10px}iframe{max-height:920px;border-radius:22px;box-shadow:0 12px 50px #23425c25}}
 </style>
-<nav aria-label="Варианты первого экрана"><button>1</button><button>2</button><button>3</button><button>4</button></nav>
+<nav aria-label="Варианты первого экрана">
+<button type="button" aria-pressed="true">1 · С текстом</button>
+<button type="button" aria-pressed="false">2 · Облегчённый</button>
+</nav>
 <iframe title="Мобильная главная"></iframe>
-<script type="text/plain" id="variants">
-#allrecords .rz-hero{--pad:clamp(16px,5vw,24px);--shot:clamp(110px,29svh,260px);--blue:#52719d;--ink:#313a39;--paper:#fffffb;background:var(--paper);color:var(--ink)}
-#allrecords .rz-hero h1,.rz-hero .part,.rz-hero em{font:700 clamp(18px,5.75vw,26px)/1.07 EngraversGothic,TildaSans,Arial,sans-serif;letter-spacing:0;text-transform:uppercase;text-wrap:balance;color:inherit}
-.rz-hero em{color:var(--blue)}
-#allrecords .rz-hero .rz-copy p{font-size:clamp(15px,4vw,18px);margin:14px 0 16px}
-#allrecords .rz-hero .rz-btn{font-size:17px;border-radius:16px 16px 0 16px}
-#allrecords .rz-hero .rz-btn:not(.rz-second){color:var(--paper)!important;background:var(--blue)}
-#allrecords .rz-hero .rz-second{font-size:16px;color:var(--blue)!important}
-.rz-hero .rz-actions small{font-size:clamp(13px,3.55vw,15px);color:var(--ink)}
-.rz-hero .rz-actions{gap:4px}
-.rz-hero .rz-copy{padding-bottom:8px}
-.rz-hero .rz-photo figcaption{font-size:12px;top:12px;background:#313a39d9}
-:is(.title-first,.card) .rz-photo:after{display:none}
-#allrecords .title-first.rz-hero{display:flex;flex-direction:column;align-items:stretch}
-.title-first .rz-copy{display:contents}
-#allrecords .title-first h1{padding:var(--pad)}
-#allrecords .title-first .rz-photo{position:relative;inset:auto;order:1;height:var(--shot);z-index:0}
-#allrecords .title-first .rz-copy p{order:2;padding-inline:var(--pad)}
-.title-first .rz-actions{order:3;padding:0 var(--pad) 8px}
-#allrecords .rz-hero.title-first .rz-photo{border-radius:0 26px 0 0}
-#allrecords .rz-hero .ob21-help{order:4;flex:none}
-#allrecords .rz-hero.card{display:block;background:#e5edf3}
-#allrecords .rz-hero.card .rz-photo{height:calc(var(--shot) + 60px)}
-.card .rz-copy{margin-top:var(--shot);background:#e5edf3;border-radius:26px 26px 0 0;text-align:center;padding-top:22px}
-@media(max-height:650px){
-#allrecords .rz-hero{--shot:19svh}
-#allrecords .rz-hero .rz-copy p{margin:10px 0}
-#allrecords .rz-hero .rz-btn{min-height:44px;padding:9px 13px}
-.rz-hero .rz-actions small{font-size:12px}
-.rz-hero .rz-actions{gap:0}
-}
-
-#allrecords .rz-hero .gp-team-link[hidden]{display:none!important}
-#allrecords .sample3 .rz-photo{height:auto;aspect-ratio:1.55}
-#allrecords .sample3 .rz-copy{margin-top:57vw}
-#allrecords .sample4 .rz-photo{height:61vw;max-height:270px;border-radius:0}
-#allrecords .sample4 .rz-photo img{object-position:center 20%}
-@media(max-height:650px){
-#allrecords .sample3 .rz-photo{height:49vw;aspect-ratio:auto}
-#allrecords .sample3 .rz-copy{margin-top:40vw}
-#allrecords .sample4 .rz-photo{height:43vw}
-}
-</script>
 <script>
-const frame=document.querySelector('iframe'),buttons=[...document.querySelectorAll('button')]
-const house=['bariloche-09.jpg','Дом за соснами в посёлке Барилоче']
-const variants={
- 1:['rz-default','team-second-27-960.webp','Команда Открытьбазу.рф'],
- 2:['card', ...house],
- 3:['card','team-second-27-960.webp','Команда Открытьбазу.рф'],
- 4:['title-first','team-original-27-960.webp','Команда Открытьбазу.рф в студии']
+const frame=document.querySelector('iframe');
+const buttons=document.querySelectorAll('nav button');
+function selected(){return ['#2','#3','#4'].includes(location.hash)?2:1}
+function show(){
+  const n=selected();
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n-1)));
+  const d=frame.contentDocument,box=d?.querySelector('#rec3452320701');
+  if(!box){
+    frame.src='./?v=team25c&hero='+n;
+    return;
+  }
+  const win=frame.contentWindow,u=new URL(d.location.href);
+  u.hash='';u.searchParams.delete('topic');u.searchParams.set('hero',n);
+  win.history.replaceState(null,'',u);
+  d.activeElement?.blur();
+  d.querySelectorAll('dialog[open]').forEach(e=>e.close());
+  box.dispatchEvent(new win.CustomEvent('ob:hero',{detail:n}));
+  win.dispatchEvent(new win.Event('popstate'));
+  win.scrollTo({top:0,behavior:'instant'});
 }
-function fromURL(){
- const url=new URL(location.href)
- const oldVersion=['0fec57b','73c603e','c2a90c3','74783ae'].includes(url.searchParams.get('v'))
- const key=url.hash.slice(1)
- if(oldVersion || key==='6' || key==='10'){
-   url.searchParams.set('v','four')
-   url.hash=({2:1,4:2,6:3,10:4})[key]||1
-   history.replaceState(null,'',url)
- }
- return /^#[1-4]$/.test(url.hash)?Number(url.hash.slice(1)):1
-}
-let selected=fromURL()
-function show(i){
- selected=i
- buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===i))
- const d=frame.contentDocument,h=d?.querySelector('.rz-hero')
- if(!h||!d.querySelector('#theme'))return
- const [layout,file,alt]=variants[i]
- const img=h.querySelector('img')
- const src='assets/'+file
- if(!img.dataset.team)img.dataset.team=img.srcset
- if(i===1)img.srcset=img.dataset.team
- else img.removeAttribute("srcset")
- if(img.getAttribute('src')!==src)img.src=src
- img.alt=alt
- d.querySelector('#theme').disabled=i===1
- h.querySelector('.gp-team-link').hidden=i===2||i===4
- h.className='rz rz-hero '+layout+' sample'+i
- d.activeElement?.blur()
- d.documentElement.style.overflowAnchor='none'
- h.getBoundingClientRect()
- const reset=()=>{d.scrollingElement.scrollTop=0;frame.contentWindow.scrollTo({top:0,behavior:'instant'})}
- reset()
- requestAnimationFrame(reset)
- if(d.location.hash||d.location.search.includes('topic=')){
-   const u=new URL(d.location.href);u.hash='';u.searchParams.delete('topic')
-   frame.contentWindow.history.replaceState(null,'',u)
-   frame.contentWindow.dispatchEvent(new Event('popstate'))
-   setTimeout(reset,100)
- }
-}
-frame.onload=()=>{
- const d=frame.contentDocument,h=d?.querySelector('.rz-hero h1')
- if(!h||d.querySelector('#theme'))return
- const style=d.createElement('style');style.id='theme';d.body.append(style)
- style.textContent=document.querySelector('#variants').textContent
- show(selected)
-}
-buttons.forEach(b=>b.onclick=()=>{
- const i=Number(b.textContent)
- history.replaceState(null,'','#'+i)
- show(i)
-})
-window.addEventListener('hashchange',()=>show(fromURL()))
-show(selected);frame.src='./?v=team25b'
+buttons.forEach((b,i)=>b.onclick=()=>{history.replaceState(null,'','#'+(i+1));show()});
+addEventListener('hashchange',show);
+show();
 </script></html>
