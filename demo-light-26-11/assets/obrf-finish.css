@@ -17,49 +17,14 @@
 }
 #ob21-projects #ob21-project-title{font:700 clamp(23px,2.4vw,36px)/1.2 EngraversGothic,TildaSans,Arial,sans-serif;color:#52719d;text-transform:uppercase;max-width:38ch;text-wrap:balance;letter-spacing:0}
 @media(max-width:480px){#ob21-projects #ob21-project-title{font-size:clamp(20px,5.25vw,24px);text-wrap:pretty}}
-/* Материалы. Выводим название отдельно, в карточке оставляем фотографию. */
+/* В каталоге и в окне товара используем исходную обложку целиком. */
 #allrecords #rec2255868451 .t778__col .ob21-book-name{margin:0;display:flex;align-items:center;min-height:3.64em;padding:12px 16px;box-sizing:border-box;text-align:left;font:600 clamp(18px,1.7vw,23px)/1.16 TildaSans,Arial,sans-serif!important;color:#314f75;background:#e8eff5;text-wrap:balance;border-radius:15px 15px 0 0}
-#allrecords #rec2255868451 .t778__col .t778__imgwrapper{padding-bottom:68%!important;border-radius:0;overflow:hidden}
-#allrecords #rec2255868451 .t778__col .t778__bgimg,#allrecords #rec2255868451 .t778__product-full .t-bgimg[data-original*="ob14-"],.t706__product-img[style*="ob14-"]{background-size:cover!important;background-position:center 83%!important}
-#allrecords #rec2255868451 .t778__col .t778__bgimg{border-radius:0!important}
-#allrecords #rec2255868451 :is(.t778__col,.t778__product-full) .t-bgimg[data-original*="ob14-fin"]{background-size:115% auto!important;background-position:left 62%!important}
-#allrecords #rec2255868451 .t778__product-full .t-slds__bgimg[data-original*="ob14-"]{padding-bottom:68%!important}
+#allrecords #rec2255868451 .t778__col .t778__imgwrapper{padding-bottom:150%!important;overflow:hidden}
+#allrecords #rec2255868451 :is(.t778__col,.t778__product-full) .t-bgimg[data-original*="ob14-"],
+body .t706__product-imgdiv[style*="ob14-"],body .t-slds__thumbsbullet .t-bgimg[data-original*="ob14-"]{
+ background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important
+}
 #allrecords #rec2255868451 .t778__col .t778__price-wrapper{margin-top:calc(12px + var(--price-offset,0px))!important}
-#allrecords #rec2255868451 .t778__col .t778__wrapper>.js-product-link{max-width:100%;width:100%;margin:0}
 @media(max-width:959px){
  #allrecords #rec2255868451 .t778__col .ob21-book-name{min-height:3.6em;font-size:clamp(18px,4.7vw,21px)!important;padding:13px 18px}
- #allrecords #rec2255868451 .t778__col .t778__imgwrapper{padding-bottom:57%!important}
 }
-body .t706__product-imgdiv[style*="ob14-"],body .t-slds__thumbsbullet .t-bgimg[data-original*="ob14-"]{background-size:110% auto!important;background-position:center bottom!important}
-body .t-carousel__zoomer__img:is([src*="ob14-"],[data-original*="ob14-"]){clip-path:inset(34% 0 0);translate:0 -17%}
-/* Bundle: show the four working images in place of the old type-heavy collage. */
-:is(#rec2255868451 .t-bgimg[data-original*="ob14-regulations"],.t706__product-imgdiv[style*="ob14-regulations"],.t-carousel__zoomer__wrapper:has(img[src*="ob14-regulations"])) {
-  --left:url(ob14-manager.jpg);
-  --right:url(ob14-sales.jpg);
-  isolation:isolate;
-}
-.t706__product-imgdiv[style*="ob14-regulations"]{position:relative;overflow:hidden}
-:is(#rec2255868451 .t-bgimg[data-original*="ob14-regulations"],.t706__product-imgdiv[style*="ob14-regulations"],.t-carousel__zoomer__wrapper:has(img[src*="ob14-regulations"]))::before,
-:is(#rec2255868451 .t-bgimg[data-original*="ob14-regulations"],.t706__product-imgdiv[style*="ob14-regulations"],.t-carousel__zoomer__wrapper:has(img[src*="ob14-regulations"]))::after{
-  content:"";display:block;position:absolute;inset:0 0 50%;background:
-    linear-gradient(to right,transparent calc(50% - 1px),#fffffb calc(50% - 1px),#fffffb calc(50% + 1px),transparent calc(50% + 1px)),
-    var(--left) left 83%/50% auto no-repeat,var(--right) right 83%/50% auto no-repeat,#fffffb;
-  pointer-events:none;box-sizing:border-box
-}
-:is(#rec2255868451 .t-bgimg[data-original*="ob14-regulations"],.t706__product-imgdiv[style*="ob14-regulations"],.t-carousel__zoomer__wrapper:has(img[src*="ob14-regulations"]))::after{
-  inset:50% 0 0;--left:url(ob14-operations.jpg);--right:url(ob14-supply.jpg);border-top:2px solid #fffffb
-}
-
-body.t-zoomer__show .t-zoomer__wrapper:has(img[src*="ob14-"]){z-index:2147483647!important}
-body .t-carousel__zoomer__wrapper:has(img[src*="ob14-regulations"])::before{top:21%!important}
-body .t-carousel__zoomer__wrapper:has(img[src*="ob14-regulations"])::after{bottom:21%!important}
-body .t-carousel__zoomer__img[src*="ob14-regulations"]{opacity:0!important}
-
-#rz-qa #obrf-report{scroll-margin-top:100px}
-#obrf-report[open] summary{color:#365b83}
-#obrf-report tbody td{font-weight:600}
-#obrf-report tfoot{background:#e8eff5}
-#rz-qa #obrf-report :is(th,td){padding:9px 5px}
-#obrf-report [data-scope]{font-weight:600}
-#obrf-report button{display:block;width:100%;font:600 15px/1.2 TildaSans,Arial,sans-serif;cursor:pointer;background:white;color:#375780;padding:10px;margin-top:12px;border:1px solid #52719d;border-radius:12px 12px 0;min-height:44px}
-#obrf-report button:hover{background:#e8eff5}

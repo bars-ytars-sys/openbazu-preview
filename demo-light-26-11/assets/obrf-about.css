@@ -4,51 +4,59 @@
  display:grid;max-width:1436px;margin:0 auto;box-sizing:border-box;
  grid-template-columns:1.04fr 1fr;grid-template-rows:auto auto;
  grid-template-areas:"photo title" "photo story";
- gap:20px clamp(36px,4vw,70px);padding:clamp(44px,5vw,84px) clamp(24px,3vw,46px);
+ gap:18px clamp(36px,4vw,70px);padding:clamp(44px,5vw,84px) clamp(24px,3vw,46px);
  color:var(--ink);font:400 clamp(18px,1.34vw,21px)/1.39 TildaSans,Arial,sans-serif;
 }
 #about>*{min-width:0}
 #about .team25-heading{grid-area:title;align-self:end}
 #about p,#about h2,#about figure{padding:0;margin:0}
-#about .team25-label{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.1;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:20px}
+#about .team25-label{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.1;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:17px}
 #about .team25-label::before{content:"";width:10px;height:15px;background:var(--blue);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
-#about #team25-title{font:700 clamp(27px,2.38vw,38px)/1.17 EngraversGothic,TildaSans,Arial,sans-serif;letter-spacing:.005em;color:var(--blue);text-transform:uppercase;text-wrap:balance}
-#about #team25-title span{display:block;color:#2e716f}
-#about .team25-scene{grid-area:photo;position:relative;align-self:stretch;border-radius:24px;overflow:hidden;background:#e4ebf1;min-height:320px}
-#about .team25-scene img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:50% 42%}
-#about a{display:flex;align-items:center;justify-content:space-between;font:600 17px/1.18 TildaSans,Arial,sans-serif;text-decoration:none;box-sizing:border-box;min-height:46px}
-#about a:focus-visible{outline:3px solid #3777bc;outline-offset:3px}
+#about #team25-title{font:700 clamp(26px,2.38vw,38px)/1.17 EngraversGothic,TildaSans,Arial,sans-serif;letter-spacing:.005em;color:var(--blue);text-transform:uppercase;text-wrap:balance}
+#about .team25-role{font-size:1.09em;font-weight:600;line-height:1.26;color:#2e716f;margin-top:8px;text-wrap:balance}
+#about .team25-scene{grid-area:photo;display:flex;flex-direction:column;gap:16px}
+#about .team25-photo{position:relative;flex:1;border-radius:24px;overflow:hidden;background:#e4ebf1;min-height:320px}
+#about .team25-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:58% 38%}
+#about figcaption{font-size:.92em;line-height:1.38;color:#526679;text-wrap:pretty}
+#about :is(a,button):focus-visible{outline:3px solid #3777bc;outline-offset:3px}
+#about :is(a.team25-play,.team25-links a){display:flex;align-items:center;justify-content:space-between;font:600 17px/1.18 TildaSans,Arial,sans-serif;text-decoration:none;box-sizing:border-box;min-height:46px}
 #about a.team25-play{position:absolute;bottom:20px;left:22px;border-radius:30px;gap:7px;padding:10px 19px 10px 14px;color:#fff!important;background:#132d48da;backdrop-filter:blur(8px)}
 #about .team25-play:hover{background:#193953}
 #about .team25-story{grid-area:story;align-self:start}
 #about .team25-story p{text-wrap:pretty}
-#about .team25-story p+p{margin-top:12px}
-#about .team25-founder{margin-top:23px;padding-top:20px;border-top:1px solid #cfdae3;display:flex;align-items:center;gap:15px}
-#about .team25-founder img{display:block;border-radius:50%;object-fit:cover;object-position:71% 28%;flex:none}
-#about .team25-founder strong{font-size:1.06em;font-weight:600;line-height:1.17}
-#about .team25-founder span{display:block;margin-top:3px;font-size:.88em;color:#54677a}
+#about .team25-story p a{font-weight:600;color:#405f8b!important;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
+#about .team25-bases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+#about .team25-bases button{position:relative;display:flex;flex-direction:column;gap:4px;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left;font:inherit;line-height:1.2}
+#about .team25-bases button::after{content:"↗";position:absolute;right:9px;top:9px;display:grid;place-items:center;background:#152f4cba;color:white;border-radius:50%;width:30px;height:30px;font:18px/1 Arial,sans-serif}
+#about .team25-bases button:hover::after{background:#1c3e63}
+#about .team25-bases img{width:100%;aspect-ratio:2.28;object-fit:cover;border-radius:15px;display:block;margin-bottom:5px}
+#about .team25-bases strong{font-weight:600;color:#385981;font-size:1.05em}
+#about .team25-bases span{font-size:.87em}
 #about .team25-links{display:flex;gap:12px;margin:24px 0 0}
 #about .team25-links a{flex:1;gap:5px;border:1px solid var(--blue);padding:13px 15px;border-radius:14px 14px 0;color:#44638e!important}
 #about .team25-links a:first-child{color:white!important;background:var(--blue)}
 #about .team25-links span{font:400 1.35em/1 Arial}
 #about .team25-links a:hover{color:white!important;background:#37567f}
 @media(min-width:761px) and (max-width:1100px){
- #allrecords #about{grid-template-columns:1.04fr 1fr;grid-template-areas:"title title" "photo story";font-size:17px;gap:22px}
- #about #team25-title span{display:inline}
+ #allrecords #about{grid-template-columns:1fr 1.16fr;grid-template-areas:"title title" "photo story";font-size:17px;gap:22px}
  #about .team25-links a{padding:10px;font-size:15px}
  #about .team25-links{gap:8px;margin-top:16px}
- #about .team25-founder{padding-top:12px;margin-top:16px}
+ #about .team25-role{text-wrap:pretty}
+ #about .team25-photo{min-height:275px;max-height:43vw}
 }
 @media(max-width:760px){
- #allrecords #about{display:flex;flex-direction:column;gap:18px;padding:32px clamp(16px,5vw,32px);max-width:610px;font-size:17px}
- #about #team25-title{font-size:clamp(22px,6vw,30px);line-height:1.2}
- #about .team25-label{font-size:13px;margin-bottom:12px}
- #about .team25-heading{align-self:stretch}
- #about .team25-scene{min-height:0;aspect-ratio:1.54;border-radius:18px}
- #about .team25-scene img{object-position:center 42%}
+ #allrecords #about{display:flex;flex-direction:column;gap:16px;padding:28px clamp(16px,5vw,32px);max-width:610px;font-size:17px}
+ #about #team25-title{font-size:clamp(21px,5.75vw,30px);line-height:1.2}
+ #about .team25-role{font-size:17px}
+ #about .team25-label{font-size:13px;margin-bottom:10px}
+ #about .team25-scene{gap:10px}
+ #about .team25-photo{flex:none;min-height:0;aspect-ratio:1.54;border-radius:18px}
+ #about figcaption{font-size:15px;line-height:1.32}
  #about a.team25-play{inset:auto auto 12px 12px;font-size:15px;min-height:42px}
- #about .team25-founder{padding-top:15px;margin-top:17px;gap:12px}
- #about .team25-founder img{width:56px;height:56px}
+ #about .team25-bases{gap:10px;margin:16px 0}
+ #about .team25-bases img{aspect-ratio:1.52;border-radius:12px}
+ #about .team25-bases button::after{top:6px;right:6px;width:25px;height:25px;font-size:16px}
+ #about .team25-bases strong{font-size:clamp(16px,4.35vw,19px)}
  #about .team25-links{gap:8px;margin-top:17px}
  #about .team25-links a{padding:11px 10px;min-height:48px;font-size:clamp(14px,3.8vw,16px)}
 }

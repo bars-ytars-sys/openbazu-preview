@@ -5,109 +5,20 @@
  const intro=$('rz-intro').textContent, detail=$('rz-detail').textContent;
  let route='land',place='inline',via='',pending=false,sent=false,requestId='';
  // Режим приёмки живёт только в демо. В квитанциях нет имени, контакта или текста полей.
+ if(demo && location.hash==='#obrf-report'){
+   const home=new URL(location.href);
+   home.hash='';home.searchParams.delete('qa');
+   history.replaceState(history.state,'',home);
+ }
  const qa=demo && new URLSearchParams(location.search).get('qa')==='1';
  const receipts=new Map(), actions=new Map(), keys={land:'',base:''};
  const stats={attempts:0,success:0};
- let scenario,monitor,summary;
- // Только для стенда ?qa=1. Храним тему, случайные идентификаторы и тип события.
- // Отдельные ключи позволяют вкладкам записывать события независимо друг от друга.
- const prefix='obrf:razbor:qa:1:';
- const memory=new Map();
- let storage,visitor;
- function initReport(){
-   try{
-     storage=localStorage;
-     visitor=storage.getItem(prefix+'visitor')||crypto.randomUUID();
-     storage.setItem(prefix+'visitor',visitor);
-   }catch{
-     visitor=visitor||crypto.randomUUID();
-     storage=null;
-   }
-   function refresh(){
-     if(storage)try{
-       for(let i=0;i<storage.length;i++){
-         const k=storage.key(i);
-         if(k?.startsWith(prefix+'hit:')||k?.startsWith(prefix+'lead:'))memory.set(k,storage.getItem(k));
-       }
-     }catch{storage=null}
-     const counts={};
-     for(const topic of ['land','base','all'])counts[topic]={people:new Set(),leads:0};
-     for(const [key,value] of memory){
-       const [topic,id]=String(value).split('/');
-       if(!['land','base'].includes(topic)||!id)continue;
-       for(const row of [counts[topic],counts.all]){
-         if(key.startsWith(prefix+'hit:'))row.people.add(id);
-         else row.leads++;
-       }
-     }
-     for(const [topic,{people,leads}] of Object.entries(counts)){
-       const cells=summary.querySelector('[data-topic="'+topic+'"]').cells;
-       cells[1].textContent=people.size;
-       cells[2].textContent=leads;
-     }
-     summary.querySelector('[data-scope]').textContent=storage?'Данные только в этом браузере.':'Данные только на время открытия страницы.';
-   }
-   summary.addEventListener('toggle',refresh);
-   window.addEventListener('storage',e=>{if(e.key?.startsWith(prefix))refresh()});
-   summary.querySelector('button').addEventListener('click',()=>{
-     if(pending)return;
-     // Начинаем новый тест с чистой формой, предыдущие итоги остаются в отчёте.
-     visitor=crypto.randomUUID();
-     try{storage?.setItem(prefix+'visitor',visitor)}catch{storage=null}
-     f.reset();
-     drafts.land=drafts.base=keys.land=keys.base=requestId=via='';
-     sent=false;btn.disabled=false;out.textContent='';
-     f.querySelectorAll('input,textarea').forEach(el=>{
-       el.removeAttribute('aria-invalid');el.setCustomValidity('');
-     });
-     f.querySelectorAll('.rz-error').forEach(el=>el.textContent='');
-     scenario.value='ok';
-     monitor.textContent='Новый тестовый посетитель';
-     const start=new URL(location.href);
-     start.hash='';start.searchParams.delete('topic');
-     history.replaceState(null,'',start);
-     restoreRoute();
-     openStage(null);
-     window.scrollTo({top:0,behavior:'instant'});
-   });
-   refresh();
-   return (topic,request)=>{
-     const k=prefix+(request?'lead:'+request:'hit:'+topic+':'+visitor);
-     const value=topic+'/'+visitor;
-     memory.set(k,value);
-     try{storage?.setItem(k,value)}catch{storage=null}
-     refresh();
-   };
- }
- let countEvent;
+ let scenario,monitor;
  if(qa){
    const panel=document.createElement('aside');
    panel.id='rz-qa';
    panel.innerHTML='<strong>Проверка формы · без CRM</strong><label><select aria-label="Ответ тестовой формы"><option value="ok">Тестовое подтверждение</option><option value="error">Ошибка до приёма</option><option value="lost">Потеря подтверждения</option></select></label><output aria-live="polite">Можно проверить отправку</output>';
    $('rz-intro').after(panel);scenario=panel.querySelector('select');monitor=panel.querySelector('output');
-   summary=document.createElement('details');
-   summary.className='ob21-summary';summary.id='obrf-report';
-   summary.innerHTML=`
-     <summary>Переходы к форме и заявки</summary>
-     <table aria-label="Демонстрация по направлениям">
-       <thead><tr><th scope="col">Тема</th><th scope="col">Перешли</th><th scope="col">Заявки</th></tr></thead>
-       <tbody>
-         <tr data-topic="land"><th scope="row">Разбор участка</th><td></td><td></td></tr>
-         <tr data-topic="base"><th scope="row">Загрузка и продажи</th><td></td><td></td></tr>
-       </tbody>
-       <tfoot><tr data-topic="all"><th scope="row">Итого</th><td></td><td></td></tr></tfoot>
-     </table>
-     <p>Один посетитель может перейти к обеим формам. В итоге он учитывается один раз. Заявку засчитываем после тестового подтверждения.</p>
-     <p data-scope></p>
-     <button type="button">Начать тест за другого посетителя</button>`;
-   panel.append(summary);
-   countEvent=initReport();
-   if(location.hash==='#obrf-report'){
-     summary.open=true;
-     const reveal=()=>{if(location.hash==='#obrf-report')summary.scrollIntoView({block:'start',behavior:'instant'})};
-     requestAnimationFrame(reveal);
-     window.addEventListener('load',reveal,{once:true});
-   }
  }
  function showReceipt(row,status){
    if(!monitor)return;
@@ -145,7 +56,7 @@
      out.className='wide rz-info';
      out.textContent='Демо. Проверка пройдена. В CRM ничего не отправлено.';
      if(!actions.has(saved.request_id)){
-       actions.set(saved.request_id,pendingRoute);stats.success++;countEvent(pendingRoute,saved.request_id);goal('ob_razbor_success');
+       actions.set(saved.request_id,pendingRoute);stats.success++;goal('ob_razbor_success');
      }
      showReceipt(saved,'Тестовое подтверждение');
    },480);
@@ -214,7 +125,6 @@
      place=key; if(!via.startsWith(route))via='';
    const hash=a.hash;
    if(hash==='#deystvuyushchaya-baza')openStage('work');
-   if(qa && hash==='#razbor-uchastka'){countEvent(route)}
    const dest=new URL(location.href);
    dest.hash=hash;
    if(route==='base')dest.searchParams.set('topic','base');

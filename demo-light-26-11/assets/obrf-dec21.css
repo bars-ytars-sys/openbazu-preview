@@ -80,12 +80,4 @@ body:has(.ob21-dialog[open]){overflow:hidden}
  #allrecords .ob21-project-links .ob-work-example-1012{gap:4px}
  #allrecords .ob21-project-links .ob-work-example-1012 span{display:none}
 }
-#rz-qa .ob21-summary{margin-top:12px;border-top:1px solid #b1c4d6}
-#rz-qa .ob21-summary summary{cursor:pointer;line-height:1.2;padding:14px 0 4px;font-weight:600}
-#rz-qa .ob21-summary table{border-collapse:collapse;font-size:clamp(14px,3.8vw,16px);width:100%;margin:8px 0;font-variant-numeric:tabular-nums}
-#rz-qa .ob21-summary :is(td,th){border-bottom:1px solid #d5e0e8;padding:7px 2px;text-align:right}
-#rz-qa .ob21-summary th:first-child{text-align:left}
-#rz-qa .ob21-summary tbody th{font-weight:400}
-#rz-qa .ob21-summary tfoot{font-weight:700}
-#rz-qa .ob21-summary p{font-size:14px;line-height:1.3;margin:10px 0 0}
 body.t-zoomer__show .t-zoomer__wrapper:has(img[src*="ob14-"]){z-index:2147483647!important}
