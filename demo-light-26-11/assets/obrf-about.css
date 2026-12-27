@@ -61,3 +61,5 @@
  #about .team25-links a{padding:11px 10px;min-height:48px;font-size:clamp(14px,3.8vw,16px)}
 }
 @media(max-width:370px){#about .team25-links{flex-direction:column}}
+#about .team25-story .team27-practice{margin-top:12px}
+#ob-products-1012{scroll-margin-top:100px}
