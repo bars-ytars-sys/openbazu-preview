@@ -1,10 +1,7 @@
 /* Общее состояние двух демонстрационных витрин. Сервер применяет те же правила. */
 (function(host){
   'use strict';
-  // Тестовые суммы в копейках. У ранее созданных заказов без plan сохраняются обе витрины.
-  const amount=1000000;
-  const price=plan=>plan==='obrf'?500000:amount;
-  const includesSite=(s,side)=>side===0||s.plan!=='obrf';
+  const amount=1000000; // 10 000 ₽ в копейках, один заказ на две площадки
   const types=['Строительство домов','Инженерные сети','Благоустройство'];
   const areas=['Московская область','Тверская область','Калужская область'];
   const names=['Открытьбазу.рф','Биржа земли'];
@@ -37,8 +34,8 @@
     const s=structuredClone(state);
     const {type,id,source,kind}=event;
     if(type==='signal'){
-      check([0,1,2,3].includes(id)&&[0,1].includes(source)&&['contact','reply','view'].includes(kind));
-      check(id!==3||(visible(s,now)&&includesSite(s,source)),'Срок размещения закончился или объявление снято.');
+      check([0,1,2,3].includes(id)&&[0,1].includes(source)&&['contact','reply'].includes(kind));
+      check(id!==3||visible(s,now),'Срок размещения закончился или объявление снято.');
       check(/^[a-z0-9-]{10,50}$/i.test(event.uid));
       if(s.events.some(e=>e.uid===event.uid || (kind==='reply'&&e.kind===kind&&id===e.id&&e.source===source)))return s;
       s.events.push({time:now,uid:event.uid,source,id,kind});
@@ -46,17 +43,16 @@
     }
     if(type==='resolve'){
       if(s.history.some(o=>o.id===id))return s;
-      check(pending(s)&&s.order.id===id&&event.amount===s.order.amount&&s.order.amount===price(s.order.plan),'Не совпадают номер или сумма заказа.');
+      check(pending(s)&&s.order.id===id&&event.amount===amount,'Не совпадают номер или сумма заказа.');
       const status=event.status;
       check(['cancelled','rejected','paid'].includes(status),'Нет подтверждения. Обновите статус оплаты.');
       if(status==='paid'){
         s.listing=s.order.data;
-        s.plan=s.order.plan||'both';
         s.until=month(Math.max(now,s.until));
         s.visible=true;
       }
       s.order={...s.order,status,completed:now,until:s.until};
-      s.history.push({id,status,at:now,amount:s.order.amount,plan:s.order.plan||'both',until:s.until});
+      s.history.push({id,status,at:now,amount,until:s.until});
       s.version++;
       return s;
     }
@@ -66,9 +62,7 @@
       check(/^[a-zA-Z0-9-]{10,36}$/.test(id)&&!s.history.some(o=>o.id===id));
       check(Boolean(event.renew)===Boolean(s.listing));
       const data=s.listing||clean(event.row);
-      const plan=s.listing?(s.plan||'both'):(event.row?.plan??'both');
-      check(['obrf','both'].includes(plan),'Выберите площадку для размещения.');
-      s.order={id,amount:price(plan),plan,status:'pending',data,created:now,renew:!!s.listing};
+      s.order={id,amount,status:'pending',data,created:now,renew:!!s.listing};
     }else{
       check(s.listing);
       if(type==='edit')s.listing=clean(event.row);
@@ -81,6 +75,6 @@
     s.version++;
     return s;
   }
-  const api={apply,empty,visible,pending,types,areas,names,amount,month,price,includesSite};
+  const api={apply,empty,visible,pending,types,areas,names,amount,month};
   if(typeof module==='object'&&module.exports)module.exports=api;else host.TradeDemo=api;
 })(globalThis);

@@ -22,7 +22,7 @@
   const server=page && document.body.dataset.lab==='local' && location.hostname==='127.0.0.1';
   const params=new URLSearchParams(location.search);
   const side=page&&params.get('site')==='birzha'?1:0;
-  const uri=i=>(!i&&!server?'./?v=partners27#podryadchiki':'contractors.html?site='+(i?'birzha':'obrf')+'&v=partners27');
+  const uri=i=>(!i&&!server?'./?v=trade25#podryadchiki':'contractors.html?site='+(i?'birzha':'obrf')+'&v=trade25');
   if(page){
     document.body.classList.toggle('tr-market',!!side);
     document.querySelector('.tr-brand').textContent=sites[side];
@@ -75,17 +75,10 @@
   let stamp='',timer;
   const form=get('form'), filters=[get('service'),get('region')];
   const actions=root.querySelector('.tr-buttons'),report=get('report');
-  const place=get('place'), plan=get('plan');
-  const money=n=>new Intl.NumberFormat('ru-RU').format(n/100)+' ₽';
-  const platform=key=>key==='obrf'?sites[0]:'Открытьбазу.рф и Биржа земли';
-  const planInfo=()=>{get('plan-info').textContent=platform(plan.value)+' · '+money(core.price(plan.value))+' за месяц в демо.'};
-  plan.value=server||side?'both':'obrf';
-  plan.options[plan.selectedIndex].defaultSelected=true;
-  plan.onchange=planInfo;
-  planInfo();
+  const place=get('place');
   const offer=root.querySelector('[data-tr-tab="offer"]');
   const metrics=root.querySelector('[data-tr-tab="stats"]');
-  place.addEventListener('click',()=>{offer.click();root.scrollIntoView({block:'start'});form.tabIndex=-1;form.focus({preventScroll:true})});
+  place.addEventListener('click',()=>{offer.click();root.scrollIntoView({block:'start'});form.elements.company.focus({preventScroll:true})});
   [types,areas].forEach((list,i)=>{
     filters[i].add(new Option(i?'Все регионы':'Все услуги',''));
     for(const s of list){
@@ -163,22 +156,9 @@
     open.setAttribute('aria-expanded','false');
     a.append(open,info);return a;
   }
-  // Один показ за просмотр страницы. При смене фильтра и вкладки счётчик не накручивается.
-  let dwell,seenOrder;
-  const observer=typeof IntersectionObserver==='undefined'||server?null:new IntersectionObserver(entries=>{
-    const item=entries[entries.length-1];
-    clearTimeout(dwell);
-    if(!item.target.isConnected||item.intersectionRatio<0.5||!item.isIntersecting||document.hidden)return;
-    const token=state.until;
-    dwell=setTimeout(async()=>{
-      if(seenOrder===token||mode!=='catalog'||state.until!==token||document.hidden||!item.target.isConnected)return;
-      if(await record(3,'view'))seenOrder=token;
-    },1000);
-  },{threshold:[0,0.5]});
   function catalog(){
     const list=get('list'), [service,region]=filters.map(e=>e.value);
-    const active=core.visible(state)&&core.includesSite(state,side), ad=state.listing;
-    observer?.disconnect();clearTimeout(dwell);
+    const active=core.visible(state), ad=state.listing;
     metrics.hidden=!ad;
     offer.textContent=ad?'Моё объявление':'Разместить объявление';
     place.firstChild.textContent=ad?'Моё объявление ':'Разместить объявление ';
@@ -189,9 +169,7 @@
       return;
     }
     if((!service||ad.service===service)&&(!region||ad.region===region)){
-      const listing=card(ad,true);
-      list.append(listing);
-      if(seenOrder!==state.until)observer?.observe(listing);
+      list.append(card(ad,true));
     }else{
       list.append(el('p','В выбранном регионе пока нет объявлений по этой услуге.'),button('Показать все объявления',()=>{filters.forEach(e=>e.selectedIndex=0);catalog()}));
     }
@@ -207,10 +185,9 @@
     const results=get('stats'), items=state.events.filter(r=>r.id===Number(id)&&(!days||r.time>=Date.now()-days*86400000));
     results.replaceChildren();
     for(const [i,name] of sites.entries()){
-      if(!core.includesSite(state,i))continue;
       const src=items.filter(x=>x.source===i);
       const n=k=>src.filter(x=>x.kind===k).length;
-      const col=el('div');col.append(el('strong',name),el('p','Показов карточки — '+n('view')),el('p','Открытий контакта — '+n('contact')),el('p','Откликов — '+n('reply')));
+      const col=el('div');col.append(el('strong',name),el('p','Открытий контакта — '+n('contact')),el('p','Откликов — '+n('reply')));
       for(const r of src.filter(x=>x.kind==='reply'))col.append(el('small','Тестовый отклик · '+date(r.time)+' · '+new Date(r.time).toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК'));
       results.append(col);
     }
@@ -228,15 +205,12 @@
     const view=get('preview');
     view.replaceChildren();actions.replaceChildren();get('links').replaceChildren();
     for(const input of form.elements)input.disabled=waiting;
-    if(o||current)plan.value=waiting?(o.plan||'both'):current?(state.plan||'both'):(o.plan||'both');
-    plan.disabled=waiting||!!current||server;
-    planInfo();
     form.querySelector('button').textContent=current?'Сохранить изменения':'Посмотреть карточку';
     if(waiting){
       const until=core.month(Math.max(o.created,state.until));
-      const resolve=status=>run({type:'resolve',id:o.id,status,amount:o.amount},
+      const resolve=status=>run({type:'resolve',id:o.id,status,amount:core.amount},
         status==='paid'?'Тестовая оплата подтверждена. Деньги не списаны.':status==='rejected'?'Платёж отклонён. Можно повторить оформление.':'Заказ отменён. Изменений нет.');
-      view.append(el('strong',platform(o.plan)+'\n'+money(o.amount)+' за месяц, до '+date(until)),card(o.data,false),el('small','Заказ '+o.id.slice(0,8)+' · ждём подтверждения'));
+      view.append(el('strong','Обе площадки до '+date(until)+' · 10 000 ₽'),card(o.data,false),el('small','Заказ '+o.id.slice(0,8)+' · ждём подтверждения'));
       if(bank){
         if(o.url){
           const a=el('a','Открыть тестовую форму Т-Банка ↗','tr-pay');
@@ -250,22 +224,18 @@
     }
     if(o){
       const result={paid:'Оплата подтверждена',cancelled:'Заказ отменён',rejected:'Оплата отклонена'}[o.status];
-      get('links').append(el('small','№ '+o.id.slice(0,8)+' · '+result+' · '+money(o.amount)));
+      get('links').append(el('small','№ '+o.id.slice(0,8)+' · '+result+' · 10 000 ₽'));
     }
     if(!current)return;
     const valid=state.until>Date.now();
-    const status=!valid?'Срок истёк':state.visible?platform(state.plan)+' до '+date(state.until):'Публикация приостановлена';
+    const status=!valid?'Срок истёк':state.visible?'На обеих площадках до '+date(state.until):'Публикация приостановлена';
     view.append(el('strong',status),card(current,false));
     if(valid){
-      const solo=state.plan==='obrf';
-      actions.append(button(solo?(state.visible?'Снять объявление':'Вернуть объявление'):(state.visible?'Снять с обеих площадок':'Вернуть на обе площадки'),()=>run({type:'visibility',show:!state.visible},'Статус объявления изменён.')));
+      actions.append(button(state.visible?'Снять с обеих площадок':'Вернуть на обе площадки',()=>run({type:'visibility',show:!state.visible},'Статус изменён на обеих площадоках.')));
       if(!bank)actions.append(button('Проверить окончание срока',()=>run({type:'expire'},'В демо срок закончился. Карточка скрыта.')));
     }
     actions.append(button('Продлить на месяц',()=>run({type:'begin',id:uid(),renew:true},'Подтвердите продление ещё на месяц.')));
-    if(core.visible(state)&&!core.includesSite(state,side)){
-      const home=el('a','Открыть объявление на Открытьбазу.рф ↗','tr-pay');
-      home.href=uri(0);home.target='_blank';home.rel='noopener noreferrer';actions.append(home);
-    }else if(core.visible(state))actions.append(button('К объявлению',()=>{filters.forEach(e=>e.selectedIndex=0);tab('catalog');root.scrollIntoView()}));
+    if(core.visible(state))actions.append(button('К объявлению',()=>{filters.forEach(e=>e.selectedIndex=0);tab('catalog');root.scrollIntoView()}));
   }
   form.addEventListener('input',()=>{
     if(!dirty)editedVersion=state.version;dirty=true;notify('Проверьте данные перед сохранением.');
@@ -277,7 +247,7 @@
     if(dirty&&editedVersion!==state.version){notify('В другом окне карточку изменили. Обновите страницу перед новой правкой.');get('message').scrollIntoView({block:'center'});return}
     const row=Object.fromEntries(new FormData(form));
     const edit=!!state.listing;
-    const saved=await run(edit?{type:'edit',row}:{type:'begin',row,id:uid()},edit?'Данные объявления обновлены.':bank?'Оплатите в тестовой форме банка, затем проверьте статус.':'Тестовый заказ. Банковские данные не нужны.');
+    const saved=await run(edit?{type:'edit',row}:{type:'begin',row,id:uid()},edit?'Данные обеих площадок обновлены.':bank?'Оплатите в тестовой форме банка, затем проверьте статус.':'Тестовый заказ. Банковские данные не нужны.');
     const panel=saved?get('preview'):get('message');
     panel.tabIndex=-1;
     panel.focus({preventScroll:true});
@@ -306,7 +276,7 @@
   target.textContent=bank?'Используйте только тестовые данные банка.':'';
   get('reset').hidden=server;
   get('reset').onclick=async()=>{
-    if(!confirm('Сбросить объявление, тестовые заказы и отклики в этом браузере?'))return;
+    if(!confirm('Сбросить объявление, тестовые заказы и отклики на обеих площадоках в этом браузере?'))return;
     if(await run({type:'reset'},'Демо сброшено.')){form.reset();render(null);tab('catalog')}
   };
   for(const node of filters)node.onchange=catalog;
@@ -322,14 +292,7 @@
     tab(b.dataset.trTab);
   };
   addEventListener('focus',sync);addEventListener('pageshow',sync);
-  document.addEventListener('visibilitychange',()=>{
-    clearTimeout(dwell);
-    if(!document.hidden){
-      sync();
-      const card=get('list').querySelector('.tr-company');
-      if(card&&observer&&seenOrder!==state.until){observer.disconnect();observer.observe(card)}
-    }
-  });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
   if(server||!channel)setInterval(()=>{if(!document.hidden)sync()},1700);
   render(null);
   ready=true;
